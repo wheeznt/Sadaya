@@ -11,6 +11,7 @@ import BuyerOrdersPage from './pages/BuyerOrdersPage';
 import SellerDashboardPage from './pages/SellerDashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ProfilePage from './pages/ProfilePage';
+import LandingPage from './pages/LandingPage';
 
 export default function App() {
   const [user, setUser] = useState(() => {
@@ -25,7 +26,7 @@ export default function App() {
     alamat: 'Kampus UPI di Cibiru, Bandung Timur',
   });
 
-  const [activeTab, setActiveTab] = useState('catalog');
+  const [activeTab, setActiveTab] = useState('landing');
 
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -36,12 +37,12 @@ export default function App() {
   // Otomatis login awal sebagai pembeli jika belum login (agar aplikasi langsung siap didemokan)
   useEffect(() => {
     if (!user) {
-      handleSwitchUser('pembeli@sadaya.id');
+      handleSwitchUser('pembeli@sadaya.id', false);
     }
   }, []);
 
   // Quick switch akun untuk kemudahan pengujian sistem & presentasi dosen
-  const handleSwitchUser = async (email) => {
+  const handleSwitchUser = async (email, redirect = true) => {
     try {
       const res = await api.post('/login', {
         email,
@@ -51,13 +52,15 @@ export default function App() {
       localStorage.setItem('sadaya_user', JSON.stringify(res.data.user));
       setUser(res.data.user);
 
-      // Arahkan tab sesuai peran
-      if (res.data.user.role === 'admin') {
-        setActiveTab('admin_dashboard');
-      } else if (res.data.user.role === 'penjual') {
-        setActiveTab('seller_dashboard');
-      } else {
-        setActiveTab('catalog');
+      // Arahkan tab sesuai peran jika redirect diaktifkan
+      if (redirect) {
+        if (res.data.user.role === 'admin') {
+          setActiveTab('admin_dashboard');
+        } else if (res.data.user.role === 'penjual') {
+          setActiveTab('seller_dashboard');
+        } else {
+          setActiveTab('catalog');
+        }
       }
     } catch (err) {
       console.error('Gagal switch user demo:', err);
@@ -102,6 +105,16 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="main-content">
+        {activeTab === 'landing' && (
+          <LandingPage
+            onExploreCatalog={() => setActiveTab('catalog')}
+            onOpenAuth={() => setIsAuthModalOpen(true)}
+            onSwitchUser={handleSwitchUser}
+            currentLocation={currentLocation}
+            onOpenLocation={() => setIsLocationModalOpen(true)}
+          />
+        )}
+
         {activeTab === 'catalog' && (
           <CatalogPage
             currentLocation={currentLocation}

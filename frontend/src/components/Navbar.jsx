@@ -13,53 +13,87 @@ export default function Navbar({
 }) {
   return (
     <>
-      {/* Top Banner: Quick Role Switcher untuk Pengujian SRS & Penunjuk Lokasi */}
-      <div className="top-banner">
-        <div className="top-banner-inner">
+      {/* Top Banner: Glass Utility & Quick Role Switcher */}
+      <div style={{
+        background: '#F6F8F6',
+        borderBottom: '1px solid var(--wise-border-hairline)',
+        fontSize: '12px',
+        padding: '8px 16px',
+      }}>
+        <div style={{
+          maxWidth: '1440px',
+          margin: '0 auto',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '12px',
+        }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', color: '#64748b' }}>📍 Lokasi Anda (UC-03):</span>
+            <span style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '500' }}>
+              📍 Titik Radius GPS:
+            </span>
             <button
               type="button"
-              className="location-chip"
+              className="wise-btn-glass"
+              style={{ height: '30px', padding: '4px 12px', fontSize: '12px' }}
               onClick={onOpenLocation}
               title="Klik untuk ubah lokasi GPS atau manual"
             >
-              <span>🛰️ {currentLocation.alamat || 'Cibiru, Bandung Timur'}</span>
-              <span style={{ fontSize: '10px', color: '#10b981', fontWeight: '700' }}>[Ubah]</span>
+              <span>🛰️ {currentLocation.alamat || 'Kampus UPI di Cibiru'}</span>
+              <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>[Ubah]</span>
             </button>
           </div>
 
-          <div className="quick-switch">
-            <span className="switch-label">⚡ Uji Cepat Peran (Demo):</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <span style={{ fontWeight: '600', color: 'var(--wise-text-tertiary)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Uji Cepat Peran:
+            </span>
             <button
               type="button"
-              className={`chip-btn ${user?.email === 'pembeli@sadaya.id' ? 'active-role' : ''}`}
               onClick={() => onSwitchUser('pembeli@sadaya.id')}
-              title="Masuk sebagai Pembeli (Azka - Cibiru)"
+              style={{
+                borderRadius: '9999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                border: '1px solid var(--wise-border-hairline)',
+                background: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
+                color: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
+              }}
             >
               🛒 Pembeli
             </button>
             <button
               type="button"
-              className={`chip-btn ${user?.email === 'tani_makmur@sadaya.id' ? 'active-role' : ''}`}
               onClick={() => onSwitchUser('tani_makmur@sadaya.id')}
-              title="Masuk sebagai Penjual Terverifikasi (Tani Makmur Cibiru)"
+              style={{
+                borderRadius: '9999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                border: '1px solid var(--wise-border-hairline)',
+                background: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
+                color: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
+              }}
             >
-              🌾 Penjual (Aktif)
+              🌾 Penjual Aktif
             </button>
             <button
               type="button"
-              className={`chip-btn ${user?.email === 'penjual_baru@sadaya.id' ? 'active-role' : ''}`}
-              onClick={() => onSwitchUser('penjual_baru@sadaya.id')}
-              title="Masuk sebagai Penjual Menunggu Verifikasi"
-            >
-              ⏳ Penjual (Pending)
-            </button>
-            <button
-              type="button"
-              className={`chip-btn ${user?.email === 'admin@sadaya.id' ? 'active-role' : ''}`}
               onClick={() => onSwitchUser('admin@sadaya.id')}
-              title="Masuk sebagai Admin Sistem"
+              style={{
+                borderRadius: '9999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                border: '1px solid var(--wise-border-hairline)',
+                background: user?.email === 'admin@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
+                color: user?.email === 'admin@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
+              }}
             >
               👑 Admin
             </button>
@@ -67,34 +101,133 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <header className="navbar">
-        <div className="navbar-inner">
-          <div className="brand-logo" onClick={() => setActiveTab('catalog')}>
-            <div className="brand-icon">🌱</div>
+      {/* Main Navbar (Wise 76px Height, Hairline Border) */}
+      <header style={{
+        height: '76px',
+        background: '#FFFFFF',
+        borderBottom: '1px solid var(--wise-border-hairline)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        display: 'flex',
+        alignItems: 'center',
+      }}>
+        <div style={{
+          maxWidth: '1440px',
+          width: '100%',
+          margin: '0 auto',
+          padding: '0 24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '16px',
+        }}>
+          {/* Wise Condensed Brand Lockup */}
+          <div
+            onClick={() => setActiveTab('landing')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              cursor: 'pointer',
+              textDecoration: 'none',
+            }}
+          >
+            <div style={{
+              background: 'var(--wise-surface-hero)',
+              color: 'var(--wise-surface-forest)',
+              width: '40px',
+              height: '40px',
+              borderRadius: '9999px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '20px',
+              fontWeight: '900',
+              border: '1px solid rgba(22, 51, 0, 0.1)',
+            }}>
+              🌱
+            </div>
             <div>
-              <span className="brand-title">Sadaya</span>
-              <span className="brand-subtitle">Marketplace Pangan Lokal</span>
+              <span style={{
+                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                fontSize: '24px',
+                fontWeight: 900,
+                lineHeight: '0.85',
+                letterSpacing: '-0.04em',
+                color: 'var(--wise-text-primary)',
+                textTransform: 'uppercase',
+                display: 'block',
+              }}>
+                SADAYA
+              </span>
+              <span style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                color: 'var(--wise-text-secondary)',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+              }}>
+                Marketplace Pangan Lokal
+              </span>
             </div>
           </div>
 
-          <nav className="nav-links">
+          {/* Navigation Items */}
+          <nav style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <button
               type="button"
-              className={`nav-btn ${activeTab === 'catalog' ? 'active' : ''}`}
-              onClick={() => setActiveTab('catalog')}
+              onClick={() => setActiveTab('landing')}
+              style={{
+                borderRadius: '9999px',
+                padding: '8px 18px',
+                fontSize: '14px',
+                fontWeight: '600',
+                border: 'none',
+                background: activeTab === 'landing' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                color: 'var(--wise-text-primary)',
+                cursor: 'pointer',
+                transition: 'background-color 0.2s ease',
+              }}
             >
-              🌾 Katalog Pangan
+              Beranda
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('catalog')}
+              style={{
+                borderRadius: '9999px',
+                padding: '8px 18px',
+                fontSize: '14px',
+                fontWeight: '600',
+                border: 'none',
+                background: activeTab === 'catalog' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                color: 'var(--wise-text-primary)',
+                cursor: 'pointer',
+                transition: 'background-color 0.2s ease',
+              }}
+            >
+              Katalog Pangan
             </button>
 
             {/* Menu Khusus Pembeli */}
             {user?.role === 'pembeli' && (
               <button
                 type="button"
-                className={`nav-btn ${activeTab === 'buyer_orders' ? 'active' : ''}`}
                 onClick={() => setActiveTab('buyer_orders')}
+                style={{
+                  borderRadius: '9999px',
+                  padding: '8px 18px',
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  border: 'none',
+                  background: activeTab === 'buyer_orders' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                  color: 'var(--wise-text-primary)',
+                  cursor: 'pointer',
+                }}
               >
-                🛍️ Pesanan Saya
+                Pesanan Saya
               </button>
             )}
 
@@ -102,10 +235,19 @@ export default function Navbar({
             {user?.role === 'penjual' && (
               <button
                 type="button"
-                className={`nav-btn ${activeTab === 'seller_dashboard' ? 'active' : ''}`}
                 onClick={() => setActiveTab('seller_dashboard')}
+                style={{
+                  borderRadius: '9999px',
+                  padding: '8px 18px',
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  border: 'none',
+                  background: activeTab === 'seller_dashboard' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                  color: 'var(--wise-text-primary)',
+                  cursor: 'pointer',
+                }}
               >
-                🏪 Kelola Lapak & Pesanan
+                Kelola Lapak
               </button>
             )}
 
@@ -113,35 +255,54 @@ export default function Navbar({
             {user?.role === 'admin' && (
               <button
                 type="button"
-                className={`nav-btn ${activeTab === 'admin_dashboard' ? 'active' : ''}`}
                 onClick={() => setActiveTab('admin_dashboard')}
+                style={{
+                  borderRadius: '9999px',
+                  padding: '8px 18px',
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  border: 'none',
+                  background: activeTab === 'admin_dashboard' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                  color: 'var(--wise-text-primary)',
+                  cursor: 'pointer',
+                }}
               >
-                🛡️ Panel Administrator
+                Admin Panel
               </button>
             )}
 
-            {/* Menu Akun / Profil (UC-15) */}
+            {/* User Action / Nav CTA Pill */}
             {user ? (
-              <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '6px' }}>
                 <button
                   type="button"
-                  className={`nav-btn ${activeTab === 'profile' ? 'active' : ''}`}
+                  className="wise-btn-glass"
                   onClick={() => setActiveTab('profile')}
+                  style={{ height: '38px' }}
                 >
-                  👤 {user.name.split(' ')[0]} ({user.role})
+                  👤 {user.name.split(' ')[0]}
                 </button>
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
                   onClick={onLogout}
+                  style={{
+                    borderRadius: '9999px',
+                    padding: '8px 14px',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    border: '1px solid var(--wise-border-hairline)',
+                    background: '#FFFFFF',
+                    color: 'var(--wise-text-secondary)',
+                    cursor: 'pointer',
+                  }}
                 >
                   Keluar
                 </button>
-              </>
+              </div>
             ) : (
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="wise-btn-nav-cta"
                 onClick={onOpenAuth}
               >
                 Masuk / Daftar

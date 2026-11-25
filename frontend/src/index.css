@@ -1,6 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap');
 
 :root {
+  /* Wise "Meadow-glass ledger" Governing Tokens */
+  --wise-surface-hero: #9FE870;
+  --wise-surface-muted: #ECF9F9;
+  --wise-surface-forest: #163300;
+  --wise-surface-gray: #F0F0F0;
+  --wise-text-primary: #0E0F0C;
+  --wise-text-secondary: #454745;
+  --wise-text-tertiary: #6A6C6A;
+  --wise-accent-lime: #9FE870;
+  --wise-accent-blue: #0097C7;
+  --wise-accent-positive: #008026;
+  --wise-border-hairline: rgba(14, 15, 12, 0.12);
+  --wise-border-hairline-dark: rgba(159, 232, 112, 0.25);
+  
+  /* Radii */
+  --wise-radius-control: 9999px;
+  --wise-radius-card: 30px;
+  --wise-radius-flat: 0px;
+
+  /* Legacy Compat */
   --primary: #10b981;
   --primary-hover: #059669;
   --primary-light: #ecfdf5;
@@ -9,16 +29,16 @@
   --accent-light: #fef3c7;
   --danger: #ef4444;
   --danger-light: #fee2e2;
-  --info: #3b82f6;
+  --info: #0097c7;
   --info-light: #eff6ff;
   --slate-50: #f8fafc;
   --slate-100: #f1f5f9;
   --slate-200: #e2e8f0;
   --slate-300: #cbd5e1;
-  --slate-600: #475569;
+  --slate-600: #454745;
   --slate-700: #334155;
   --slate-800: #1e293b;
-  --slate-900: #0f172a;
+  --slate-900: #0E0F0C;
   --white: #ffffff;
   --radius: 12px;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -34,11 +54,163 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f8fafc;
-  color: var(--slate-800);
-  line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #FFFFFF;
+  color: var(--wise-text-primary);
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Wise Typography Classes */
+.wise-display-lg {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(48px, 6.5vw, 88px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--wise-text-primary);
+  text-transform: uppercase;
+}
+
+.wise-headline-md {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--wise-text-primary);
+}
+
+.wise-body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--wise-text-secondary);
+}
+
+.wise-label-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1px;
+}
+
+.wise-legal-text {
+  font-family: 'Times New Roman', serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--wise-text-tertiary);
+}
+
+/* Wise Buttons */
+.wise-btn-primary-hero {
+  background: var(--wise-surface-hero);
+  color: var(--wise-surface-forest);
+  border-radius: 9999px;
+  height: 48px;
+  padding: 10px 24px;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.8, 0.05, 0.2, 0.95);
+  text-decoration: none;
+}
+
+.wise-btn-primary-hero:hover {
+  background: #80E142;
+  color: #0D1F00;
+  transform: translateY(-1px);
+}
+
+.wise-btn-glass {
+  background: rgba(62, 59, 7, 0.07);
+  color: var(--wise-text-primary);
+  border-radius: 9999px;
+  height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(14, 15, 12, 0.06);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.wise-btn-glass:hover {
+  background: rgba(62, 59, 7, 0.12);
+}
+
+.wise-btn-nav-cta {
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-radius: 9999px;
+  height: 38px;
+  padding: 8px 18px;
+  border: 1px solid rgb(22, 51, 0);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s cubic-bezier(0.8, 0.05, 0.2, 0.95);
+}
+
+.wise-btn-nav-cta:hover {
+  background: #0D1F00;
+  color: #FFFFFF;
+}
+
+.wise-btn-nav-large {
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-radius: 9999px;
+  height: 64px;
+  padding: 16px 32px;
+  border: 1px solid rgb(22, 51, 0);
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.25s cubic-bezier(0.8, 0.05, 0.2, 0.95);
+}
+
+.wise-btn-nav-large:hover {
+  background: #0D1F00;
+  color: #FFFFFF;
+}
+
+/* Wise Cards (strictly hairline border, no blurred drop shadow!) */
+.wise-card-light {
+  background: #FFFFFF;
+  border-radius: 30px;
+  padding: 40px 30px;
+  border: 1px solid var(--wise-border-hairline);
+  box-shadow: none;
+  transition: border-color 0.25s ease;
+}
+
+.wise-card-light:hover {
+  border-color: rgba(14, 15, 12, 0.3);
+}
+
+.wise-panel-flat {
+  background: #FFFFFF;
+  border-radius: 0px;
+  border: 1px solid var(--wise-border-hairline);
+  box-shadow: none;
 }
 
 /* Layout */
