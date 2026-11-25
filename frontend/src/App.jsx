@@ -104,7 +104,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="main-content">
+      <main className={activeTab === 'landing' ? 'main-content-landing' : 'main-content'}>
         {activeTab === 'landing' && (
           <LandingPage
             onExploreCatalog={() => setActiveTab('catalog')}
@@ -146,23 +146,25 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer style={{
-        background: 'white',
-        borderTop: '1px solid #e2e8f0',
-        padding: '24px 16px',
-        textAlign: 'center',
-        fontSize: '13px',
-        color: '#64748b',
-        marginTop: 'auto',
-      }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <strong>Sadaya — Sistem Marketplace Pangan Lokal</strong>
-          <p style={{ marginTop: '4px' }}>
-            Program Studi Rekayasa Perangkat Lunak • Kampus UPI di Cibiru • Universitas Pendidikan Indonesia
-          </p>
-        </div>
-      </footer>
+      {/* Footer (Khusus non-landing tabs) */}
+      {activeTab !== 'landing' && (
+        <footer style={{
+          background: 'white',
+          borderTop: '1px solid var(--wise-border-hairline)',
+          padding: '24px 16px',
+          textAlign: 'center',
+          fontSize: '13px',
+          color: 'var(--wise-text-secondary)',
+          marginTop: 'auto',
+        }}>
+          <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
+            <strong>Sadaya — Sistem Marketplace Pangan Lokal</strong>
+            <p style={{ marginTop: '4px' }}>
+              Program Studi Rekayasa Perangkat Lunak • Kampus UPI di Cibiru • Universitas Pendidikan Indonesia
+            </p>
+          </div>
+        </footer>
+      )}
 
       {/* MODALS */}
       <LocationModal

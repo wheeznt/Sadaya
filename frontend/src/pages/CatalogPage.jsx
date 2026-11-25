@@ -51,72 +51,97 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
   };
 
   return (
-    <div>
-      {/* Hero Banner */}
+    <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
+      {/* Wise Hero Header */}
       <div style={{
-        background: 'linear-gradient(135deg, #064e3b 0%, #047857 100%)',
-        color: 'white',
-        borderRadius: '16px',
-        padding: '32px 28px',
-        marginBottom: '28px',
-        boxShadow: '0 10px 25px -5px rgba(6, 78, 59, 0.3)',
-        position: 'relative',
-        overflow: 'hidden',
+        background: 'var(--wise-surface-muted)',
+        borderRadius: '30px',
+        padding: '48px 36px',
+        marginBottom: '36px',
+        border: '1px solid var(--wise-border-hairline)',
       }}>
-        <div style={{ maxWidth: '640px', position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.2)', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '700', marginBottom: '12px', letterSpacing: '0.5px' }}>
-            🌱 KAMPUS UPI DI CIBIRU — PANGAN LOKAL BERKELANJUTAN
+        <div style={{ maxWidth: '720px' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'var(--wise-surface-forest)',
+            color: 'var(--wise-accent-lime)',
+            padding: '4px 14px',
+            borderRadius: '9999px',
+            fontSize: '11px',
+            fontWeight: 800,
+            marginBottom: '16px',
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+          }}>
+            <span>📍 PANGAN LOKAL BANDUNG TIMUR</span>
+            <span>•</span>
+            <span>HAVERSINE RADIUS</span>
           </div>
-          <h1 style={{ fontSize: '28px', fontWeight: '800', lineHeight: '1.25', marginBottom: '10px' }}>
-            Bahan Pangan Segar Langsung dari Petani Lokal Terdekat
+
+          <h1 className="wise-headline-md" style={{ marginBottom: '14px', color: 'var(--wise-text-primary)' }}>
+            KATALOG PANGAN SEGAR.
           </h1>
-          <p style={{ fontSize: '14px', opacity: 0.9, lineHeight: '1.5' }}>
-            Mendukung petani lokal, menjamin ketersediaan pangan bergizi eceran & grosir, serta sistem pembayaran aman dengan penahanan dana (escrow).
+
+          <p className="wise-body-md" style={{ fontSize: '18px', color: 'var(--wise-text-secondary)', lineHeight: 1.5 }}>
+            Dapatkan hasil bumi terbaik langsung dari petani binaan di sekitar Anda.
+            Setiap transaksi dilindungi sistem <strong>Rekening Bersama (Escrow Hold)</strong> bebas calo.
           </p>
         </div>
       </div>
 
-      {/* Filter & Search Bar Controls (UC-03, UC-04) */}
-      <div className="card" style={{ marginBottom: '24px', padding: '18px 20px' }}>
-        <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      {/* Filter & Search Bar Controls (Wise 30px Card, Pill Controls) */}
+      <div className="card" style={{ marginBottom: '32px', padding: '24px 28px' }}>
+        <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div style={{ flex: '1 1 280px', position: 'relative' }}>
             <input
               type="text"
               className="form-control"
-              placeholder="🔍 Cari nama bahan pangan (contoh: beras, cabai, telur)..."
+              placeholder="🔍 Cari nama komoditas pangan (contoh: beras, cabai, telur)..."
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
             />
           </div>
 
-          <div style={{ width: '180px' }}>
+          <div style={{ width: '200px' }}>
             <select
               className="form-control"
               value={radiusFilter}
               onChange={(e) => setRadiusFilter(e.target.value)}
               title="Filter Jarak Terdekat (UC-03)"
             >
-              <option value="">Semua Jarak</option>
-              <option value="5">Radius &le; 5 km (Terdekat)</option>
-              <option value="10">Radius &le; 10 km</option>
-              <option value="25">Radius &le; 25 km</option>
+              <option value="">Semua Jarak Radius</option>
+              <option value="5">Radius ≤ 5 km (Terdekat)</option>
+              <option value="10">Radius ≤ 10 km</option>
+              <option value="25">Radius ≤ 25 km</option>
             </select>
           </div>
 
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" style={{ height: '42px', padding: '0 24px' }}>
             Cari Produk
           </button>
         </form>
 
-        {/* Category Pills */}
+        {/* Category Pills (Wise Pill Rail) */}
         <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
-              className={`chip-btn ${selectedCategory === cat ? 'active-role' : ''}`}
-              style={{ fontSize: '12.5px', padding: '6px 14px', borderRadius: '20px' }}
               onClick={() => setSelectedCategory(cat)}
+              style={{
+                borderRadius: '9999px',
+                padding: '6px 16px',
+                fontSize: '13px',
+                fontWeight: selectedCategory === cat ? 800 : 600,
+                border: selectedCategory === cat ? '1px solid var(--wise-surface-forest)' : '1px solid var(--wise-border-hairline)',
+                background: selectedCategory === cat ? 'var(--wise-surface-forest)' : 'rgba(62, 59, 7, 0.05)',
+                color: selectedCategory === cat ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'all 0.2s cubic-bezier(0.8, 0.05, 0.2, 0.95)',
+              }}
             >
               {cat}
             </button>

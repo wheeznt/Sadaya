@@ -1,12 +1,54 @@
 import React, { useState } from 'react';
 import api from '../api';
 
+// Ikon Mata Standar (SVG) seperti web modern
+function EyeIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ display: 'block' }}
+    >
+      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function EyeOffIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ display: 'block' }}
+    >
+      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  );
+}
+
 export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab = 'login' }) {
   const [isLoginTab, setIsLoginTab] = useState(defaultTab === 'login');
   const [role, setRole] = useState('pembeli');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   // Form states
   const [name, setName] = useState('');
@@ -35,7 +77,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       onAuthSuccess(res.data.user);
       onClose();
     } catch (err) {
-      setErrorMsg(err.response?.data?.message || 'Gagal login. Periksa email dan password.');
+      if (!err.response) {
+        setErrorMsg('Tidak dapat terhubung ke server backend (port 8000). Pastikan backend Laravel sedang berjalan.');
+      } else {
+        setErrorMsg(err.response?.data?.message || 'Gagal login. Periksa email dan password.');
+      }
     } finally {
       setLoading(false);
     }
@@ -126,6 +172,66 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
         {isLoginTab ? (
           /* FORM LOGIN */
           <form onSubmit={handleLogin}>
+            {/* Quick Demo Fillers */}
+            <div style={{
+              background: '#F8FAF8',
+              border: '1px solid #e2e8f0',
+              borderRadius: '10px',
+              padding: '10px 12px',
+              marginBottom: '16px',
+            }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
+                ⚡ Pilih Akun Demo (Otomatis Terisi):
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('pembeli@sadaya.id'); setPassword('password'); }}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid #cbd5e1',
+                    padding: '4px 10px',
+                    borderRadius: '9999px',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  🛒 Pembeli (pembeli@sadaya.id)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('tani_makmur@sadaya.id'); setPassword('password'); }}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid #cbd5e1',
+                    padding: '4px 10px',
+                    borderRadius: '9999px',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  🌾 Penjual (tani_makmur@sadaya.id)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('admin@sadaya.id'); setPassword('password'); }}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid #cbd5e1',
+                    padding: '4px 10px',
+                    borderRadius: '9999px',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  👑 Admin (admin@sadaya.id)
+                </button>
+              </div>
+            </div>
+
             <div className="form-group">
               <label className="form-label">Email Pengguna</label>
               <input
@@ -139,14 +245,42 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             </div>
             <div className="form-group">
               <label className="form-label">Kata Sandi</label>
-              <input
-                type="password"
-                required
-                className="form-control"
-                placeholder="Minimal 6 karakter"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  className="form-control"
+                  placeholder="Minimal 6 karakter"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ paddingRight: '42px' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                  style={{
+                    position: 'absolute',
+                    right: '12px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#64748b',
+                    transition: 'color 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
+                  onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                >
+                  {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+                </button>
+              </div>
             </div>
 
             <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
@@ -204,14 +338,42 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
 
             <div className="form-group">
               <label className="form-label">Kata Sandi</label>
-              <input
-                type="password"
-                required
-                className="form-control"
-                placeholder="Minimal 6 karakter"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  className="form-control"
+                  placeholder="Minimal 6 karakter"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ paddingRight: '42px' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                  style={{
+                    position: 'absolute',
+                    right: '12px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#64748b',
+                    transition: 'color 0.15s ease',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
+                  onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                >
+                  {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+                </button>
+              </div>
             </div>
 
             <div className="form-group">

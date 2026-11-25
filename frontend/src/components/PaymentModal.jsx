@@ -54,30 +54,30 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
-        <div style={{ background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
+        <div style={{ background: '#FFFFFF', padding: '20px', borderRadius: '0px', border: '1px solid var(--wise-border-hairline)', marginBottom: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '13px', color: '#64748b' }}>Nomor Pesanan:</span>
-            <strong style={{ fontSize: '13px', color: '#0f172a' }}>{order.nomor_pesanan}</strong>
+            <span style={{ fontSize: '13px', color: 'var(--wise-text-secondary)' }}>Nomor Pesanan:</span>
+            <strong style={{ fontSize: '13px', color: 'var(--wise-text-primary)' }}>{order.nomor_pesanan}</strong>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '13px', color: '#64748b' }}>Produk:</span>
-            <span style={{ fontSize: '13px', fontWeight: '600' }}>{order.product?.nama_produk} ({order.kuantitas} unit)</span>
+            <span style={{ fontSize: '13px', color: 'var(--wise-text-secondary)' }}>Produk:</span>
+            <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--wise-text-primary)' }}>{order.product?.nama_produk} ({order.kuantitas} unit)</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '13px', color: '#64748b' }}>Metode Pembayaran:</span>
-            <strong style={{ fontSize: '13px', color: '#0369a1' }}>{payment?.metode_pembayaran || 'Transfer Bank'}</strong>
+            <span style={{ fontSize: '13px', color: 'var(--wise-text-secondary)' }}>Metode Pembayaran:</span>
+            <strong style={{ fontSize: '13px', color: 'var(--wise-surface-forest)' }}>{payment?.metode_pembayaran || 'Transfer Bank'}</strong>
           </div>
-          <div style={{ borderTop: '1px dashed #cbd5e1', paddingTop: '10px', marginTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>Total Tagihan:</span>
-            <span style={{ fontSize: '20px', fontWeight: '800', color: '#10b981' }}>
+          <div style={{ borderTop: '1px solid var(--wise-border-hairline)', paddingTop: '12px', marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: '14px', fontWeight: '800', color: 'var(--wise-text-primary)' }}>Total Tagihan:</span>
+            <span style={{ fontSize: '22px', fontWeight: '900', color: 'var(--wise-text-primary)' }}>
               Rp {total.toLocaleString('id-ID')}
             </span>
           </div>
         </div>
 
-        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '12px', fontSize: '13px', color: '#1e40af', marginBottom: '16px' }}>
-          <strong>Instruksi Pembayaran:</strong>
-          <p style={{ marginTop: '4px' }}>
+        <div style={{ background: 'var(--wise-surface-muted)', border: '1px solid var(--wise-border-hairline)', borderRadius: '12px', padding: '14px 16px', fontSize: '13px', color: 'var(--wise-text-primary)', marginBottom: '16px' }}>
+          <strong style={{ display: 'block', marginBottom: '4px', textTransform: 'uppercase', fontSize: '11px', letterSpacing: '0.04em', color: 'var(--wise-text-secondary)' }}>Instruksi Pembayaran:</strong>
+          <p style={{ fontWeight: '600' }}>
             {payment?.instruksi_pembayaran || `Silakan transfer ke nomor VA: 88019${order.id}1284`}
           </p>
         </div>

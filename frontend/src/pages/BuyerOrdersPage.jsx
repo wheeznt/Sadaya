@@ -75,12 +75,17 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
     : orders.filter((o) => o.status_pesanan === filterStatus);
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+    <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>🛍️ Riwayat Pesanan Saya</h2>
-          <p style={{ fontSize: '13px', color: '#64748b' }}>
-            Pantau status pesanan bahan pangan Anda dan konfirmasi penerimaan barang untuk melepaskan dana ke penjual.
+          <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
+            STATUS TRANSAKSI & ESCROW HOLD
+          </div>
+          <h2 className="wise-headline-md" style={{ color: 'var(--wise-text-primary)' }}>
+            PESANAN SAYA.
+          </h2>
+          <p className="wise-body-md" style={{ fontSize: '16px', color: 'var(--wise-text-secondary)', marginTop: '4px' }}>
+            Pantau pengiriman bahan pangan dan konfirmasi penerimaan barang untuk mencairkan dana otomatis ke petani.
           </p>
         </div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={fetchOrders}>

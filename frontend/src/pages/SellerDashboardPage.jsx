@@ -300,30 +300,30 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         </div>
       )}
 
-      {/* Profil Lapak Header */}
-      <div className="card" style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+      {/* Profil Lapak Header (Wise Style) */}
+      <div className="card" style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
         <div>
-          <span style={{ fontSize: '12px', textTransform: 'uppercase', color: '#10b981', fontWeight: '800', letterSpacing: '0.5px' }}>
-            🏪 Lapak Penjual Pangan
-          </span>
-          <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>
+          <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--wise-accent-positive)', fontWeight: '800', letterSpacing: '0.06em', marginBottom: '4px' }}>
+            LAPAK PETANI & PRODUSEN MITRA
+          </div>
+          <h2 className="wise-headline-md" style={{ color: 'var(--wise-text-primary)', marginBottom: '4px' }}>
             {user?.nama_toko || 'Toko Tani Lokal'}
           </h2>
-          <p style={{ fontSize: '13px', color: '#64748b' }}>
+          <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)' }}>
             Pemilik: <strong>{user?.name}</strong> • Rekening Pencairan: <strong>{user?.nama_bank || 'BCA'} ({user?.nomor_rekening || '-'})</strong>
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '16px', background: '#f8fafc', padding: '12px 18px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+        <div style={{ display: 'flex', gap: '20px', background: '#F8FAF8', padding: '16px 24px', borderRadius: '20px', border: '1px solid var(--wise-border-hairline)' }}>
           <div>
-            <div style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>TOTAL SALDO DICAIRKAN</div>
-            <div style={{ fontSize: '16px', fontWeight: '800', color: '#10b981' }}>
+            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>TOTAL SALDO DICAIRKAN</div>
+            <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-accent-positive)' }}>
               Rp {totalDanaDiterima.toLocaleString('id-ID')}
             </div>
           </div>
-          <div style={{ borderLeft: '1px solid #cbd5e1', paddingLeft: '16px' }}>
-            <div style={{ fontSize: '11px', color: '#64748b', fontWeight: '600' }}>DANA DITAHAN SISTEM (ESCROW)</div>
-            <div style={{ fontSize: '16px', fontWeight: '800', color: '#d97706' }}>
+          <div style={{ borderLeft: '1px solid var(--wise-border-hairline)', paddingLeft: '20px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>DANA DITAHAN ESCROW</div>
+            <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-surface-forest)' }}>
               Rp {totalDanaTertahan.toLocaleString('id-ID')}
             </div>
           </div>

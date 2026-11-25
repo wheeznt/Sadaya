@@ -222,10 +222,17 @@ body {
 
 .main-content {
   flex: 1;
-  max-width: 1280px;
+  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
   padding: 24px 16px 48px;
+}
+
+.main-content-landing {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 /* Header & Navbar */
@@ -344,10 +351,12 @@ body {
   align-items: center;
   gap: 6px;
   background: white;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid var(--slate-300);
-  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--wise-border-hairline);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--wise-text-primary);
 }
 
 .quick-switch {
@@ -357,113 +366,126 @@ body {
 }
 
 .switch-label {
-  font-weight: 600;
-  color: var(--slate-600);
+  font-weight: 700;
+  color: var(--wise-text-secondary);
   font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .chip-btn {
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
   font-size: 11.5px;
-  font-weight: 600;
-  border: 1px solid var(--slate-300);
+  font-weight: 700;
+  border: 1px solid var(--wise-border-hairline);
   background: white;
+  color: var(--wise-text-primary);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.2s cubic-bezier(0.8, 0.05, 0.2, 0.95);
 }
 
 .chip-btn:hover {
-  background: var(--slate-100);
-  border-color: var(--slate-400);
+  background: rgba(62, 59, 7, 0.08);
 }
 
 .chip-btn.active-role {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-color: var(--wise-surface-forest);
+}
+
+.table-responsive.card {
+  border-radius: 0px !important;
+  border: 1px solid var(--wise-border-hairline) !important;
+  box-shadow: none !important;
 }
 
 /* Buttons */
 .btn {
-  padding: 9px 18px;
-  border-radius: 8px;
+  padding: 8px 20px;
+  border-radius: 9999px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.8, 0.05, 0.2, 0.95);
   text-decoration: none;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-color: rgb(22, 51, 0);
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  background: #0D1F00;
+  color: #FFFFFF;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: white;
-  border: 1px solid var(--slate-300);
-  color: var(--slate-700);
+  background: rgba(62, 59, 7, 0.07);
+  border-color: var(--wise-border-hairline);
+  color: var(--wise-text-primary);
 }
 
 .btn-secondary:hover {
-  background: var(--slate-100);
-  color: var(--slate-900);
+  background: rgba(62, 59, 7, 0.12);
+  color: var(--wise-text-primary);
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: #DC2626;
   color: white;
+  border-color: #B91C1C;
 }
 
 .btn-danger:hover {
-  background: #dc2626;
+  background: #B91C1C;
 }
 
 .btn-warning {
-  background: var(--accent);
+  background: #D97706;
   color: white;
+  border-color: #B45309;
 }
 
 .btn-warning:hover {
-  background: #d97706;
+  background: #B45309;
 }
 
 .btn-sm {
-  padding: 6px 12px;
-  font-size: 12.5px;
-  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  height: 34px;
 }
 
 .btn-lg {
-  padding: 12px 24px;
-  font-size: 15px;
-  font-weight: 700;
-  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 800;
+  height: 52px;
 }
 
-/* Cards */
+/* Cards (Wise 30px Radius, Hairline Border, Zero Blur Shadow) */
 .card {
-  background: white;
-  border-radius: var(--radius);
-  border: 1px solid var(--slate-200);
-  box-shadow: var(--shadow-sm);
-  padding: 20px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: #FFFFFF;
+  border-radius: 30px;
+  border: 1px solid var(--wise-border-hairline);
+  box-shadow: none;
+  padding: 28px;
+  transition: border-color 0.2s ease;
 }
 
 .card:hover {
-  box-shadow: var(--shadow);
+  border-color: rgba(14, 15, 12, 0.3);
+  box-shadow: none;
 }
 
 /* Product Card */
@@ -583,101 +605,114 @@ body {
   font-weight: 600;
 }
 
-/* Status Badges */
+/* Status Badges (Wise Pill System) */
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 11.5px;
   font-weight: 700;
+  border: 1px solid var(--wise-border-hairline);
+  letter-spacing: 0.02em;
 }
 
 .status-menunggu {
-  background: var(--accent-light);
-  color: #b45309;
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FDE68A;
 }
 
 .status-dibayar {
-  background: var(--info-light);
-  color: #1d4ed8;
+  background: #EFF6FF;
+  color: #1E40AF;
+  border-color: #BFDBFE;
 }
 
 .status-diproses {
-  background: #f3e8ff;
-  color: #7e22ce;
+  background: #F5F3FF;
+  color: #6D28D9;
+  border-color: #DDD6FE;
 }
 
 .status-dikirim {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #A7F3D0;
 }
 
 .status-selesai {
-  background: var(--primary-light);
-  color: var(--primary-hover);
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-color: var(--wise-surface-forest);
 }
 
 .status-batal {
-  background: var(--danger-light);
-  color: var(--danger);
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #FECACA;
 }
 
 /* Form Styles */
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .form-label {
   display: block;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--slate-700);
+  font-weight: 700;
+  color: var(--wise-text-primary);
   margin-bottom: 6px;
 }
 
 .form-control {
   width: 100%;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--slate-300);
-  background: white;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--wise-border-hairline);
+  background: #FFFFFF;
   font-size: 14px;
   font-family: inherit;
-  color: var(--slate-900);
-  transition: all 0.2s;
+  color: var(--wise-text-primary);
+  transition: all 0.2s ease;
+}
+
+textarea.form-control {
+  border-radius: 16px;
 }
 
 .form-control:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  border-color: var(--wise-surface-forest);
+  box-shadow: none;
 }
 
-/* Modals */
+/* Modals (Wise 30px Card Radius, Hairline Border, Zero Blur Shadow) */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
+  background: rgba(14, 15, 12, 0.6);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 20px;
   z-index: 100;
   animation: fadeIn 0.15s ease-out;
 }
 
 .modal-content {
-  background: white;
-  border-radius: 16px;
-  max-width: 560px;
+  background: #FFFFFF;
+  border-radius: 30px;
+  border: 1px solid var(--wise-border-hairline);
+  max-width: 580px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: var(--shadow-xl);
-  padding: 24px;
+  box-shadow: rgba(14, 15, 12, 0.12) 0px 20px 40px;
+  padding: 32px 28px;
   position: relative;
 }
 
@@ -685,31 +720,45 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--slate-200);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wise-border-hairline);
 }
 
 .modal-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--slate-900);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--wise-text-primary);
 }
 
 .modal-close {
-  background: none;
+  background: rgba(62, 59, 7, 0.07);
   border: none;
-  font-size: 20px;
-  color: var(--slate-600);
+  font-size: 18px;
+  color: var(--wise-text-primary);
   cursor: pointer;
-  padding: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
+  transition: background-color 0.15s ease;
 }
 
-/* Tables */
+.modal-close:hover {
+  background: rgba(62, 59, 7, 0.15);
+}
+
+/* Tables (Wise 0px Flat Panel Rule) */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--wise-border-hairline);
+  border-radius: 0px;
 }
 
 .data-table {
@@ -720,33 +769,39 @@ body {
 }
 
 .data-table th {
-  background: var(--slate-50);
-  padding: 12px 14px;
-  font-weight: 700;
-  color: var(--slate-700);
-  border-bottom: 1px solid var(--slate-200);
+  background: #F8FAF8;
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wise-text-secondary);
+  border-bottom: 1px solid var(--wise-border-hairline);
 }
 
 .data-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--slate-200);
-  color: var(--slate-800);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--wise-border-hairline);
+  color: var(--wise-text-primary);
   vertical-align: middle;
 }
 
 .data-table tr:hover {
-  background: #f8fafc;
+  background: #FBFDFB;
 }
 
-/* Escrow Banner */
+/* Escrow Banner (Wise Panel Style) */
 .escrow-banner {
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
-  border: 1px solid #a7f3d0;
-  border-radius: 10px;
-  padding: 14px 16px;
+  background: #F8FAF8;
+  border-left: 4px solid var(--wise-accent-positive);
+  border-top: 1px solid var(--wise-border-hairline);
+  border-bottom: 1px solid var(--wise-border-hairline);
+  border-right: 1px solid var(--wise-border-hairline);
+  border-radius: 0px;
+  padding: 16px 20px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 20px;
 }
 
@@ -756,46 +811,49 @@ body {
 
 .escrow-text h4 {
   font-size: 14px;
-  font-weight: 700;
-  color: #065f46;
-  margin-bottom: 3px;
+  font-weight: 800;
+  color: var(--wise-text-primary);
+  margin-bottom: 4px;
 }
 
 .escrow-text p {
-  font-size: 12.5px;
-  color: #047857;
-  line-height: 1.4;
+  font-size: 13px;
+  color: var(--wise-text-secondary);
+  line-height: 1.5;
 }
 
-/* Tabs */
+/* Tabs (Wise Pill System) */
 .tabs-header {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid var(--slate-200);
-  margin-bottom: 20px;
+  border-bottom: 1px solid var(--wise-border-hairline);
+  margin-bottom: 24px;
+  padding-bottom: 8px;
   overflow-x: auto;
 }
 
 .tab-btn {
-  padding: 10px 18px;
-  font-size: 13.5px;
+  padding: 8px 18px;
+  font-size: 13px;
   font-weight: 700;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--slate-600);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: var(--wise-text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.8, 0.05, 0.2, 0.95);
   white-space: nowrap;
 }
 
 .tab-btn:hover {
-  color: var(--slate-900);
+  background: rgba(62, 59, 7, 0.07);
+  color: var(--wise-text-primary);
 }
 
 .tab-btn.active-tab {
-  color: var(--primary-hover);
-  border-bottom-color: var(--primary);
+  background: var(--wise-surface-forest);
+  color: var(--wise-accent-lime);
+  border-color: var(--wise-surface-forest);
 }
 
 /* Animations */

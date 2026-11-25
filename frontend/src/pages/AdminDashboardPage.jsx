@@ -106,13 +106,16 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div>
-      <div style={{ marginBottom: '20px' }}>
-        <h2 style={{ fontSize: '24px', fontWeight: '800', color: '#0f172a' }}>
-          🛡️ Dashboard Administrator Sistem Sadaya
+    <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
+      <div style={{ marginBottom: '28px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
+          PUSAT KENDALI OPERASIONAL SISTEM
+        </div>
+        <h2 className="wise-headline-md" style={{ color: 'var(--wise-text-primary)' }}>
+          ADMINISTRATOR SISTEM.
         </h2>
-        <p style={{ fontSize: '13.5px', color: '#64748b' }}>
-          Pusat kendali verifikasi pengguna, pemantauan pesanan terlambat, dan rekapitulasi transaksi ekosistem pangan lokal.
+        <p className="wise-body-md" style={{ fontSize: '16px', color: 'var(--wise-text-secondary)', marginTop: '4px' }}>
+          Verifikasi lapak mitra, pemantauan batas waktu pengiriman SLA, dan rekapitulasi perputaran dana escrow hold.
         </p>
       </div>
 

@@ -60,12 +60,15 @@ export default function ProfilePage({ user, onUserUpdated }) {
 
   return (
     <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-      <div className="card">
-        <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#0f172a', marginBottom: '4px' }}>
-          👤 Kelola Akun & Profil Pribadi (UC-15)
+      <div className="card" style={{ padding: '36px 32px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
+          PENGATURAN IDENTITAS PENGGUNA
+        </div>
+        <h2 className="wise-headline-md" style={{ fontSize: '28px', color: 'var(--wise-text-primary)', marginBottom: '6px' }}>
+          PROFIL AKUN SAYA.
         </h2>
-        <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '20px' }}>
-          Atur informasi kontak, alamat koordinat peta, nomor rekening, dan kata sandi akun Anda.
+        <p className="wise-body-md" style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', marginBottom: '24px' }}>
+          Atur informasi kontak, alamat koordinat peta, nomor rekening pencairan, dan kata sandi akun Anda.
         </p>
 
         {msg.text && (
