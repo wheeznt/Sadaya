@@ -81,7 +81,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
             fontSize: '13px',
             marginBottom: '18px',
           }}>
-            {msg.type === 'success' ? '✅ ' : '⚠️ '} {msg.text}
+            {msg.type === 'success' ? '' : '⚠ '} {msg.text}
           </div>
         )}
 
@@ -167,7 +167,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
           {user?.role === 'penjual' && (
             <div style={{ background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', margin: '20px 0' }}>
               <h4 style={{ fontSize: '14px', fontWeight: '700', marginBottom: '12px' }}>
-                🏪 Pengaturan Lapak & Rekening Pencairan Penjual (UC-11)
+                Pengaturan Lapak & Rekening Pencairan Penjual (UC-11)
               </h4>
 
               <div className="form-group">

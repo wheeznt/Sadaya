@@ -30,8 +30,8 @@ export default function Navbar({
           gap: '12px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '500' }}>
-              📍 Titik Radius GPS:
+            <span style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
+              Titik GPS:
             </span>
             <button
               type="button"
@@ -40,13 +40,13 @@ export default function Navbar({
               onClick={onOpenLocation}
               title="Klik untuk ubah lokasi GPS atau manual"
             >
-              <span>🛰️ {currentLocation.alamat || 'Kampus UPI di Cibiru'}</span>
+              <span>{currentLocation.alamat || 'Kampus UPI di Cibiru'}</span>
               <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>[Ubah]</span>
             </button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontWeight: '600', color: 'var(--wise-text-tertiary)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontWeight: '700', color: 'var(--wise-text-tertiary)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Uji Cepat Peran:
             </span>
             <button
@@ -54,48 +54,48 @@ export default function Navbar({
               onClick={() => onSwitchUser('pembeli@sadaya.id')}
               style={{
                 borderRadius: '9999px',
-                padding: '4px 10px',
-                fontSize: '11px',
-                fontWeight: '600',
+                padding: '4px 12px',
+                fontSize: '11.5px',
+                fontWeight: '700',
                 cursor: 'pointer',
                 border: '1px solid var(--wise-border-hairline)',
                 background: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
                 color: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
               }}
             >
-              🛒 Pembeli
+              Pembeli
             </button>
             <button
               type="button"
               onClick={() => onSwitchUser('tani_makmur@sadaya.id')}
               style={{
                 borderRadius: '9999px',
-                padding: '4px 10px',
-                fontSize: '11px',
-                fontWeight: '600',
+                padding: '4px 12px',
+                fontSize: '11.5px',
+                fontWeight: '700',
                 cursor: 'pointer',
                 border: '1px solid var(--wise-border-hairline)',
                 background: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
                 color: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
               }}
             >
-              🌾 Penjual Aktif
+              Penjual Aktif
             </button>
             <button
               type="button"
               onClick={() => onSwitchUser('admin@sadaya.id')}
               style={{
                 borderRadius: '9999px',
-                padding: '4px 10px',
-                fontSize: '11px',
-                fontWeight: '600',
+                padding: '4px 12px',
+                fontSize: '11.5px',
+                fontWeight: '700',
                 cursor: 'pointer',
                 border: '1px solid var(--wise-border-hairline)',
                 background: user?.email === 'admin@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
                 color: user?.email === 'admin@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
               }}
             >
-              👑 Admin
+              Admin
             </button>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function Navbar({
               fontWeight: '900',
               border: '1px solid rgba(22, 51, 0, 0.1)',
             }}>
-              🌱
+              S
             </div>
             <div>
               <span style={{
@@ -280,7 +280,7 @@ export default function Navbar({
                   onClick={() => setActiveTab('profile')}
                   style={{ height: '38px' }}
                 >
-                  👤 {user.name.split(' ')[0]}
+                  {user.name.split(' ')[0]} ({user.role})
                 </button>
                 <button
                   type="button"

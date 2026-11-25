@@ -135,7 +135,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3 className="modal-title">
-            {isLoginTab ? '🔐 Masuk ke Akun Anda' : '📝 Registrasi Akun Baru'}
+            {isLoginTab ? 'Masuk ke Akun Anda' : 'Registrasi Akun Baru'}
           </h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
@@ -159,13 +159,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
 
         {errorMsg && (
           <div style={{ background: '#fee2e2', border: '1px solid #f87171', color: '#991b1b', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' }}>
-            ⚠️ {errorMsg}
+            {errorMsg}
           </div>
         )}
 
         {successMsg && (
           <div style={{ background: '#ecfdf5', border: '1px solid #6ee7b7', color: '#065f46', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' }}>
-            ✅ {successMsg}
+            {successMsg}
           </div>
         )}
 
@@ -176,28 +176,28 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             <div style={{
               background: '#F8FAF8',
               border: '1px solid #e2e8f0',
-              borderRadius: '10px',
-              padding: '10px 12px',
-              marginBottom: '16px',
+              borderRadius: '14px',
+              padding: '12px 14px',
+              marginBottom: '18px',
             }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', marginBottom: '6px', textTransform: 'uppercase' }}>
-                ⚡ Pilih Akun Demo (Otomatis Terisi):
+              <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Pilih Akun Demo (Otomatis Terisi):
               </div>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => { setEmail('pembeli@sadaya.id'); setPassword('password'); }}
                   style={{
                     background: '#FFFFFF',
                     border: '1px solid #cbd5e1',
-                    padding: '4px 10px',
+                    padding: '5px 12px',
                     borderRadius: '9999px',
                     fontSize: '11.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
-                  🛒 Pembeli (pembeli@sadaya.id)
+                  Pembeli (pembeli@sadaya.id)
                 </button>
                 <button
                   type="button"
@@ -205,14 +205,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   style={{
                     background: '#FFFFFF',
                     border: '1px solid #cbd5e1',
-                    padding: '4px 10px',
+                    padding: '5px 12px',
                     borderRadius: '9999px',
                     fontSize: '11.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
-                  🌾 Penjual (tani_makmur@sadaya.id)
+                  Penjual (tani_makmur@sadaya.id)
                 </button>
                 <button
                   type="button"
@@ -220,14 +220,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   style={{
                     background: '#FFFFFF',
                     border: '1px solid #cbd5e1',
-                    padding: '4px 10px',
+                    padding: '5px 12px',
                     borderRadius: '9999px',
                     fontSize: '11.5px',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
-                  👑 Admin (admin@sadaya.id)
+                  Admin (admin@sadaya.id)
                 </button>
               </div>
             </div>
@@ -299,7 +299,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   style={{ fontSize: '13px', padding: '8px' }}
                   onClick={() => setRole('pembeli')}
                 >
-                  🛒 Pembeli Pangan
+                  Pembeli Pangan
                 </button>
                 <button
                   type="button"
@@ -307,7 +307,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   style={{ fontSize: '13px', padding: '8px' }}
                   onClick={() => setRole('penjual')}
                 >
-                  🌾 Penjual / Petani
+                  Penjual / Petani
                 </button>
               </div>
             </div>
@@ -401,7 +401,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             {role === 'penjual' && (
               <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
                 <h4 style={{ fontSize: '13px', color: '#0f172a', marginBottom: '10px', fontWeight: '700' }}>
-                  🏪 Informasi Toko Pangan & Rekening Pencairan
+                  Informasi Toko Pangan & Rekening Pencairan
                 </h4>
                 <p style={{ fontSize: '11.5px', color: '#64748b', marginBottom: '12px' }}>
                   Catatan: Akun penjual baru akan berstatus <em>"Menunggu Verifikasi Admin"</em> sebelum dapat menambahkan produk (Aturan SRS).

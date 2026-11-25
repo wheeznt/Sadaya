@@ -16,7 +16,8 @@ export default function ProductCard({ product, onSelect }) {
         background: '#FFFFFF',
       }}
     >
-      <div className="product-img-wrapper" style={{ height: '190px', position: 'relative' }}>
+      {/* Product Image & Floating Distance Pill Only (No Collision) */}
+      <div className="product-img-wrapper" style={{ height: '180px', position: 'relative' }}>
         <img
           src={product.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80'}
           alt={product.nama_produk}
@@ -36,39 +37,34 @@ export default function ProductCard({ product, onSelect }) {
               color: isNearby ? 'var(--wise-accent-lime)' : '#FFFFFF',
               borderRadius: '9999px',
               padding: '4px 12px',
-              fontSize: '11.5px',
+              fontSize: '11px',
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
               border: '1px solid rgba(255, 255, 255, 0.2)',
+              letterSpacing: '0.02em',
             }}
           >
-            <span>📍 {product.jarak_km} km</span>
-            {isNearby && <span style={{ fontSize: '10px', color: 'var(--wise-accent-lime)' }}>• Terdekat</span>}
+            <span>{product.jarak_km} km</span>
+            {isNearby && <span style={{ color: 'var(--wise-accent-lime)', fontWeight: 800 }}>• Terdekat</span>}
           </div>
         )}
-
-        <div
-          style={{
-            position: 'absolute',
-            top: '12px',
-            right: '12px',
-            background: 'rgba(255, 255, 255, 0.92)',
-            backdropFilter: 'blur(8px)',
-            color: 'var(--wise-text-primary)',
-            borderRadius: '9999px',
-            padding: '4px 12px',
-            fontSize: '11px',
-            fontWeight: 700,
-            border: '1px solid var(--wise-border-hairline)',
-          }}
-        >
-          {product.kategori}
-        </div>
       </div>
 
-      <div className="product-body" style={{ padding: '24px 22px 20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <div className="product-body" style={{ padding: '20px 22px 18px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        {/* Category as Eyebrow Label (Wise Typography Spec) */}
+        <div style={{
+          fontSize: '11px',
+          fontWeight: 800,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          color: 'var(--wise-text-tertiary)',
+          marginBottom: '6px',
+        }}>
+          {product.kategori}
+        </div>
+
         <h3
           style={{
             fontSize: '17px',
@@ -81,9 +77,8 @@ export default function ProductCard({ product, onSelect }) {
           {product.nama_produk}
         </h3>
 
-        <div style={{ fontSize: '12.5px', color: 'var(--wise-text-secondary)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
-          <span>🏪</span>
-          <strong>{product.seller?.nama_toko || product.seller?.name || 'Lapak Pangan'}</strong>
+        <div style={{ fontSize: '12.5px', color: 'var(--wise-text-secondary)', marginBottom: '14px' }}>
+          Toko: <strong>{product.seller?.nama_toko || product.seller?.name || 'Lapak Pangan'}</strong>
         </div>
 
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '16px' }}>

@@ -50,7 +50,7 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3 className="modal-title">💳 Simulasi Payment Gateway (UC-08)</h3>
+          <h3 className="modal-title">Simulasi Payment Gateway (UC-08)</h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
@@ -83,7 +83,9 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
         </div>
 
         <div className="escrow-banner">
-          <div className="escrow-icon">🔒</div>
+          <div className="escrow-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
           <div className="escrow-text">
             <h4>Mekanisme Penahanan Dana (Escrow)</h4>
             <p>
@@ -94,7 +96,7 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
 
         {errorMsg && (
           <div style={{ background: '#fee2e2', color: '#991b1b', padding: '10px', borderRadius: '6px', fontSize: '13px', marginBottom: '12px' }}>
-            ⚠️ {errorMsg}
+            ⚠ {errorMsg}
           </div>
         )}
 
@@ -105,7 +107,7 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
             onClick={handlePaySuccess}
             disabled={loading}
           >
-            {loading ? 'Menghubungkan ke Gateway...' : '✅ Bayar Sekarang (Simulasi Berhasil)'}
+            {loading ? 'Menghubungkan ke Gateway...' : 'Bayar Sekarang (Simulasi Berhasil)'}
           </button>
 
           <button
@@ -115,7 +117,7 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
             onClick={handleSimulateFail}
             disabled={loading}
           >
-            ❌ Simulasi Pembayaran Gagal / Kedaluwarsa (Exception Flow)
+            Simulasi Pembayaran Gagal / Kedaluwarsa (Exception Flow)
           </button>
         </div>
       </div>

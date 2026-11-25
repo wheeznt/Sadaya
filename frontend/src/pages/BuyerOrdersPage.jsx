@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
+import FarmerLoader from '../components/FarmerLoader';
 
 export default function BuyerOrdersPage({ onOpenPayment }) {
   const [orders, setOrders] = useState([]);
@@ -54,17 +55,17 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
   const getStatusBadge = (status) => {
     switch (status) {
       case 'Menunggu Pembayaran':
-        return <span className="status-badge status-menunggu">⏳ Menunggu Pembayaran</span>;
+        return <span className="status-badge status-menunggu">Menunggu Pembayaran</span>;
       case 'Dibayar':
-        return <span className="status-badge status-dibayar">💳 Dibayar (Dana Ditahan)</span>;
+        return <span className="status-badge status-dibayar">Dibayar (Dana Ditahan)</span>;
       case 'Diproses':
-        return <span className="status-badge status-diproses">📦 Sedang Diproses Penjual</span>;
+        return <span className="status-badge status-diproses">Diproses Penjual</span>;
       case 'Dikirim':
-        return <span className="status-badge status-dikirim">🚚 Dalam Pengiriman</span>;
+        return <span className="status-badge status-dikirim">Dalam Pengiriman</span>;
       case 'Selesai':
-        return <span className="status-badge status-selesai">✅ Selesai (Dana Diteruskan)</span>;
+        return <span className="status-badge status-selesai">Selesai (Dana Diteruskan)</span>;
       case 'Dibatalkan':
-        return <span className="status-badge status-batal">❌ Dibatalkan</span>;
+        return <span className="status-badge status-batal">Dibatalkan</span>;
       default:
         return <span className="status-badge">{status}</span>;
     }
@@ -89,7 +90,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
           </p>
         </div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={fetchOrders}>
-          🔄 Segarkan Data
+          Segarkan Data
         </button>
       </div>
 
@@ -108,9 +109,11 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
-          ⏳ Memuat daftar pesanan...
-        </div>
+        <FarmerLoader
+          title="MEMUAT STATUS PESANAN..."
+          subtitle="Sinkronisasi status penahanan dana (Escrow Hold) & log pelacakan kurir pangan"
+          badge="Sadaya Is On It!"
+        />
       ) : filteredOrders.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
           <p style={{ color: '#64748b', fontSize: '14px' }}>Belum ada pesanan dengan status "{filterStatus}".</p>
@@ -130,7 +133,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                       {new Date(order.tanggal_pesanan).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </div>
                     <div style={{ fontSize: '13px', color: '#334155', fontWeight: '600' }}>
-                      🏪 Penjual: {order.seller?.nama_toko || order.seller?.name}
+                      Penjual: {order.seller?.nama_toko || order.seller?.name}
                     </div>
                   </div>
                   <div>
@@ -155,11 +158,11 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                       {order.kuantitas} unit &times; Rp {Number(order.harga_satuan).toLocaleString('id-ID')}
                     </div>
                     <div style={{ fontSize: '12px', color: '#475569', marginTop: '4px' }}>
-                      📍 Alamat Tujuan: {order.alamat_tujuan}
+                      Alamat Tujuan: {order.alamat_tujuan}
                     </div>
                     {order.kurir && (
                       <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '2px', fontWeight: '600' }}>
-                        🚚 Ekspedisi: {order.kurir} (No. Resi: {order.nomor_resi})
+                        Ekspedisi: {order.kurir} (No. Resi: {order.nomor_resi})
                         {order.estimasi_sampai && (
                           <span style={{ color: '#64748b', marginLeft: '6px' }}>
                             • Estimasi Sampai: {new Date(order.estimasi_sampai).toLocaleDateString('id-ID')}
@@ -202,7 +205,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                         style={{ background: '#059669' }}
                         onClick={() => setConfirmModalOrder(order)}
                       >
-                        📦 Konfirmasi Pesanan Diterima
+                        Konfirmasi Pesanan Diterima
                       </button>
                     )}
                   </div>
@@ -211,7 +214,9 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                 {/* Banner Status Escrow */}
                 {isHold && (
                   <div style={{ marginTop: '14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', color: '#166534', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>🛡️</span>
+                    <span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
                     <span>
                       <strong>Status Dana: DITAHAN SISTEM (HOLD).</strong> Dana Anda aman tersimpan dan baru akan diteruskan ke penjual setelah Anda mengonfirmasi pesanan telah sampai dan sesuai.
                     </span>
@@ -220,7 +225,9 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
 
                 {order.status_pesanan === 'Selesai' && order.payout_record && (
                   <div style={{ marginTop: '14px', background: '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: '8px', padding: '8px 12px', fontSize: '12px', color: '#065f46', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>💸</span>
+                    <span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
                     <span>
                       <strong>Transaksi Tuntas:</strong> Dana sebesar Rp {Number(order.payout_record.nominal).toLocaleString('id-ID')} telah sukses dicairkan ke rekening penjual ({order.payout_record.nama_bank} - {order.payout_record.nomor_rekening}).
                     </span>
@@ -237,7 +244,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
         <div className="modal-overlay" onClick={() => setConfirmModalOrder(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">📦 Konfirmasi Penerimaan Pesanan (UC-09)</h3>
+              <h3 className="modal-title">Konfirmasi Penerimaan Pesanan (UC-09)</h3>
               <button className="modal-close" onClick={() => setConfirmModalOrder(null)}>&times;</button>
             </div>
 
@@ -246,7 +253,9 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
             </p>
 
             <div className="escrow-banner">
-              <div className="escrow-icon">💰</div>
+              <div className="escrow-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
               <div className="escrow-text">
                 <h4>Pencairan Dana Penjualan (UC-11)</h4>
                 <p>

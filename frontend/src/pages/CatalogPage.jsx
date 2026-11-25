@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
 import ProductCard from '../components/ProductCard';
+import FarmerLoader from '../components/FarmerLoader';
 
 export default function CatalogPage({ currentLocation, onSelectProduct }) {
   const [products, setProducts] = useState([]);
@@ -75,7 +76,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
           }}>
-            <span>📍 PANGAN LOKAL BANDUNG TIMUR</span>
+            <span>PANGAN LOKAL BANDUNG TIMUR</span>
             <span>•</span>
             <span>HAVERSINE RADIUS</span>
           </div>
@@ -95,10 +96,23 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
       <div className="card" style={{ marginBottom: '32px', padding: '24px 28px' }}>
         <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div style={{ flex: '1 1 280px', position: 'relative' }}>
+            <span style={{
+              position: 'absolute',
+              left: '16px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              color: 'var(--wise-text-tertiary)',
+              pointerEvents: 'none',
+              display: 'flex',
+              alignItems: 'center',
+            }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
             <input
               type="text"
               className="form-control"
-              placeholder="🔍 Cari nama komoditas pangan (contoh: beras, cabai, telur)..."
+              style={{ paddingLeft: '44px' }}
+              placeholder="Cari nama komoditas pangan (contoh: beras, cabai, telur)..."
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
             />
@@ -123,25 +137,14 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
           </button>
         </form>
 
-        {/* Category Pills (Wise Pill Rail) */}
-        <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
+        {/* Category Pills (Wise Pill Rail with Smooth Hover, Scale & Shine Animation) */}
+        <div className="category-pill-rail">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
+              className={`category-pill ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
-              style={{
-                borderRadius: '9999px',
-                padding: '6px 16px',
-                fontSize: '13px',
-                fontWeight: selectedCategory === cat ? 800 : 600,
-                border: selectedCategory === cat ? '1px solid var(--wise-surface-forest)' : '1px solid var(--wise-border-hairline)',
-                background: selectedCategory === cat ? 'var(--wise-surface-forest)' : 'rgba(62, 59, 7, 0.05)',
-                color: selectedCategory === cat ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.2s cubic-bezier(0.8, 0.05, 0.2, 0.95)',
-              }}
             >
               {cat}
             </button>
@@ -151,14 +154,17 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
 
       {/* Hasil Produk */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
-          <div style={{ fontSize: '32px', marginBottom: '8px' }}>⏳</div>
-          <p>Memuat katalog produk pangan terdekat...</p>
-        </div>
+        <FarmerLoader
+          title="MEMUAT KATALOG PANGAN..."
+          subtitle="Menghitung jarak terdekat via Radius Haversine GPS & memeriksa ketersediaan stok petani"
+          badge="Sadaya Is On It!"
+        />
       ) : products.length === 0 ? (
         /* Exception Flow UC-04: Produk Tidak Ditemukan */
         <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
-          <div style={{ fontSize: '42px', marginBottom: '12px' }}>🌾❌</div>
+          <div style={{ marginBottom: '12px' }}>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
           <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#0f172a', marginBottom: '6px' }}>
             Produk tidak ditemukan
           </h3>

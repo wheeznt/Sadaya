@@ -295,7 +295,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
             style={{ background: '#059669', whiteSpace: 'nowrap' }}
             onClick={handleQuickVerify}
           >
-            ⚡ Verifikasi Toko Ini Sekarang (Mode Uji)
+            Verifikasi Toko Ini Sekarang (Mode Uji)
           </button>
         </div>
       )}
@@ -337,21 +337,21 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           className={`tab-btn ${activeTab === 'products' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('products')}
         >
-          📦 Katalog Produk Lapak ({products.length})
+          Katalog Produk Lapak ({products.length})
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'orders' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('orders')}
         >
-          📥 Pesanan Masuk ({orders.length})
+          Pesanan Masuk ({orders.length})
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'payouts' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('payouts')}
         >
-          💸 Riwayat Pencairan Dana
+          Riwayat Pencairan Dana
         </button>
       </div>
 
@@ -367,19 +367,21 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               className="btn btn-primary"
               onClick={openAddProductModal}
             >
-              ➕ Tambah / Listing Produk Baru
+              Tambah / Listing Produk Baru
             </button>
           </div>
 
           {products.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
-              <div style={{ fontSize: '36px', marginBottom: '10px' }}>📦</div>
+              <div style={{ marginBottom: '10px' }}>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
               <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '6px' }}>Belum ada produk di lapak Anda</h4>
               <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '16px' }}>
                 Mulai pasarkan produk pangan lokal Anda (beras, sayur, cabai, telur, rempah) ke pembeli sekitar.
               </p>
               <button type="button" className="btn btn-primary btn-sm" onClick={openAddProductModal}>
-                ➕ Tambah Produk Pertama Sekarang
+                Tambah Produk Pertama Sekarang
               </button>
             </div>
           ) : (
@@ -460,13 +462,15 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               Kelola dan proses alur pesanan yang masuk dari pembeli (Menunggu Pembayaran &rarr; Dibayar &rarr; Diproses &rarr; Dikirim)
             </span>
             <button type="button" className="btn btn-secondary btn-sm" onClick={fetchData}>
-              🔄 Refresh Pesanan
+              Refresh Pesanan
             </button>
           </div>
 
           {orders.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
-              <div style={{ fontSize: '36px', marginBottom: '10px' }}>📥</div>
+              <div style={{ marginBottom: '10px' }}>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              </div>
               <h4 style={{ fontSize: '16px', fontWeight: '700', color: '#0f172a' }}>Belum ada pesanan masuk</h4>
               <p style={{ color: '#64748b', fontSize: '13px' }}>
                 Pesanan dari pembeli akan muncul di sini secara real-time.
@@ -513,7 +517,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                     </div>
                     {ord.kurir && (
                       <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '4px', fontWeight: '600' }}>
-                        🚚 Ekspedisi: {ord.kurir} • No. Resi: <strong>{ord.nomor_resi}</strong>
+                        Ekspedisi: {ord.kurir} • No. Resi: <strong>{ord.nomor_resi}</strong>
                       </div>
                     )}
                   </div>
@@ -536,7 +540,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                           onClick={() => handleProcessOrder(ord.id)}
                           title="Langsung proses pesanan dan catat pembayaran lunas"
                         >
-                          ⚡ Mulai Proses Pesanan
+                          Mulai Proses Pesanan
                         </button>
                         <span style={{ fontSize: '11px', color: '#64748b' }}>
                           (Pembayaran akan otomatis diverifikasi)
@@ -551,7 +555,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                         style={{ background: '#10b981', fontWeight: '700' }}
                         onClick={() => handleProcessOrder(ord.id)}
                       >
-                        ⚡ Mulai Proses Pesanan (Siapkan Pangan)
+                        Mulai Proses Pesanan (Siapkan Pangan)
                       </button>
                     )}
 
@@ -564,19 +568,19 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                           setNomorResi('RESI-' + Math.floor(100000 + Math.random() * 900000));
                         }}
                       >
-                        🚚 Kirim Pesanan (Input Resi & Kurir)
+                        Kirim Pesanan (Input Resi & Kurir)
                       </button>
                     )}
 
                     {ord.status_pesanan === 'Dikirim' && (
                       <span style={{ fontSize: '12.5px', color: '#0284c7', fontWeight: '700', background: '#e0f2fe', padding: '6px 12px', borderRadius: '6px' }}>
-                        🚚 Dalam Perjalanan ke Pembeli
+                        Dalam Perjalanan ke Pembeli
                       </span>
                     )}
 
                     {ord.status_pesanan === 'Selesai' && (
                       <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: '700', background: '#dcfce7', padding: '6px 12px', borderRadius: '6px' }}>
-                        ✅ Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Masuk ke Rekening
+                        Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Masuk ke Rekening
                       </span>
                     )}
                   </div>
@@ -591,7 +595,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       {activeTab === 'payouts' && (
         <div className="card">
           <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '14px' }}>
-            💸 Riwayat Pencairan Dana Otomatis ke Rekening Penjual (UC-11)
+            Riwayat Pencairan Dana Otomatis ke Rekening Penjual (UC-11)
           </h3>
           <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
             Setiap kali pembeli mengonfirmasi bahwa produk telah diterima (UC-09), sistem secara otomatis memicu transfer dana penahanan (escrow payout) ke rekening bank Anda.
@@ -640,7 +644,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           <div className="modal-content" style={{ maxWidth: '640px' }} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">
-                {editingProduct ? '✏️ Ubah Data Produk Pangan' : '➕ Tambah / Listing Produk Pangan Baru'}
+                {editingProduct ? 'Ubah Data Produk Pangan' : 'Tambah / Listing Produk Pangan Baru'}
               </h3>
               <button className="modal-close" onClick={() => setIsProductModalOpen(false)}>&times;</button>
             </div>
@@ -649,7 +653,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
             {!editingProduct && (
               <div style={{ background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
                 <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155', display: 'block', marginBottom: '8px' }}>
-                  ⚡ Isi Otomatis dengan Template Pangan Cepat:
+                  Isi Otomatis dengan Template Pangan Cepat:
                 </span>
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                   {quickTemplates.map((tpl, i) => (
@@ -669,7 +673,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
 
             {productError && (
               <div style={{ background: '#fee2e2', color: '#991b1b', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px', border: '1px solid #f87171' }}>
-                ⚠️ <strong>Perhatian:</strong> {productError}
+                ⚠ <strong>Perhatian:</strong> {productError}
               </div>
             )}
 
@@ -785,7 +789,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         <div className="modal-overlay" onClick={() => setShippingOrder(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">🚚 Kirim Pesanan Pangan</h3>
+              <h3 className="modal-title">Kirim Pesanan Pangan</h3>
               <button className="modal-close" onClick={() => setShippingOrder(null)}>&times;</button>
             </div>
 

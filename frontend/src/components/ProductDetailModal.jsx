@@ -74,7 +74,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" style={{ maxWidth: '620px' }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3 className="modal-title">📦 Detail & Pemesanan Produk Pangan</h3>
+          <h3 className="modal-title">Detail & Pemesanan Produk Pangan</h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
@@ -93,11 +93,11 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
               Rp {harga.toLocaleString('id-ID')} / satuan
             </div>
             <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
-              🏪 Toko: <strong>{product.seller?.nama_toko || product.seller?.name}</strong>
+              Toko: <strong>{product.seller?.nama_toko || product.seller?.name}</strong>
             </div>
             {product.jarak_km !== null && (
               <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '2px', fontWeight: '600' }}>
-                📍 Jarak dari Anda: {product.jarak_km} km
+                Jarak dari Anda: {product.jarak_km} km
               </div>
             )}
             <div style={{ fontSize: '12px', color: '#475569', marginTop: '6px' }}>
@@ -111,7 +111,9 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
         </div>
 
         <div className="escrow-banner">
-          <div className="escrow-icon">🛡️</div>
+          <div className="escrow-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
           <div className="escrow-text">
             <h4>Jaminan Transaksi Aman (Sistem Escrow / Dana Ditahan)</h4>
             <p>
@@ -122,7 +124,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
 
         {errorMsg && (
           <div style={{ background: '#fee2e2', border: '1px solid #f87171', color: '#991b1b', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' }}>
-            ⚠️ <strong>Validasi Gagal:</strong> {errorMsg}
+            ⚠ <strong>Validasi Gagal:</strong> {errorMsg}
           </div>
         )}
 
@@ -174,12 +176,12 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
             {/* Error badge spesifik UC-07 */}
             {isTooLow && (
               <div style={{ color: '#dc2626', fontSize: '12px', fontWeight: '600', marginTop: '4px' }}>
-                ❌ Jumlah kurang dari batas minimum pembelian ({minBeli}).
+                Jumlah kurang dari batas minimum pembelian ({minBeli}).
               </div>
             )}
             {isTooHigh && (
               <div style={{ color: '#dc2626', fontSize: '12px', fontWeight: '600', marginTop: '4px' }}>
-                ❌ Jumlah melebihi stok yang tersedia ({stok}).
+                Jumlah melebihi stok yang tersedia ({stok}).
               </div>
             )}
 

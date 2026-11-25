@@ -57,7 +57,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3 className="modal-title">📍 Pengaturan Lokasi & GPS Pembeli</h3>
+          <h3 className="modal-title">Pengaturan Lokasi</h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
@@ -72,7 +72,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
             onClick={handleDetectGPS}
             disabled={detecting}
           >
-            {detecting ? '⏳ Mendeteksi...' : '🛰️ Deteksi GPS Perangkat Saya'}
+            {detecting ? 'Mendeteksi...' : 'Deteksi GPS Perangkat Saya'}
           </button>
         </div>
 

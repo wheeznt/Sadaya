@@ -126,28 +126,28 @@ export default function AdminDashboardPage() {
           className={`tab-btn ${activeTab === 'users' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('users')}
         >
-          👥 Manajemen Pengguna (UC-12)
+          Manajemen Pengguna (UC-12)
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'overdue' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('overdue')}
         >
-          ⚠️ Pemantauan Keterlambatan (UC-13)
+          Pemantauan Keterlambatan (UC-13)
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'reports' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('reports')}
         >
-          📊 Laporan & Rekapitulasi (UC-14)
+          Laporan & Rekapitulasi (UC-14)
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'payouts' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('payouts')}
         >
-          💸 Riwayat Payout Penjual
+          Riwayat Payout Penjual
         </button>
       </div>
 
@@ -170,7 +170,7 @@ export default function AdminDashboardPage() {
               </select>
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={fetchUsers}>
-              🔄 Refresh Data
+              Refresh Data
             </button>
           </div>
 
@@ -307,7 +307,7 @@ export default function AdminDashboardPage() {
         <div>
           <div className="card" style={{ marginBottom: '18px', background: '#fffbeb', border: '1px solid #fde68a' }}>
             <h4 style={{ fontSize: '15px', fontWeight: '800', color: '#92400e', marginBottom: '4px' }}>
-              ⚠️ Log Pesanan Terlambat (Melebihi Estimasi Waktu Sampai)
+              Log Pesanan Terlambat (Melebihi Estimasi Waktu Sampai)
             </h4>
             <p style={{ fontSize: '13px', color: '#b45309' }}>
               Sesuai skenario <strong>UC-13</strong> di SRS, sistem mendeteksi transaksi pangan berstatus "Dikirim" yang tanggal estimasi sampai-nya telah lewat dari waktu sekarang. Admin dapat memantau untuk melakukan intervensi atau menghubungi pihak ekspedisi/penjual.
@@ -316,7 +316,9 @@ export default function AdminDashboardPage() {
 
           {overdueOrders.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
-              <div style={{ fontSize: '36px', marginBottom: '10px' }}>✅</div>
+              <div style={{ marginBottom: '10px' }}>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
               <h4 style={{ fontWeight: '700', color: '#16a34a' }}>Tidak Ada Pesanan Terlambat</h4>
               <p style={{ color: '#64748b', fontSize: '13px' }}>Semua pengiriman pesanan pangan saat ini berjalan tepat waktu.</p>
             </div>
@@ -373,7 +375,7 @@ export default function AdminDashboardPage() {
           {/* Form Filter Periode (UC-14) */}
           <div className="card" style={{ marginBottom: '20px' }}>
             <h4 style={{ fontSize: '15px', fontWeight: '700', marginBottom: '14px', color: '#0f172a' }}>
-              🔍 Filter Periode & Kategori Laporan Transaksi
+              Filter Periode & Kategori Laporan Transaksi
             </h4>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
               <div>
@@ -501,7 +503,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'payouts' && (
         <div className="card">
           <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '14px' }}>
-            💸 Riwayat Pencairan Dana ke Penjual (Escrow Payout Log)
+            Riwayat Pencairan Dana ke Penjual (Escrow Payout Log)
           </h3>
           <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
             Log otomatis ketika pembeli mengonfirmasi pesanan diterima (UC-09, UC-11).
