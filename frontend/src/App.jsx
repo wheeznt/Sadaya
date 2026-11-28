@@ -26,20 +26,28 @@ export default function App() {
     alamat: 'Kampus UPI di Cibiru, Bandung Timur',
   });
 
-  const [activeTab, setActiveTab] = useState('landing');
+  // Beranda awal: jika belum login, buka 'landing' (deskripsi & perkenalan aplikasi).
+  // Jika sudah login, beranda langsung buka 'catalog' (Katalog Pangan seperti Shopee/Tokped).
+  const [activeTab, setActiveTab] = useState(() => {
+    const saved = localStorage.getItem('sadaya_user');
+    if (saved) {
+      try {
+        const u = JSON.parse(saved);
+        if (u.role === 'admin') return 'admin_dashboard';
+        if (u.role === 'penjual') return 'seller_dashboard';
+        return 'catalog'; // Beranda pembeli = Katalog Pangan
+      } catch (e) {
+        return 'landing';
+      }
+    }
+    return 'landing';
+  });
 
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [payingOrder, setPayingOrder] = useState(null);
-
-  // Otomatis login awal sebagai pembeli jika belum login (agar aplikasi langsung siap didemokan)
-  useEffect(() => {
-    if (!user) {
-      handleSwitchUser('pembeli@sadaya.id', false);
-    }
-  }, []);
 
   // Quick switch akun untuk kemudahan pengujian sistem & presentasi dosen
   const handleSwitchUser = async (email, redirect = true) => {
@@ -59,7 +67,7 @@ export default function App() {
         } else if (res.data.user.role === 'penjual') {
           setActiveTab('seller_dashboard');
         } else {
-          setActiveTab('catalog');
+          setActiveTab('catalog'); // Beranda pembeli = Katalog Pangan
         }
       }
     } catch (err) {
@@ -76,7 +84,7 @@ export default function App() {
     localStorage.removeItem('sadaya_token');
     localStorage.removeItem('sadaya_user');
     setUser(null);
-    setActiveTab('catalog');
+    setActiveTab('landing'); // Setelah logout, arahkan kembali ke Landing Page perkenalan
   };
 
   const handleOrderSuccess = (newOrder) => {

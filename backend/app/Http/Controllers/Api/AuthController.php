@@ -122,6 +122,7 @@ class AuthController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'profile_picture' => 'nullable|string',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'phone' => 'nullable|string|max:20',
             'alamat' => 'nullable|string',
@@ -144,6 +145,10 @@ class AuthController extends Controller
             'longitude' => $validated['longitude'] ?? $user->longitude,
             'catatan_alamat' => $validated['catatan_alamat'] ?? $user->catatan_alamat,
         ];
+
+        if (array_key_exists('profile_picture', $validated)) {
+            $updateData['profile_picture'] = $validated['profile_picture'];
+        }
 
         if ($user->role === 'penjual') {
             $updateData['nama_toko'] = $validated['nama_toko'] ?? $user->nama_toko;

@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import api from '../api';
+import AvatarCropModal from '../components/AvatarCropModal';
 
 export default function ProfilePage({ user, onUserUpdated }) {
   const [name, setName] = useState(user?.name || '');
+  const [profilePicture, setProfilePicture] = useState(user?.profile_picture || '');
+  const [cropSource, setCropSource] = useState('');
+  const [isCropOpen, setIsCropOpen] = useState(false);
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [alamat, setAlamat] = useState(user?.alamat || '');
@@ -19,6 +23,27 @@ export default function ProfilePage({ user, onUserUpdated }) {
 
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
+  const fileInputRef = useRef(null);
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setMsg({ type: 'error', text: 'File harus berupa gambar (JPG, PNG, WEBP).' });
+      e.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      setCropSource(event.target.result);
+      setIsCropOpen(true);
+      setMsg({ type: '', text: '' });
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const handleUpdate = async (e) => {
     e.preventDefault();
@@ -28,6 +53,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
     try {
       const payload = {
         name,
+        profile_picture: profilePicture || null,
         email,
         phone,
         alamat,
@@ -86,6 +112,103 @@ export default function ProfilePage({ user, onUserUpdated }) {
         )}
 
         <form onSubmit={handleUpdate}>
+          {/* Pengaturan Foto Profil */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '20px',
+            padding: '20px',
+            background: '#F9FCF8',
+            borderRadius: '16px',
+            border: '1px solid var(--wise-border-hairline)',
+            marginBottom: '24px',
+            flexWrap: 'wrap',
+          }}>
+            <div style={{
+              width: '80px',
+              height: '80px',
+              borderRadius: '9999px',
+              overflow: 'hidden',
+              background: 'var(--wise-surface-muted)',
+              color: 'var(--wise-surface-forest)',
+              border: '2px solid var(--wise-border-hairline)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}>
+              {profilePicture ? (
+                <img
+                  src={profilePicture}
+                  alt="Foto Profil"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              ) : (
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              )}
+            </div>
+
+            <div style={{ flex: 1, minWidth: '200px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--wise-text-primary)', marginBottom: '4px' }}>
+                Foto Profil Akun
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', marginBottom: '12px', lineHeight: 1.4 }}>
+                Format JPG, PNG, atau WEBP. Gambar otomatis dipotong persegi dan dikompresi ringan.
+              </div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                  style={{ display: 'none' }}
+                />
+                <button
+                  type="button"
+                  className="wise-btn-glass"
+                  onClick={() => fileInputRef.current?.click()}
+                  style={{ height: '36px', fontSize: '13px', padding: '0 16px' }}
+                >
+                  {profilePicture ? 'Ganti Foto Profil' : 'Unggah Foto Profil'}
+                </button>
+                {profilePicture && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfilePicture('');
+                      if (fileInputRef.current) fileInputRef.current.value = '';
+                    }}
+                    style={{
+                      height: '36px',
+                      padding: '0 14px',
+                      borderRadius: '9999px',
+                      border: '1px solid #fecaca',
+                      background: '#fef2f2',
+                      color: '#b91c1c',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Hapus Foto
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div className="form-group">
             <label className="form-label">Peran Akun</label>
             <input
@@ -235,6 +358,21 @@ export default function ProfilePage({ user, onUserUpdated }) {
           </button>
         </form>
       </div>
+
+      <AvatarCropModal
+        isOpen={isCropOpen}
+        imageSrc={cropSource}
+        onClose={() => {
+          setIsCropOpen(false);
+          setCropSource('');
+        }}
+        onConfirm={(croppedDataUrl) => {
+          setProfilePicture(croppedDataUrl);
+          setIsCropOpen(false);
+          setCropSource('');
+          setMsg({ type: '', text: '' });
+        }}
+      />
     </div>
   );
 }
