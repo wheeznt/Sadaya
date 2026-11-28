@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 // Public Authentication Routes (UC-01, UC-02)
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/auth/social', [AuthController::class, 'socialAuth']);
 
 // Public Product Catalog Routes (UC-03, UC-04, UC-05)
 Route::get('/products', [ProductController::class, 'index']);

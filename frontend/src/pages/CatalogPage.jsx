@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../api';
 import ProductCard from '../components/ProductCard';
 import FarmerLoader from '../components/FarmerLoader';
+import WiseSelect from '../components/WiseSelect';
 
 export default function CatalogPage({ currentLocation, onSelectProduct }) {
   const [products, setProducts] = useState([]);
@@ -118,18 +119,19 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             />
           </div>
 
-          <div style={{ width: '200px' }}>
-            <select
-              className="form-control"
+          <div style={{ width: '215px' }}>
+            <WiseSelect
               value={radiusFilter}
-              onChange={(e) => setRadiusFilter(e.target.value)}
+              onChange={(val) => setRadiusFilter(val)}
               title="Filter Jarak Terdekat"
-            >
-              <option value="">Semua Jarak Radius</option>
-              <option value="5">Radius ≤ 5 km (Terdekat)</option>
-              <option value="10">Radius ≤ 10 km</option>
-              <option value="25">Radius ≤ 25 km</option>
-            </select>
+              menuMinWidth="240px"
+              options={[
+                { value: '', label: 'Semua Jarak Radius' },
+                { value: '5', label: 'Radius ≤ 5 km (Terdekat)' },
+                { value: '10', label: 'Radius ≤ 10 km' },
+                { value: '25', label: 'Radius ≤ 25 km' },
+              ]}
+            />
           </div>
 
           <button type="submit" className="btn btn-primary" style={{ height: '42px', padding: '0 24px' }}>

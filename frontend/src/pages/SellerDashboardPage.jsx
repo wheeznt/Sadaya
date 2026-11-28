@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
+import WiseSelect from '../components/WiseSelect';
 
 export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [products, setProducts] = useState([]);
@@ -693,17 +694,17 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Kategori Pangan</label>
-                  <select
-                    className="form-control"
+                  <WiseSelect
                     value={formData.kategori}
-                    onChange={(e) => setFormData({ ...formData, kategori: e.target.value })}
-                  >
-                    <option value="Beras & Biji-bijian">Beras & Biji-bijian</option>
-                    <option value="Sayuran">Sayuran</option>
-                    <option value="Buah-buahan">Buah-buahan</option>
-                    <option value="Daging & Telur">Daging & Telur</option>
-                    <option value="Bumbu & Rempah">Bumbu & Rempah</option>
-                  </select>
+                    onChange={(val) => setFormData({ ...formData, kategori: val })}
+                    options={[
+                      { value: 'Beras & Biji-bijian', label: 'Beras & Biji-bijian' },
+                      { value: 'Sayuran', label: 'Sayuran' },
+                      { value: 'Buah-buahan', label: 'Buah-buahan' },
+                      { value: 'Daging & Telur', label: 'Daging & Telur' },
+                      { value: 'Bumbu & Rempah', label: 'Bumbu & Rempah' },
+                    ]}
+                  />
                 </div>
 
                 <div className="form-group">
@@ -796,12 +797,16 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
             <form onSubmit={handleShipOrder}>
               <div className="form-group">
                 <label className="form-label">Pilih Kurir / Armada</label>
-                <select className="form-control" value={kurir} onChange={(e) => setKurir(e.target.value)}>
-                  <option value="Kurir Tani Mandiri">Kurir Tani Mandiri (Armada Toko)</option>
-                  <option value="J&T Express">J&T Express</option>
-                  <option value="SiCepat">SiCepat</option>
-                  <option value="Gosend / GrabExpress">Gosend / GrabExpress Sameday</option>
-                </select>
+                <WiseSelect
+                  value={kurir}
+                  onChange={(val) => setKurir(val)}
+                  options={[
+                    { value: 'Kurir Tani Mandiri', label: 'Kurir Tani Mandiri (Armada Toko)' },
+                    { value: 'J&T Express', label: 'J&T Express' },
+                    { value: 'SiCepat', label: 'SiCepat' },
+                    { value: 'Gosend / GrabExpress', label: 'Gosend / GrabExpress Sameday' },
+                  ]}
+                />
               </div>
 
               <div className="form-group">

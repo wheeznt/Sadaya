@@ -19,7 +19,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6',
-            'phone' => 'nullable|string|max:20',
+            'phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{7,14}$/'],
             'role' => 'required|in:pembeli,penjual',
             'alamat' => 'nullable|string',
             'latitude' => 'nullable|numeric',
@@ -30,6 +30,9 @@ class AuthController extends Controller
             'alamat_toko' => 'nullable|string',
             'nomor_rekening' => 'required_if:role,penjual|nullable|string|max:50',
             'nama_bank' => 'required_if:role,penjual|nullable|string|max:50',
+        ], [
+            'phone.required' => 'Nomor telepon wajib diisi.',
+            'phone.regex' => 'Format nomor telepon tidak valid. Pilih kode negara dan masukkan angka yang benar.',
         ]);
 
         // Status awal berdasarkan peran (SRS Halaman 6: Pembeli langsung aktif, Penjual berstatus Menunggu Verifikasi admin)
@@ -97,6 +100,49 @@ class AuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Login berhasil.',
+            'token' => $token,
+            'user' => $user,
+        ]);
+    }
+
+    /**
+     * Social Login / Register (Google, Apple, Facebook)
+     */
+    public function socialAuth(Request $request)
+    {
+        $validated = $request->validate([
+            'provider' => 'required|in:google,apple,facebook',
+            'email' => 'required|email|max:255',
+            'name' => 'required|string|max:255',
+            'role' => 'nullable|in:pembeli,penjual',
+        ]);
+
+        $user = User::where('email', $validated['email'])->first();
+
+        if (!$user) {
+            $role = $validated['role'] ?? 'pembeli';
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => Hash::make(bin2hex(random_bytes(16))),
+                'role' => $role,
+                'status_akun' => 'Aktif',
+                'status_verifikasi' => ($role === 'penjual') ? 'Menunggu' : 'Terverifikasi',
+            ]);
+        }
+
+        if ($user->status_akun === 'Diblokir') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Akun Anda telah dinonaktifkan / diblokir oleh Administrator. Silakan hubungi admin.',
+            ], 403);
+        }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Berhasil masuk dengan ' . ucfirst($validated['provider']) . '.',
             'token' => $token,
             'user' => $user,
         ]);

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import api from '../api';
 import AvatarCropModal from '../components/AvatarCropModal';
+import WiseSelect from '../components/WiseSelect';
 
 export default function ProfilePage({ user, onUserUpdated }) {
   const [name, setName] = useState(user?.name || '');
@@ -316,13 +317,17 @@ export default function ProfilePage({ user, onUserUpdated }) {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Nama Bank</label>
-                  <select className="form-control" value={namaBank} onChange={(e) => setNamaBank(e.target.value)}>
-                    <option value="BCA">BCA</option>
-                    <option value="Bank Mandiri">Bank Mandiri</option>
-                    <option value="BRI">BRI</option>
-                    <option value="BNI">BNI</option>
-                    <option value="BSI">BSI</option>
-                  </select>
+                  <WiseSelect
+                    value={namaBank}
+                    onChange={(val) => setNamaBank(val)}
+                    options={[
+                      { value: 'BCA', label: 'BCA' },
+                      { value: 'Bank Mandiri', label: 'Bank Mandiri' },
+                      { value: 'BRI', label: 'BRI' },
+                      { value: 'BNI', label: 'BNI' },
+                      { value: 'BSI', label: 'BSI' },
+                    ]}
+                  />
                 </div>
                 <div className="form-group">
                   <label className="form-label">Nomor Rekening</label>

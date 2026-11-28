@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api from '../api';
+import WiseSelect from './WiseSelect';
 
 export default function ProductDetailModal({ product, isOpen, onClose, user, onOrderSuccess, onOpenAuth }) {
   if (!isOpen || !product) return null;
@@ -195,16 +196,16 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
 
           <div className="form-group">
             <label className="form-label">Metode Pembayaran (Payment Gateway)</label>
-            <select
-              className="form-control"
+            <WiseSelect
               value={metodePembayaran}
-              onChange={(e) => setMetodePembayaran(e.target.value)}
-            >
-              <option value="Transfer Bank BCA">Transfer Bank BCA</option>
-              <option value="Mandiri Virtual Account">Mandiri Virtual Account</option>
-              <option value="BRI Virtual Account">BRI Virtual Account</option>
-              <option value="QRIS">QRIS (Gopay / OVO / ShopeePay / Dana)</option>
-            </select>
+              onChange={(val) => setMetodePembayaran(val)}
+              options={[
+                { value: 'Transfer Bank BCA', label: 'Transfer Bank BCA' },
+                { value: 'Mandiri Virtual Account', label: 'Mandiri Virtual Account' },
+                { value: 'BRI Virtual Account', label: 'BRI Virtual Account' },
+                { value: 'QRIS', label: 'QRIS (Gopay / OVO / ShopeePay / Dana)' },
+              ]}
+            />
           </div>
 
           <div className="form-group">

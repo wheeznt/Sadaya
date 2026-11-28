@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
+import WiseSelect from '../components/WiseSelect';
 
 export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState('users'); // 'users', 'overdue', 'reports', 'payouts'
@@ -157,17 +158,17 @@ export default function AdminDashboardPage() {
           <div className="card" style={{ marginBottom: '18px', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '13px', fontWeight: '600' }}>Filter Peran:</span>
-              <select
-                className="form-control"
-                style={{ width: '160px', padding: '6px 10px', fontSize: '13px' }}
+              <WiseSelect
                 value={roleFilter}
-                onChange={(e) => setRoleFilter(e.target.value)}
-              >
-                <option value="">Semua Pengguna</option>
-                <option value="pembeli">Pembeli</option>
-                <option value="penjual">Penjual</option>
-                <option value="admin">Administrator</option>
-              </select>
+                onChange={(val) => setRoleFilter(val)}
+                style={{ width: '175px' }}
+                options={[
+                  { value: '', label: 'Semua Pengguna' },
+                  { value: 'pembeli', label: 'Pembeli' },
+                  { value: 'penjual', label: 'Penjual' },
+                  { value: 'admin', label: 'Administrator' },
+                ]}
+              />
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={fetchUsers}>
               Refresh Data
@@ -398,19 +399,20 @@ export default function AdminDashboardPage() {
               </div>
               <div>
                 <label className="form-label">Status Pesanan</label>
-                <select
-                  className="form-control"
+                <WiseSelect
                   value={reportStatus}
-                  onChange={(e) => setReportStatus(e.target.value)}
-                >
-                  <option value="Semua">Semua Status</option>
-                  <option value="Selesai">Selesai</option>
-                  <option value="Dibayar">Dibayar (Hold)</option>
-                  <option value="Diproses">Diproses</option>
-                  <option value="Dikirim">Dikirim</option>
-                  <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-                  <option value="Dibatalkan">Dibatalkan</option>
-                </select>
+                  onChange={(val) => setReportStatus(val)}
+                  menuMinWidth="210px"
+                  options={[
+                    { value: 'Semua', label: 'Semua Status' },
+                    { value: 'Selesai', label: 'Selesai' },
+                    { value: 'Dibayar', label: 'Dibayar (Hold)' },
+                    { value: 'Diproses', label: 'Diproses' },
+                    { value: 'Dikirim', label: 'Dikirim' },
+                    { value: 'Menunggu Pembayaran', label: 'Menunggu Pembayaran' },
+                    { value: 'Dibatalkan', label: 'Dibatalkan' },
+                  ]}
+                />
               </div>
               <button type="button" className="btn btn-primary" onClick={fetchReports}>
                 Terapkan Filter

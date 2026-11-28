@@ -1,20 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
+import WiseSelect from './WiseSelect';
 
-// Ikon Mata Standar (SVG) seperti web modern
+const COUNTRY_CODES = [
+  { code: 'ID', name: 'Indonesia', dial: '+62', min: 9, max: 13, placeholder: '81234567890' },
+  { code: 'MY', name: 'Malaysia', dial: '+60', min: 8, max: 11, placeholder: '123456789' },
+  { code: 'SG', name: 'Singapura', dial: '+65', min: 8, max: 8, placeholder: '81234567' },
+  { code: 'TH', name: 'Thailand', dial: '+66', min: 8, max: 10, placeholder: '812345678' },
+  { code: 'PH', name: 'Filipina', dial: '+63', min: 9, max: 11, placeholder: '9171234567' },
+  { code: 'US', name: 'Amerika Serikat', dial: '+1', min: 10, max: 10, placeholder: '4155550132' },
+  { code: 'GB', name: 'Inggris', dial: '+44', min: 9, max: 11, placeholder: '7911123456' },
+  { code: 'JP', name: 'Jepang', dial: '+81', min: 9, max: 11, placeholder: '9012345678' },
+  { code: 'AU', name: 'Australia', dial: '+61', min: 8, max: 10, placeholder: '412345678' },
+];
+
+// Ikon Mata Standar (SVG)
 function EyeIcon({ size = 18 }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ display: 'block' }}
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
       <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
@@ -23,21 +26,38 @@ function EyeIcon({ size = 18 }) {
 
 function EyeOffIcon({ size = 18 }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      style={{ display: 'block' }}
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
       <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
       <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
       <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
       <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  );
+}
+
+function GoogleIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+      <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.22 7.21 24 12 24Z" />
+      <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.89 0 10.42s.37 2.97 1.01 4.25l4.01-3.14Z" />
+      <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.78 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22Z" />
+    </svg>
+  );
+}
+
+function AppleIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073Z" />
     </svg>
   );
 }
@@ -50,19 +70,16 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [successMsg, setSuccessMsg] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      setRole(defaultRole || 'pembeli');
-      setIsLoginTab(defaultTab === 'login');
-      setErrorMsg('');
-      setSuccessMsg('');
-    }
-  }, [isOpen, defaultRole, defaultTab]);
+  // Social OAuth continuation state
+  const [socialProvider, setSocialProvider] = useState(null); // 'google' | 'apple' | 'facebook' | null
+  const [socialEmail, setSocialEmail] = useState('');
+  const [socialName, setSocialName] = useState('');
 
   // Form states
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [countryCode, setCountryCode] = useState('+62');
   const [phone, setPhone] = useState('');
   const [alamat, setAlamat] = useState('');
   // Seller specific
@@ -71,7 +88,61 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [nomorRekening, setNomorRekening] = useState('');
   const [namaBank, setNamaBank] = useState('BCA');
 
+  const selectedCountry = COUNTRY_CODES.find((c) => c.dial === countryCode) || COUNTRY_CODES[0];
+
+  const resetForms = () => {
+    setName('');
+    setEmail('');
+    setPassword('');
+    setCountryCode('+62');
+    setPhone('');
+    setAlamat('');
+    setNamaToko('');
+    setAlamatToko('');
+    setNomorRekening('');
+    setNamaBank('BCA');
+    setShowPassword(false);
+    setErrorMsg('');
+    setSuccessMsg('');
+    setSocialProvider(null);
+    setSocialEmail('');
+    setSocialName('');
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      resetForms();
+      setRole(defaultRole || 'pembeli');
+      setIsLoginTab(defaultTab === 'login');
+    }
+  }, [isOpen, defaultRole, defaultTab]);
+
   if (!isOpen) return null;
+
+  const handleClose = () => {
+    resetForms();
+    onClose();
+  };
+
+  const handleTabSwitch = (toLogin) => {
+    resetForms();
+    setIsLoginTab(toLogin);
+    if (!toLogin) {
+      // Utamakan register sebagai pembeli (user) terlebih dahulu
+      setRole(defaultRole === 'penjual' ? 'penjual' : 'pembeli');
+    }
+  };
+
+  const handlePhoneChange = (e) => {
+    let digits = e.target.value.replace(/\D/g, '');
+    if (countryCode === '+62' && digits.startsWith('0')) {
+      digits = digits.replace(/^0+/, '');
+    }
+    if (digits.length > selectedCountry.max) {
+      digits = digits.slice(0, selectedCountry.max);
+    }
+    setPhone(digits);
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -83,6 +154,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       const res = await api.post('/login', { email, password });
       localStorage.setItem('sadaya_token', res.data.token);
       localStorage.setItem('sadaya_user', JSON.stringify(res.data.user));
+      resetForms();
       onAuthSuccess(res.data.user);
       onClose();
     } catch (err) {
@@ -98,16 +170,25 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
 
+    // Validasi nomor telepon sesuai negara
+    if (phone.length < selectedCountry.min || phone.length > selectedCountry.max) {
+      setErrorMsg(
+        `Nomor telepon untuk ${selectedCountry.name} (${selectedCountry.dial}) harus terdiri dari ${selectedCountry.min === selectedCountry.max ? selectedCountry.min : `${selectedCountry.min}–${selectedCountry.max}`} digit angka.`
+      );
+      return;
+    }
+
+    setLoading(true);
     try {
+      const fullPhone = `${selectedCountry.dial}${phone}`;
       const payload = {
         name,
         email,
         password,
-        phone,
+        phone: fullPhone,
         role,
         alamat,
         ...(role === 'penjual' ? {
@@ -121,12 +202,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       const res = await api.post('/register', payload);
       localStorage.setItem('sadaya_token', res.data.token);
       localStorage.setItem('sadaya_user', JSON.stringify(res.data.user));
-      
+
       setSuccessMsg(res.data.message);
       setTimeout(() => {
-        onAuthSuccess(res.data.user);
+        const createdUser = res.data.user;
+        resetForms();
+        onAuthSuccess(createdUser);
         onClose();
-      }, 1000);
+      }, 900);
     } catch (err) {
       if (err.response?.data?.errors) {
         const firstErr = Object.values(err.response.data.errors)[0][0];
@@ -139,34 +222,75 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
     }
   };
 
+  const handleSocialSubmit = async (e) => {
+    e.preventDefault();
+    if (!socialProvider) return;
+    setLoading(true);
+    setErrorMsg('');
+
+    try {
+      const res = await api.post('/auth/social', {
+        provider: socialProvider,
+        email: socialEmail.trim(),
+        name: socialName.trim(),
+        role: isLoginTab ? 'pembeli' : role,
+      });
+
+      localStorage.setItem('sadaya_token', res.data.token);
+      localStorage.setItem('sadaya_user', JSON.stringify(res.data.user));
+      const authedUser = res.data.user;
+      resetForms();
+      onAuthSuccess(authedUser);
+      onClose();
+    } catch (err) {
+      setErrorMsg(err.response?.data?.message || `Gagal melanjutkan dengan ${socialProvider}.`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const openSocialPrompt = (provider) => {
+    setErrorMsg('');
+    setSuccessMsg('');
+    setSocialProvider(provider);
+    setSocialEmail('');
+    setSocialName('');
+  };
+
+  const providerLabel = socialProvider === 'google' ? 'Google' : socialProvider === 'apple' ? 'Apple' : 'Facebook';
+
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={handleClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3 className="modal-title">
-            {isLoginTab
-              ? (role === 'penjual' ? 'Masuk Sebagai Petani' : 'Masuk Sebagai Pembeli')
-              : 'Registrasi Akun Baru'}
+            {socialProvider
+              ? `Lanjutkan dengan ${providerLabel}`
+              : isLoginTab
+                ? (role === 'penjual' ? 'Masuk Sebagai Penjual' : 'Masuk ke Akun Anda')
+                : (role === 'penjual' ? 'Daftar Sebagai Penjual' : 'Registrasi Akun Baru')}
           </h3>
-          <button className="modal-close" onClick={onClose}>&times;</button>
+          <button className="modal-close" onClick={handleClose}>&times;</button>
         </div>
 
-        <div className="tabs-header" style={{ marginBottom: '16px' }}>
-          <button
-            type="button"
-            className={`tab-btn ${isLoginTab ? 'active-tab' : ''}`}
-            onClick={() => { setIsLoginTab(true); setErrorMsg(''); setSuccessMsg(''); }}
-          >
-            Masuk (Login)
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${!isLoginTab ? 'active-tab' : ''}`}
-            onClick={() => { setIsLoginTab(false); setErrorMsg(''); setSuccessMsg(''); }}
-          >
-            Daftar Akun Baru
-          </button>
-        </div>
+        {!socialProvider && (
+          <div className="tabs-header" style={{ marginBottom: '16px' }}>
+            <button
+              type="button"
+              className={`tab-btn ${isLoginTab ? 'active-tab' : ''}`}
+              onClick={() => handleTabSwitch(true)}
+            >
+              Masuk (Login)
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${!isLoginTab ? 'active-tab' : ''}`}
+              onClick={() => handleTabSwitch(false)}
+            >
+              Daftar Akun Baru
+            </button>
+          </div>
+        )}
 
         {errorMsg && (
           <div style={{ background: '#fee2e2', border: '1px solid #f87171', color: '#991b1b', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' }}>
@@ -180,241 +304,475 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
           </div>
         )}
 
-        {isLoginTab ? (
-          /* FORM LOGIN */
-          <form onSubmit={handleLogin}>
+        {socialProvider ? (
+          /* OAUTH PROVIDER CONTINUE FORM */
+          <form onSubmit={handleSocialSubmit}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '12px 16px',
+              borderRadius: '14px',
+              background: '#F8FAF8',
+              border: '1px solid var(--wise-border-hairline)',
+              marginBottom: '18px',
+            }}>
+              {socialProvider === 'google' && <GoogleIcon />}
+              {socialProvider === 'apple' && <AppleIcon />}
+              {socialProvider === 'facebook' && <FacebookIcon />}
+              <div style={{ fontSize: '13px', color: 'var(--wise-text-secondary)', lineHeight: 1.4 }}>
+                Masukkan akun <strong>{providerLabel}</strong> Anda untuk masuk atau mendaftar otomatis ke Sadaya.
+              </div>
+            </div>
+
             <div className="form-group">
-              <label className="form-label">Email Pengguna</label>
+              <label className="form-label">Nama Lengkap ({providerLabel})</label>
+              <input
+                type="text"
+                required
+                className="form-control"
+                placeholder="Nama sesuai akun"
+                value={socialName}
+                onChange={(e) => setSocialName(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Email {providerLabel}</label>
               <input
                 type="email"
                 required
                 className="form-control"
-                placeholder="nama@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                placeholder={socialProvider === 'google' ? 'nama@gmail.com' : 'email@domain.com'}
+                value={socialEmail}
+                onChange={(e) => setSocialEmail(e.target.value)}
               />
             </div>
-            <div className="form-group">
-              <label className="form-label">Kata Sandi</label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  className="form-control"
-                  placeholder="Minimal 6 karakter"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{ paddingRight: '42px' }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
-                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    padding: '4px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#64748b',
-                    transition: 'color 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
-                  onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
-                >
-                  {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
-                </button>
-              </div>
-            </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
-              {loading ? 'Sedang Memeriksa...' : 'Masuk Sekarang'}
-            </button>
+            <div style={{ display: 'flex', gap: '10px', marginTop: '14px' }}>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => { setSocialProvider(null); setErrorMsg(''); }}
+                style={{ height: '42px', padding: '0 18px' }}
+              >
+                Kembali
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                style={{ flex: 1, height: '42px' }}
+                disabled={loading}
+              >
+                {loading ? 'Memproses...' : `Lanjutkan dengan ${providerLabel}`}
+              </button>
+            </div>
           </form>
-        ) : (
-          /* FORM REGISTER */
-          <form onSubmit={handleRegister}>
-            <div className="form-group">
-              <label className="form-label">Daftar Sebagai:</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <button
-                  type="button"
-                  className={`btn ${role === 'pembeli' ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ fontSize: '13px', padding: '8px' }}
-                  onClick={() => setRole('pembeli')}
-                >
-                  Pembeli Pangan
-                </button>
-                <button
-                  type="button"
-                  className={`btn ${role === 'penjual' ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ fontSize: '13px', padding: '8px' }}
-                  onClick={() => setRole('penjual')}
-                >
-                  Penjual / Petani
-                </button>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Nama Lengkap</label>
-              <input
-                type="text"
-                required
-                className="form-control"
-                placeholder="Nama Anda"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Email</label>
-              <input
-                type="email"
-                required
-                className="form-control"
-                placeholder="email@domain.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Kata Sandi</label>
-              <div style={{ position: 'relative' }}>
+        ) : isLoginTab ? (
+          /* FORM LOGIN */
+          <>
+            <form onSubmit={handleLogin}>
+              <div className="form-group">
+                <label className="form-label">Email Pengguna</label>
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type="email"
                   required
                   className="form-control"
-                  placeholder="Minimal 6 karakter"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{ paddingRight: '42px' }}
+                  placeholder="nama@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
-                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    padding: '4px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#64748b',
-                    transition: 'color 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
-                  onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
-                >
-                  {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
-                </button>
               </div>
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Nomor WhatsApp / HP</label>
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Contoh: 08123456789"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
-
-            <div className="form-group">
-              <label className="form-label">Alamat Lengkap</label>
-              <textarea
-                className="form-control"
-                rows="2"
-                placeholder="Alamat rumah / domisili"
-                value={alamat}
-                onChange={(e) => setAlamat(e.target.value)}
-              ></textarea>
-            </div>
-
-            {role === 'penjual' && (
-              <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
-                <h4 style={{ fontSize: '13px', color: '#0f172a', marginBottom: '10px', fontWeight: '700' }}>
-                  Informasi Toko Pangan & Rekening Pencairan
-                </h4>
-                <p style={{ fontSize: '11.5px', color: '#64748b', marginBottom: '12px' }}>
-                  Catatan: Akun mitra penjual baru akan melalui verifikasi singkat oleh tim Sadaya sebelum produk dapat tayang di katalog.
-                </p>
-
-                <div className="form-group">
-                  <label className="form-label">Nama Lapak / Toko Tani</label>
+              <div className="form-group">
+                <label className="form-label">Kata Sandi</label>
+                <div style={{ position: 'relative' }}>
                   <input
-                    type="text"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     className="form-control"
-                    placeholder="Contoh: Toko Tani Sejahtera Cibiru"
-                    value={namaToko}
-                    onChange={(e) => setNamaToko(e.target.value)}
+                    placeholder="Minimal 6 karakter"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{ paddingRight: '42px' }}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                    aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '4px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#64748b',
+                      transition: 'color 0.15s ease',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                  >
+                    {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+                  </button>
                 </div>
+              </div>
 
-                <div className="form-group">
-                  <label className="form-label">Alamat Lapak / Kebun</label>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
+                {loading ? 'Sedang Memeriksa...' : 'Masuk Sekarang'}
+              </button>
+            </form>
+
+            {/* Social Login Divider & Buttons */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '20px 0 14px' }}>
+              <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--wise-text-tertiary)' }}>
+                atau masuk dengan
+              </span>
+              <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('google')}
+                style={{ height: '42px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <GoogleIcon />
+                <span>Google</span>
+              </button>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('apple')}
+                style={{ height: '42px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <AppleIcon />
+                <span>Apple</span>
+              </button>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('facebook')}
+                style={{ height: '42px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <FacebookIcon />
+                <span>Facebook</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          /* FORM REGISTER (Utamakan Pembeli/User, Penjual via link bawah) */
+          <>
+            {role === 'penjual' && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                background: '#F0FBF0',
+                border: '1px solid rgba(22, 51, 0, 0.15)',
+                padding: '8px 14px',
+                borderRadius: '12px',
+                marginBottom: '14px',
+                fontSize: '12px',
+                fontWeight: 700,
+                color: 'var(--wise-surface-forest)',
+              }}>
+                <span>Mode Pendaftaran: Akun Penjual</span>
+                <button
+                  type="button"
+                  onClick={() => setRole('pembeli')}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--wise-accent-positive)',
+                    fontWeight: 700,
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  Batal
+                </button>
+              </div>
+            )}
+
+            <form onSubmit={handleRegister}>
+              <div className="form-group">
+                <label className="form-label">Nama Lengkap</label>
+                <input
+                  type="text"
+                  required
+                  className="form-control"
+                  placeholder="Nama Anda"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Email</label>
+                <input
+                  type="email"
+                  required
+                  className="form-control"
+                  placeholder="email@domain.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Kata Sandi</label>
+                <div style={{ position: 'relative' }}>
                   <input
-                    type="text"
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    minLength={6}
                     className="form-control"
-                    placeholder="Alamat fisik lapak"
-                    value={alamatToko}
-                    onChange={(e) => setAlamatToko(e.target.value)}
+                    placeholder="Minimal 6 karakter"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{ paddingRight: '42px' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    title={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                    aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '4px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#64748b',
+                      transition: 'color 0.15s ease',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#0f172a'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#64748b'}
+                  >
+                    {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Nomor Telepon Profesional: Pilih Negara + Angka Valid */}
+              <div className="form-group">
+                <label className="form-label">Nomor WhatsApp / HP</label>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <WiseSelect
+                    value={countryCode}
+                    onChange={(val) => {
+                      setCountryCode(val);
+                      setPhone('');
+                    }}
+                    options={COUNTRY_CODES.map((c) => ({
+                      value: c.dial,
+                      triggerLabel: `${c.code} (${c.dial})`,
+                      label: `${c.name} (${c.dial})`,
+                    }))}
+                    style={{ width: '138px', flexShrink: 0 }}
+                    menuMinWidth="230px"
+                    ariaLabel="Pilih kode negara"
+                  />
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    required
+                    className="form-control"
+                    placeholder={selectedCountry.placeholder}
+                    value={phone}
+                    onChange={handlePhoneChange}
+                    style={{ flex: 1 }}
                   />
                 </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--wise-text-tertiary)', marginTop: '4px' }}>
+                  Masukkan {selectedCountry.min === selectedCountry.max ? selectedCountry.min : `${selectedCountry.min}–${selectedCountry.max}`} digit angka tanpa awalan 0 ({selectedCountry.name}).
+                </div>
+              </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <div className="form-group">
+                <label className="form-label">Alamat Lengkap</label>
+                <textarea
+                  className="form-control"
+                  rows="2"
+                  placeholder="Alamat rumah / domisili"
+                  value={alamat}
+                  onChange={(e) => setAlamat(e.target.value)}
+                ></textarea>
+              </div>
+
+              {role === 'penjual' && (
+                <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '14px', border: '1px solid #e2e8f0', marginBottom: '16px' }}>
+                  <h4 style={{ fontSize: '13px', color: '#0f172a', marginBottom: '6px', fontWeight: '700' }}>
+                    Informasi Toko &amp; Rekening Pencairan Penjual
+                  </h4>
+                  <p style={{ fontSize: '11.5px', color: '#64748b', marginBottom: '12px' }}>
+                    Catatan: Akun penjual baru akan melalui verifikasi singkat oleh tim Sadaya sebelum produk dapat tayang di katalog.
+                  </p>
+
                   <div className="form-group">
-                    <label className="form-label">Nama Bank</label>
-                    <select
-                      className="form-control"
-                      value={namaBank}
-                      onChange={(e) => setNamaBank(e.target.value)}
-                    >
-                      <option value="BCA">BCA</option>
-                      <option value="Bank Mandiri">Bank Mandiri</option>
-                      <option value="BRI">BRI</option>
-                      <option value="BNI">BNI</option>
-                      <option value="BSI">BSI</option>
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">Nomor Rekening</label>
+                    <label className="form-label">Nama Toko Penjual</label>
                     <input
                       type="text"
                       required
                       className="form-control"
-                      placeholder="Nomor rekening"
-                      value={nomorRekening}
-                      onChange={(e) => setNomorRekening(e.target.value)}
+                      placeholder="Contoh: Toko Pangan Sejahtera Cibiru"
+                      value={namaToko}
+                      onChange={(e) => setNamaToko(e.target.value)}
                     />
                   </div>
-                </div>
-              </div>
-            )}
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
-              {loading ? 'Mendaftarkan Akun...' : 'Daftar Akun Sekarang'}
-            </button>
-          </form>
+                  <div className="form-group">
+                    <label className="form-label">Alamat Toko</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Alamat fisik toko"
+                      value={alamatToko}
+                      onChange={(e) => setAlamatToko(e.target.value)}
+                    />
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                    <div className="form-group">
+                      <label className="form-label">Nama Bank</label>
+                      <WiseSelect
+                        value={namaBank}
+                        onChange={(val) => setNamaBank(val)}
+                        options={[
+                          { value: 'BCA', label: 'BCA' },
+                          { value: 'Bank Mandiri', label: 'Bank Mandiri' },
+                          { value: 'BRI', label: 'BRI' },
+                          { value: 'BNI', label: 'BNI' },
+                          { value: 'BSI', label: 'BSI' },
+                        ]}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Nomor Rekening</label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        required
+                        className="form-control"
+                        placeholder="Nomor rekening"
+                        value={nomorRekening}
+                        onChange={(e) => setNomorRekening(e.target.value.replace(/\D/g, ''))}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
+                {loading ? 'Mendaftarkan Akun...' : role === 'penjual' ? 'Daftar sebagai Penjual' : 'Daftar Akun Sekarang'}
+              </button>
+            </form>
+
+            {/* Social Register Divider & Buttons */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '18px 0 14px' }}>
+              <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--wise-text-tertiary)' }}>
+                atau daftar dengan
+              </span>
+              <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '16px' }}>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('google')}
+                style={{ height: '40px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <GoogleIcon />
+                <span>Google</span>
+              </button>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('apple')}
+                style={{ height: '40px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <AppleIcon />
+                <span>Apple</span>
+              </button>
+              <button
+                type="button"
+                className="wise-btn-glass"
+                onClick={() => openSocialPrompt('facebook')}
+                style={{ height: '40px', justifyContent: 'center', gap: '8px', fontSize: '13px', fontWeight: 700 }}
+              >
+                <FacebookIcon />
+                <span>Facebook</span>
+              </button>
+            </div>
+
+            {/* Footer Link: Daftar sebagai Penjual / Pembeli */}
+            <div style={{
+              textAlign: 'center',
+              fontSize: '13px',
+              color: 'var(--wise-text-secondary)',
+              paddingTop: '12px',
+              borderTop: '1px solid var(--wise-border-hairline)',
+            }}>
+              {role === 'pembeli' ? (
+                <>
+                  Ingin berjualan di Sadaya?{' '}
+                  <button
+                    type="button"
+                    onClick={() => { setRole('penjual'); setErrorMsg(''); }}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      color: 'var(--wise-surface-forest)',
+                      fontWeight: 800,
+                      fontSize: '13px',
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Daftar sebagai Penjual
+                  </button>
+                </>
+              ) : (
+                <>
+                  Ingin berbelanja sebagai pembeli?{' '}
+                  <button
+                    type="button"
+                    onClick={() => { setRole('pembeli'); setErrorMsg(''); }}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      color: 'var(--wise-surface-forest)',
+                      fontWeight: 800,
+                      fontSize: '13px',
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Daftar sebagai Pembeli
+                  </button>
+                </>
+              )}
+            </div>
+          </>
         )}
       </div>
     </div>
