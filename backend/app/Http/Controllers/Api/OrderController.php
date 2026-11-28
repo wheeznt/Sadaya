@@ -323,30 +323,132 @@ class OrderController extends Controller
             $order->status_pesanan = 'Selesai';
             $order->save();
 
-            // 2. Teruskan dana: Ubah status pembayaran dari 'Ditahan' menjadi 'Terkirim'
+            // 2. Buka penahanan dana: Ubah status dana dari 'Ditahan' menjadi 'Siap Dicairkan' agar penjual dapat mencairkannya
+            if ($order->payment) {
+                $order->payment->status_dana = 'Siap Dicairkan';
+                $order->payment->save();
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Konfirmasi pesanan diterima berhasil. Dana sebesar Rp ' . number_format($order->total_bayar, 0, ',', '.') . ' kini siap dicairkan oleh penjual (' . ($order->seller->nama_toko ?? $order->seller->name) . ').',
+                'data' => [
+                    'order' => $order->fresh(['product', 'seller', 'payment', 'payoutRecord']),
+                ],
+            ]);
+        });
+    }
+
+    /**
+     * Penjual: Mencairkan dana pesanan yang sudah dikonfirmasi sampai oleh pembeli
+     */
+    public function withdrawFunds(Request $request, $id)
+    {
+        $user = $request->user();
+        if ($user->role !== 'penjual') {
+            return response()->json(['message' => 'Hanya akun penjual yang dapat mencairkan dana.'], 403);
+        }
+
+        $order = Order::with(['payment', 'payoutRecord'])->where('penjual_id', $user->id)->find($id);
+
+        if (!$order) {
+            return response()->json(['message' => 'Pesanan tidak ditemukan.'], 404);
+        }
+
+        if ($order->status_pesanan !== 'Selesai') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Dana masih ditahan. Pencairan hanya dapat dilakukan setelah pembeli mengonfirmasi pesanan sampai.',
+            ], 400);
+        }
+
+        if (($order->payment && $order->payment->status_dana === 'Terkirim') || $order->payoutRecord) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Dana untuk pesanan ini sudah pernah dicairkan sebelumnya.',
+            ], 400);
+        }
+
+        return DB::transaction(function () use ($order, $user) {
             if ($order->payment) {
                 $order->payment->status_dana = 'Terkirim';
                 $order->payment->save();
             }
 
-            // 3. Catat transaksi pencairan dana (payout record) ke penjual (UC-11)
             $payout = PayoutRecord::create([
                 'pesanan_id' => $order->id,
-                'penjual_id' => $order->penjual_id,
+                'penjual_id' => $user->id,
                 'nominal' => $order->total_bayar,
-                'nomor_rekening' => $order->seller->nomor_rekening ?? '1234567890',
-                'nama_bank' => $order->seller->nama_bank ?? 'BCA',
+                'nomor_rekening' => $user->nomor_rekening ?? '1234567890',
+                'nama_bank' => $user->nama_bank ?? 'BCA',
                 'status_pencairan' => 'TERKIRIM',
                 'tanggal_pencairan' => now(),
             ]);
 
             return response()->json([
                 'status' => 'success',
-                'message' => 'Konfirmasi pesanan diterima berhasil. Dana sebesar Rp ' . number_format($order->total_bayar, 0, ',', '.') . ' telah diteruskan ke rekening penjual (' . ($order->seller->nama_toko ?? $order->seller->name) . ').',
+                'message' => 'Dana sebesar Rp ' . number_format($order->total_bayar, 0, ',', '.') . ' berhasil dicairkan ke rekening ' . ($user->nama_bank ?? 'BCA') . ' (' . ($user->nomor_rekening ?? '-') . ').',
                 'data' => [
-                    'order' => $order->fresh(['product', 'seller', 'payment', 'payoutRecord']),
+                    'order' => $order->fresh(['product', 'buyer', 'payment', 'payoutRecord']),
                     'payout' => $payout,
                 ],
+            ]);
+        });
+    }
+
+    /**
+     * Penjual: Mencairkan seluruh dana yang sudah siap dicairkan sekaligus
+     */
+    public function withdrawAllFunds(Request $request)
+    {
+        $user = $request->user();
+        if ($user->role !== 'penjual') {
+            return response()->json(['message' => 'Hanya akun penjual yang dapat mencairkan dana.'], 403);
+        }
+
+        $eligibleOrders = Order::with(['payment', 'payoutRecord'])
+            ->where('penjual_id', $user->id)
+            ->where('status_pesanan', 'Selesai')
+            ->get()
+            ->filter(function ($ord) {
+                $alreadySent = ($ord->payment && $ord->payment->status_dana === 'Terkirim') || $ord->payoutRecord;
+                return !$alreadySent;
+            });
+
+        if ($eligibleOrders->isEmpty()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tidak ada saldo yang siap dicairkan saat ini.',
+            ], 400);
+        }
+
+        return DB::transaction(function () use ($eligibleOrders, $user) {
+            $totalNominal = 0;
+            $count = 0;
+
+            foreach ($eligibleOrders as $order) {
+                if ($order->payment) {
+                    $order->payment->status_dana = 'Terkirim';
+                    $order->payment->save();
+                }
+
+                PayoutRecord::create([
+                    'pesanan_id' => $order->id,
+                    'penjual_id' => $user->id,
+                    'nominal' => $order->total_bayar,
+                    'nomor_rekening' => $user->nomor_rekening ?? '1234567890',
+                    'nama_bank' => $user->nama_bank ?? 'BCA',
+                    'status_pencairan' => 'TERKIRIM',
+                    'tanggal_pencairan' => now(),
+                ]);
+
+                $totalNominal += (float)$order->total_bayar;
+                $count++;
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Berhasil mencairkan {$count} transaksi sebesar Rp " . number_format($totalNominal, 0, ',', '.') . ' ke rekening ' . ($user->nama_bank ?? 'BCA') . ' (' . ($user->nomor_rekening ?? '-') . ').',
             ]);
         });
     }

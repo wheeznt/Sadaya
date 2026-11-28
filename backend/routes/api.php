@@ -37,10 +37,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/seller/products/{id}', [ProductController::class, 'destroy']);
     Route::post('/seller/quick-verify', [ProductController::class, 'quickVerify']);
 
-    // Penjual: Order Processing & Shipping
+    // Penjual: Order Processing & Shipping & Payout Withdrawal
     Route::get('/seller/orders', [OrderController::class, 'sellerOrders']);
     Route::post('/seller/orders/{id}/process', [OrderController::class, 'processOrder']);
     Route::post('/seller/orders/{id}/ship', [OrderController::class, 'shipOrder']);
+    Route::post('/seller/orders/{id}/withdraw', [OrderController::class, 'withdrawFunds']);
+    Route::post('/seller/payouts/withdraw-all', [OrderController::class, 'withdrawAllFunds']);
 
     // Pembeli: Orders & Transactions (UC-06, UC-07, UC-09, UC-11)
     Route::get('/buyer/orders', [OrderController::class, 'myOrders']);

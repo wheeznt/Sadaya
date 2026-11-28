@@ -15,69 +15,69 @@ export default function LandingPage({
   const journeySteps = [
     {
       num: '01',
-      title: 'Deteksi Radius GPS Terdekat',
+      title: 'Deteksi Lokasi Terdekat Otomatis',
       actor: 'Pembeli & Produsen Lokal',
-      desc: 'Koordinat lokasi Anda dicocokkan otomatis dengan petani dan peternak terdekat dalam radius beberapa kilometer untuk pengiriman paling cepat.',
+      desc: 'Lokasi kamu langsung dicocokkan dengan petani dan peternak terdekat agar pengiriman lebih cepat, segar, dan hemat ongkir.',
       tag: 'Lokasi Akurat',
     },
     {
       num: '02',
       title: 'Pilih Eceran atau Harga Grosir',
-      actor: 'Rumah Tangga & Katering',
-      desc: 'Cek ketersediaan stok panen secara real-time. Tersedia pilihan pembelian eceran harian maupun kuantitas grosir untuk usaha kuliner.',
+      actor: 'Rumah Tangga & Bisnis Katering',
+      desc: 'Cek stok panen secara langsung. Bebas pilih belanja eceran harian untuk dapur rumah atau partai grosir untuk usaha kuliner dan katering.',
       tag: 'Stok Real-Time',
     },
     {
       num: '03',
-      title: 'Pembayaran Aman (Escrow Hold)',
-      actor: 'Sistem Rekening Bersama Sadaya',
-      desc: 'Dana pembayaran Anda diamankan di rekening penampung Sadaya. Uang tidak langsung diteruskan ke penjual sebelum barang Anda terima.',
-      tag: 'Zero-Risk',
+      title: 'Pembayaran Aman & Terlindungi',
+      actor: 'Sistem Perlindungan Pembayaran Sadaya',
+      desc: 'Uang pembayaranmu kami jaga dengan aman. Penjual baru bisa mencairkan dana setelah kamu memastikan pesanan tiba dengan baik.',
+      tag: 'Jaminan Aman',
     },
     {
       num: '04',
       title: 'Pengiriman Segar & Terpantau',
       actor: 'Mitra Tani Terverifikasi',
-      desc: 'Hasil bumi dikemas segar dan dikirimkan via kurir lokal dengan estimasi waktu tiba yang terpantau jelas di aplikasi.',
+      desc: 'Hasil panen dikemas segar dan dikirim lewat kurir pilihan dengan estimasi waktu tiba yang jelas langsung di aplikasi.',
       tag: 'Pengiriman Terjaga',
     },
     {
       num: '05',
-      title: 'Konfirmasi Tiba & Dana Cair',
+      title: 'Konfirmasi Tiba & Pencairan Dana',
       actor: 'Pembeli & Mitra Tani',
-      desc: 'Setelah Anda memeriksa kesegaran pesanan dan menekan tombol Konfirmasi, sistem langsung mencairkan dana ke rekening mitra tani.',
-      tag: 'Pencairan Instan',
+      desc: 'Setelah kamu mengecek kesegaran pesanan dan menekan tombol Konfirmasi, saldo otomatis terbuka untuk dicairkan oleh penjual.',
+      tag: 'Pencairan Mudah',
     },
   ];
 
   const testimonials = [
     {
       author: 'Pak Rahmat Hidayat',
-      role: 'Peternak Ayam Kampung, Cibiru',
-      dist: '1.2 km dari Kampus UPI',
-      quote: 'Sebelum ada Sadaya, telur saya dibeli tengkulak dengan harga murah sekali dan sering dihutang. Sekarang pembeli Cibiru langsung beli ke lapak, dan uangnya pasti masuk via Escrow setelah telur diterima.',
+      role: 'Peternak Ayam Kampung, Jawa Barat',
+      dist: 'Mitra Sejak 2026',
+      quote: 'Dulu hasil ternak sering dihargai terlalu murah sebelum sampai ke pembeli. Sekarang pelanggan rumah tangga dan katering bisa langsung beli ke lapak saya, dan pembayarannya pasti aman.',
       metric: 'Pendapatan Bersih Naik 38%',
     },
     {
-      author: 'Pak Dedi Supriadi',
-      role: 'Kepala Keluarga, Warga Cibiru',
-      dist: 'Radius < 2 km',
-      quote: 'Saya tidak perlu ragu beli pangan segar dari tetangga peternak. Bayar via QRIS uangnya ditahan di rekening bersama dulu. Begitu telur saya terima dalam keadaan utuh dan segar, baru uangnya diteruskan.',
-      metric: '100% Transaksi Tanpa Cemas',
+      author: 'Kak Nadia Larasati',
+      role: 'Ibu Rumah Tangga, Jakarta Selatan',
+      dist: 'Pengguna Aktif',
+      quote: 'Belanja sayur dan lauk segar sekarang tinggal buka Sadaya. Bayarnya tenang karena uang kita dijaga dulu sampai barang beneran sampai rumah dalam kondisi segar.',
+      metric: '100% Belanja Tanpa Cemas',
     },
     {
       author: 'Ibu Hj. Siska Maryani',
-      role: 'Pengusaha Katering, Cileunyi',
-      dist: 'Radius 3.4 km',
-      quote: 'Fitur grosir dengan minimum pembelian memudahkan usaha katering saya memesan beras dan sayuran puluhan kilogram langsung dari kelompok tani tanpa perantara. Kualitas terjamin dan ada perlindungan SLA pengiriman.',
-      metric: 'Efisiensi Pengadaan 25%',
+      role: 'Pemilik Usaha Katering, Yogyakarta',
+      dist: 'Pelanggan Grosir',
+      quote: 'Fitur harga grosirnya sangat membantu usaha katering saya pesan beras dan bumbu puluhan kilo langsung dari petani. Kualitasnya terjaga dan pengirimannya selalu terpantau.',
+      metric: 'Hemat Biaya Dapur 25%',
     },
     {
-      author: 'Kang Asep Wahyudi',
-      role: 'Petani Sayur Hidroponik, Ujungberung',
-      dist: 'Radius 2.8 km',
-      quote: 'Verifikasi lapak oleh admin membuat konsumen percaya. Begitu panen subuh, siang sayuran sudah laku dibeli warga sekitar. Ekosistem ini benar-benar memerdekakan petani lokal Bandung.',
-      metric: 'Waktu Distribusi < 4 Jam',
+      author: 'Mas Raka Pratama',
+      role: 'Pemilik Kedai & Kuliner, Malang',
+      dist: 'Pelanggan Katering',
+      quote: 'Bahan baku yang masuk dapur jadi jauh lebih segar karena langsung dari petani terdekat. Nggak perlu repot nego ke banyak tempat lagi.',
+      metric: 'Waktu Pengadaan < 4 Jam',
     },
   ];
 
@@ -95,7 +95,7 @@ export default function LandingPage({
         borderBottom: '1px solid var(--wise-border-hairline)',
       }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          
+
           {/* Eyebrow Row */}
           <div style={{ marginBottom: '28px' }}>
             <span style={{
@@ -110,7 +110,7 @@ export default function LandingPage({
               fontWeight: 700,
               letterSpacing: '0.02em',
             }}>
-              <span>PASAR DIGITAL PANGAN LOKAL</span>
+              <span>PASAR PANGAN SEGAR NUSANTARA</span>
               <span style={{
                 background: 'var(--wise-surface-forest)',
                 color: 'var(--wise-accent-lime)',
@@ -119,7 +119,7 @@ export default function LandingPage({
                 fontSize: '10px',
                 fontWeight: 800,
               }}>
-                BANDUNG RAYA
+                SELURUH INDONESIA
               </span>
             </span>
           </div>
@@ -127,8 +127,8 @@ export default function LandingPage({
           {/* Hero Content: Bold Display Headline & Intro */}
           <div style={{ marginBottom: '44px' }}>
             <h1 className="wise-display-lg" style={{ color: 'var(--wise-text-primary)', marginBottom: '28px', maxWidth: '1280px' }}>
-              PANGAN LOKAL.<br />
-              BEBAS TENGKULAK.
+              PANEN SEGAR.<br />
+              LANGSUNG KE DAPURMU.
             </h1>
 
             <p style={{
@@ -139,8 +139,8 @@ export default function LandingPage({
               maxWidth: '820px',
               marginBottom: '36px',
             }}>
-              Beli bahan pangan segar langsung dari petani, peternak, dan nelayan terdekat di Bandung Raya.
-              Dipasangkan otomatis lewat <strong>Radius GPS Haversine</strong> dan dijamin aman dengan <strong>100% Rekening Bersama (Escrow Hold)</strong>.
+              Belanja sayur, beras, buah, dan lauk segar langsung dari petani, peternak, dan nelayan di seluruh Indonesia.
+              Otomatis menemukan <strong>produsen terdekat</strong> dengan <strong>pembayaran yang aman dan terlindungi</strong>.
             </p>
 
             {/* Primary Hero Actions */}
@@ -195,8 +195,8 @@ export default function LandingPage({
                 }}
                 title="Ganti Titik Koordinat GPS Pembeli"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>{currentLocation.alamat || 'Kampus UPI di Cibiru'}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                <span>{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
                 <span style={{ fontSize: '11px', textDecoration: 'underline', opacity: 0.8 }}>(Ubah Lokasi)</span>
               </button>
             </div>
@@ -217,13 +217,13 @@ export default function LandingPage({
               borderRadius: '0px',
             }}>
               <div style={{ fontSize: '32px', fontWeight: 900, color: 'var(--wise-surface-forest)', letterSpacing: '-0.02em', lineHeight: 1 }}>
-                0%
+                Langsung
               </div>
               <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--wise-surface-forest)', margin: '8px 0 4px', letterSpacing: '0.04em' }}>
-                Potongan Tengkulak
+                Dari Sumbernya
               </div>
               <div style={{ fontSize: '12px', color: 'rgba(22, 51, 0, 0.75)', lineHeight: 1.4 }}>
-                Harga pangan riil langsung dari petani produsen tanpa calo perantara.
+                Harga jujur langsung dari kebun &amp; peternakan, lebih hemat untuk dapur maupun usaha katering.
               </div>
             </div>
 
@@ -235,13 +235,13 @@ export default function LandingPage({
               borderRadius: '0px',
             }}>
               <div style={{ fontSize: '32px', fontWeight: 900, color: 'var(--wise-surface-forest)', letterSpacing: '-0.02em', lineHeight: 1 }}>
-                &lt; 5.0 km
+                Terdekat
               </div>
               <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--wise-surface-forest)', margin: '8px 0 4px', letterSpacing: '0.04em' }}>
-                Radius Haversine GPS
+                Deteksi Lokasi Otomatis
               </div>
               <div style={{ fontSize: '12px', color: 'rgba(22, 51, 0, 0.75)', lineHeight: 1.4 }}>
-                Pencocokan lokasi terdekat instan dengan estimasi jarak akurat.
+                Tampilkan hasil panen paling dekat dari alamatmu agar pengiriman makin cepat &amp; segar.
               </div>
             </div>
 
@@ -253,13 +253,13 @@ export default function LandingPage({
               borderRadius: '0px',
             }}>
               <div style={{ fontSize: '32px', fontWeight: 900, color: 'var(--wise-surface-forest)', letterSpacing: '-0.02em', lineHeight: 1 }}>
-                100%
+                100% Aman
               </div>
               <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--wise-surface-forest)', margin: '8px 0 4px', letterSpacing: '0.04em' }}>
-                Proteksi Escrow Hold
+                Jaminan Dana Terlindungi
               </div>
               <div style={{ fontSize: '12px', color: 'rgba(22, 51, 0, 0.75)', lineHeight: 1.4 }}>
-                Uang ditahan di sistem bersama, baru dicairkan setelah barang tiba utuh.
+                Pembayaranmu kami jaga dan baru diteruskan ke penjual setelah pesanan tiba dalam kondisi baik.
               </div>
             </div>
 
@@ -274,10 +274,10 @@ export default function LandingPage({
                 &lt; 4 Jam
               </div>
               <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--wise-surface-forest)', margin: '8px 0 4px', letterSpacing: '0.04em' }}>
-                Waktu Distribusi Lokal
+                Panen ke Meja
               </div>
               <div style={{ fontSize: '12px', color: 'rgba(22, 51, 0, 0.75)', lineHeight: 1.4 }}>
-                Komoditas tiba segar di meja konsumen dengan emisi karbon minimal.
+                Komoditas segar dikirim di hari yang sama agar kualitas nutrisi dan rasa tetap terjaga.
               </div>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function LandingPage({
             }}>
               Wilayah Terhubung:
             </span>
-            {['Cibiru (1.2 km)', 'Cileunyi (3.4 km)', 'Ujungberung (2.8 km)', 'Gedebage (4.1 km)', 'Lembang (18 km)', 'Pangalengan (35 km)'].map((loc, i) => (
+            {['Jabodetabek', 'Bandung & Jabar', 'Jogja & Jateng', 'Surabaya & Malang', 'Medan & Sumut', 'Bali', 'Makassar & Sulsel'].map((loc, i) => (
               <span
                 key={i}
                 style={{
@@ -330,42 +330,42 @@ export default function LandingPage({
           }}>
             <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <span style={{ fontSize: '24px' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
               </span>
               <div>
                 <h4 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--wise-surface-forest)', marginBottom: '4px' }}>
-                  Haversine Radius Formula
+                  Pencarian Lokasi Terdekat
                 </h4>
                 <p style={{ fontSize: '13px', color: 'rgba(22, 51, 0, 0.8)', lineHeight: 1.4 }}>
-                  Menghitung jarak spasial GPS pembeli dan petani secara presisi untuk memangkas emisi dan ongkir.
+                  Otomatis mencarikan petani dan peternak paling dekat dari lokasimu agar pengiriman lebih hemat &amp; cepat.
                 </p>
               </div>
             </div>
 
             <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <span style={{ fontSize: '24px' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
               </span>
               <div>
                 <h4 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--wise-surface-forest)', marginBottom: '4px' }}>
-                  Zero-Risk Escrow Hold
+                  Belanja Tanpa Rasa Cemas
                 </h4>
                 <p style={{ fontSize: '13px', color: 'rgba(22, 51, 0, 0.8)', lineHeight: 1.4 }}>
-                  Dana pembayaran diamankan 100% sampai pembeli memverifikasi barang dalam kondisi prima.
+                  Pembayaranmu dijaga sistem dan baru diteruskan ke penjual setelah barang kamu terima dengan baik.
                 </p>
               </div>
             </div>
 
             <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <span style={{ fontSize: '24px' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
               </span>
               <div>
                 <h4 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--wise-surface-forest)', marginBottom: '4px' }}>
-                  Kurasi Mitra & Tanpa Calo
+                  Mitra Terkurasi &amp; Terpercaya
                 </h4>
                 <p style={{ fontSize: '13px', color: 'rgba(22, 51, 0, 0.8)', lineHeight: 1.4 }}>
-                  Setiap toko divalidasi Admin Sistem, menghasilkan margin keuntungan adil bagi petani lokal.
+                  Setiap toko melalui proses verifikasi agar kualitas panen, kesegaran, dan timbangan selalu terjamin.
                 </p>
               </div>
             </div>
@@ -409,7 +409,7 @@ export default function LandingPage({
           gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '30px',
         }}>
-          
+
           {/* Card 1: Smart Geolocation */}
           <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{
@@ -421,14 +421,14 @@ export default function LandingPage({
               marginBottom: '24px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
               </div>
             </div>
             <h3 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '10px' }}>
               Filter Radius & Geolocation
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Sistem menyaring produk pangan berdasarkan radius kilometer dari koordinat GPS pembeli menggunakan algoritma Haversine.
+              Sistem otomatis menyaring bahan pangan berdasarkan jarak terdekat dari lokasi kamu agar ongkir hemat dan kualitas tetap segar.
             </p>
             <div style={{ borderTop: '1px solid var(--wise-border-hairline)', paddingTop: '16px', marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--wise-text-primary)', fontWeight: 600 }}>
@@ -457,19 +457,19 @@ export default function LandingPage({
               marginBottom: '24px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#166534" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#166534" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
               </div>
             </div>
             <h3 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '10px' }}>
-              Rekening Bersama (Escrow)
+              Jaminan Pembayaran Aman
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Dana pembayaran ditahan aman oleh sistem dan otomatis diteruskan ke rekening penjual saat pembeli konfirmasi pesanan tiba.
+              Uang pembayaranmu kami jaga dengan aman dan baru diteruskan ke rekening penjual saat kamu sudah mengonfirmasi pesanan tiba.
             </p>
             <div style={{ borderTop: '1px solid var(--wise-border-hairline)', paddingTop: '16px', marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--wise-text-primary)', fontWeight: 600 }}>
                 <span style={{ color: 'var(--wise-accent-positive)', fontWeight: 900 }}>✓</span>
-                <span>Settlement otomatis tanpa intervensi manual</span>
+                <span>Belanja tenang tanpa khawatir barang tak sampai</span>
               </div>
             </div>
             <a
@@ -477,7 +477,7 @@ export default function LandingPage({
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
             >
-              Pelajari Proteksi Escrow
+              Pelajari Jaminan Aman
             </a>
           </div>
 
@@ -492,7 +492,7 @@ export default function LandingPage({
               marginBottom: '24px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#78350f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
               </div>
             </div>
             <h3 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '10px' }}>
@@ -534,7 +534,7 @@ export default function LandingPage({
           gap: '56px',
           alignItems: 'center',
         }}>
-          
+
           {/* Media Graphic with Floating Lime Pill Badge Overlapping Corner */}
           <div style={{ position: 'relative' }}>
             <div style={{
@@ -564,10 +564,10 @@ export default function LandingPage({
                 border: '1px solid rgba(255, 255, 255, 0.15)',
               }}>
                 <div style={{ fontSize: '13px', color: '#A3E635', fontWeight: 700, marginBottom: '6px' }}>
-                  Rekening Escrow Terkunci:
+                  Perlindungan Dana Pembeli:
                 </div>
                 <div style={{ fontSize: '14px', color: '#F1F5F9', lineHeight: 1.5 }}>
-                  Status: <strong>HOLD</strong> • Dana dilepas otomatis hanya bila pembeli menekan konfirmasi atau batas estimasi pengiriman terpenuhi.
+                  Status: <strong>TERJAGA</strong> • Dana baru bisa dicairkan penjual setelah kamu mengonfirmasi pesanan tiba dalam kondisi segar.
                 </div>
               </div>
             </div>
@@ -606,8 +606,8 @@ export default function LandingPage({
             {/* Divider-separated list of three icon+heading+body rows */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <span style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'36px', height:'36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                 </span>
                 <div>
                   <h4 style={{ fontSize: '16px', fontWeight: 800 }}>Verifikasi Lapak Penjual oleh Admin</h4>
@@ -620,8 +620,8 @@ export default function LandingPage({
               <div style={{ borderTop: '1px solid var(--wise-border-hairline)' }} />
 
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <span style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'36px', height:'36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
                 </span>
                 <div>
                   <h4 style={{ fontSize: '16px', fontWeight: 800 }}>Pemantauan Pengiriman Tepat Waktu</h4>
@@ -634,13 +634,13 @@ export default function LandingPage({
               <div style={{ borderTop: '1px solid var(--wise-border-hairline)' }} />
 
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <span style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'36px', height:'36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', background: 'var(--wise-surface-muted)', borderRadius: '9999px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
                 </span>
                 <div>
                   <h4 style={{ fontSize: '16px', fontWeight: 800 }}>Pencairan Saldo Bersih Tanpa Potongan</h4>
                   <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', marginTop: '2px' }}>
-                    Petani menerima pembayaran penuh sesuai harga komoditas tanpa margin tengkulak.
+                    Penjual menerima pembayaran penuh sesuai harga produk sehingga lebih adil dan menguntungkan semua pihak.
                   </p>
                 </div>
               </div>
@@ -818,15 +818,15 @@ export default function LandingPage({
           }}>
             <div style={{ fontSize: '56px', marginBottom: '16px' }}>
               {activeStep === 0 ? (
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
               ) : activeStep === 1 ? (
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4" /><circle cx="6" cy="17" r="2" /><circle cx="18" cy="17" r="2" /></svg>
               ) : activeStep === 2 ? (
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
               ) : activeStep === 3 ? (
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg>
               ) : (
-                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--wise-accent-lime)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
               )}
             </div>
             <div style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#FFFFFF', fontWeight: 700, marginBottom: '6px' }}>
@@ -858,7 +858,7 @@ export default function LandingPage({
         overflow: 'hidden',
       }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 24px' }}>
-          
+
           {/* Header & Paired Round Prev/Next Arrow Controls */}
           <div style={{
             display: 'flex',
@@ -945,8 +945,8 @@ export default function LandingPage({
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                    <span style={{ display:'flex', alignItems:'center', justifyContent:'center', width:'32px', height:'32px' }}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px' }}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                     </span>
                     <span style={{
                       background: 'rgba(159, 232, 112, 0.15)',
@@ -1020,7 +1020,7 @@ export default function LandingPage({
           {/* Role 1: Pembeli */}
           <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ marginBottom: '16px' }}>
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
               Konsumen &amp; Pembeli
@@ -1041,7 +1041,7 @@ export default function LandingPage({
           {/* Role 2: Petani / Penjual */}
           <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ marginBottom: '16px' }}>
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
               Petani, Peternak &amp; Nelayan
@@ -1079,10 +1079,10 @@ export default function LandingPage({
           border: '1px solid var(--wise-border-hairline)',
         }}>
           <h2 className="wise-headline-md" style={{ margin: '0 auto 16px', textAlign: 'center' }}>
-            Saatnya Memangkas Tengkulak Bersama Sadaya.
+            Saatnya Belanja Bahan Segar Lebih Hemat Bersama Sadaya.
           </h2>
           <p className="wise-body-md" style={{ maxWidth: '640px', margin: '0 auto 36px' }}>
-            Hubungkan dapur dan usaha katering Anda langsung dengan petani terdekat di Bandung Raya.
+            Hubungkan dapur rumah tangga dan usaha kateringmu langsung dengan petani terbaik di seluruh Indonesia.
           </p>
 
           <button
@@ -1128,7 +1128,7 @@ export default function LandingPage({
                 SADAYA
               </div>
               <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
-                Sistem Marketplace Pangan Lokal Berbasis Radius Terdekat dan Rekening Bersama (Escrow Hold) Terintegrasi untuk Wilayah Bandung Raya.
+                Platform Pasar Pangan Segar Nusantara yang menghubungkan petani lokal langsung dengan rumah tangga dan bisnis kuliner di seluruh Indonesia.
               </p>
               <span style={{
                 display: 'inline-block',

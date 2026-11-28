@@ -630,7 +630,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                       type="text"
                       required
                       className="form-control"
-                      placeholder="Contoh: Toko Pangan Sejahtera Cibiru"
+                      placeholder="Contoh: Toko Pangan Sejahtera Nusantara"
                       value={namaToko}
                       onChange={(e) => setNamaToko(e.target.value)}
                     />

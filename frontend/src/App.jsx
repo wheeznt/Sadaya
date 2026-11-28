@@ -19,11 +19,11 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
-  // Lokasi Pembeli Default: Kampus UPI Cibiru
+  // Lokasi Pembeli Default: Jakarta Pusat
   const [currentLocation, setCurrentLocation] = useState({
-    lat: -6.932800,
-    lng: 107.718500,
-    alamat: 'Kampus UPI di Cibiru, Bandung Timur',
+    lat: -6.175392,
+    lng: 106.827153,
+    alamat: 'Jakarta Pusat, DKI Jakarta',
   });
 
   // Beranda awal: jika belum login, buka 'landing' (deskripsi & perkenalan aplikasi).
@@ -172,9 +172,9 @@ export default function App() {
           marginTop: 'auto',
         }}>
           <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-            <strong>Sadaya — Marketplace Pangan Lokal Bandung Raya</strong>
+            <strong>Sadaya — Pasar Pangan Segar Nusantara</strong>
             <p style={{ marginTop: '4px' }}>
-              &copy; 2026 Sadaya. Menghubungkan petani lokal langsung dengan konsumen secara aman dan transparan.
+              &copy; 2026 Sadaya. Belanja bahan pangan segar langsung dari petani di seluruh Indonesia.
             </p>
           </div>
         </footer>

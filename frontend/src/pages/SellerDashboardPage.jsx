@@ -320,11 +320,51 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
     }
   };
 
-  // Hitung akumulasi dana selesai
-  const completedOrders = orders.filter((o) => o.status_pesanan === 'Selesai');
-  const totalDanaDiterima = completedOrders.reduce((sum, o) => sum + Number(o.total_bayar), 0);
+  const [withdrawingId, setWithdrawingId] = useState(null);
+  const [withdrawingAll, setWithdrawingAll] = useState(false);
+
+  const handleWithdrawOrder = async (orderId) => {
+    setWithdrawingId(orderId);
+    try {
+      const res = await api.post(`/seller/orders/${orderId}/withdraw`);
+      alert(res.data.message);
+      fetchData();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Gagal mencairkan dana.');
+    } finally {
+      setWithdrawingId(null);
+    }
+  };
+
+  const handleWithdrawAll = async () => {
+    if (!window.confirm(`Cairkan seluruh saldo siap cair sebesar Rp ${totalSiapDicairkan.toLocaleString('id-ID')} ke rekening ${user?.nama_bank || 'BCA'} (${user?.nomor_rekening || '-'})?`)) {
+      return;
+    }
+    setWithdrawingAll(true);
+    try {
+      const res = await api.post('/seller/payouts/withdraw-all');
+      alert(res.data.message);
+      fetchData();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Gagal mencairkan seluruh dana.');
+    } finally {
+      setWithdrawingAll(false);
+    }
+  };
+
+  // Hitung akumulasi dana: Ditahan (Escrow Hold), Siap Dicairkan (Pembeli sudah konfirmasi sampai), dan Sudah Dicairkan
+  const isOrderWithdrawn = (o) => o.payment?.status_dana === 'Terkirim' || Boolean(o.payout_record || o.payoutRecord);
+
   const pendingOrders = orders.filter((o) => ['Dibayar', 'Diproses', 'Dikirim'].includes(o.status_pesanan));
   const totalDanaTertahan = pendingOrders.reduce((sum, o) => sum + Number(o.total_bayar), 0);
+
+  const readyToWithdrawOrders = orders.filter((o) => o.status_pesanan === 'Selesai' && !isOrderWithdrawn(o));
+  const totalSiapDicairkan = readyToWithdrawOrders.reduce((sum, o) => sum + Number(o.total_bayar), 0);
+
+  const withdrawnOrders = orders.filter((o) => o.status_pesanan === 'Selesai' && isOrderWithdrawn(o));
+  const totalDanaDiterima = withdrawnOrders.reduce((sum, o) => sum + Number(o.total_bayar), 0);
+
+  const payoutEligibleList = orders.filter((o) => ['Dibayar', 'Diproses', 'Dikirim', 'Selesai'].includes(o.status_pesanan));
 
   return (
     <div>
@@ -379,17 +419,23 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '20px', background: '#F8FAF8', padding: '16px 24px', borderRadius: '20px', border: '1px solid var(--wise-border-hairline)' }}>
+        <div style={{ display: 'flex', gap: '20px', background: '#F8FAF8', padding: '16px 24px', borderRadius: '20px', border: '1px solid var(--wise-border-hairline)', flexWrap: 'wrap' }}>
           <div>
-            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>TOTAL SALDO DICAIRKAN</div>
+            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>SIAP DICAIRKAN</div>
             <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-accent-positive)' }}>
-              Rp {totalDanaDiterima.toLocaleString('id-ID')}
+              Rp {totalSiapDicairkan.toLocaleString('id-ID')}
             </div>
           </div>
           <div style={{ borderLeft: '1px solid var(--wise-border-hairline)', paddingLeft: '20px' }}>
-            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>DANA DITAHAN ESCROW</div>
+            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>DANA DITAHAN</div>
             <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-surface-forest)' }}>
               Rp {totalDanaTertahan.toLocaleString('id-ID')}
+            </div>
+          </div>
+          <div style={{ borderLeft: '1px solid var(--wise-border-hairline)', paddingLeft: '20px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>SUDAH DICAIRKAN</div>
+            <div style={{ fontSize: '20px', fontWeight: '900', color: '#0f172a' }}>
+              Rp {totalDanaDiterima.toLocaleString('id-ID')}
             </div>
           </div>
         </div>
@@ -416,7 +462,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           className={`tab-btn ${activeTab === 'payouts' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('payouts')}
         >
-          Riwayat Pencairan Dana
+          Pencairan Dana {readyToWithdrawOrders.length > 0 ? `(${readyToWithdrawOrders.length} Siap Cair)` : ''}
         </button>
       </div>
 
@@ -644,9 +690,22 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                     )}
 
                     {ord.status_pesanan === 'Selesai' && (
-                      <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: '700', background: '#dcfce7', padding: '6px 12px', borderRadius: '6px' }}>
-                        Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Masuk ke Rekening
-                      </span>
+                      isOrderWithdrawn(ord) ? (
+                        <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: '700', background: '#dcfce7', padding: '6px 12px', borderRadius: '9999px' }}>
+                          Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Dicairkan
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => handleWithdrawOrder(ord.id)}
+                          disabled={withdrawingId === ord.id}
+                        >
+                          {withdrawingId === ord.id
+                            ? 'Mencairkan...'
+                            : `Cairkan Dana (Rp ${Number(ord.total_bayar).toLocaleString('id-ID')})`}
+                        </button>
+                      )
                     )}
                   </div>
                 </div>
@@ -656,50 +715,121 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         </div>
       )}
 
-      {/* TAB 3: RIWAYAT PENCAIRAN DANA (PAYOUT) */}
+      {/* TAB 3: PENCAIRAN DANA & RIWAYAT (PAYOUT) */}
       {activeTab === 'payouts' && (
         <div className="card">
-          <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '14px' }}>
-            Riwayat Pencairan Dana Otomatis ke Rekening Penjual
-          </h3>
-          <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
-            Setiap kali pembeli mengonfirmasi bahwa produk telah diterima, sistem secara otomatis memicu transfer dana penahanan (escrow payout) ke rekening bank Anda.
-          </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '18px' }}>
+            <div>
+              <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '4px' }}>
+                Pencairan Dana Penjualan
+              </h3>
+              <p style={{ fontSize: '13px', color: '#64748b' }}>
+                Dana yang sedang ditahan akan terbuka dan dapat Anda cairkan ke rekening setelah pembeli mengonfirmasi pesanan sampai.
+              </p>
+            </div>
 
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Nomor Pesanan</th>
-                <th>Bank & No Rekening Tujuan</th>
-                <th>Nominal Cair</th>
-                <th>Status Pencairan</th>
-                <th>Waktu Selesai</th>
-              </tr>
-            </thead>
-            <tbody>
-              {completedOrders.length === 0 ? (
+            {totalSiapDicairkan > 0 && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleWithdrawAll}
+                disabled={withdrawingAll}
+              >
+                {withdrawingAll
+                  ? 'Memproses Pencairan...'
+                  : `Cairkan Semua Saldo (Rp ${totalSiapDicairkan.toLocaleString('id-ID')})`}
+              </button>
+            )}
+          </div>
+
+          <div className="table-responsive">
+            <table className="data-table">
+              <thead>
                 <tr>
-                  <td colSpan="5" style={{ textAlign: 'center', color: '#64748b' }}>
-                    Belum ada dana yang dicairkan.
-                  </td>
+                  <th>Nomor Pesanan</th>
+                  <th>Bank &amp; Rekening Tujuan</th>
+                  <th>Nominal</th>
+                  <th>Status Dana</th>
+                  <th>Aksi / Keterangan</th>
                 </tr>
-              ) : (
-                completedOrders.map((ord) => (
-                  <tr key={ord.id}>
-                    <td><strong>{ord.nomor_pesanan}</strong></td>
-                    <td>{user?.nama_bank || 'BCA'} - {user?.nomor_rekening || '-'}</td>
-                    <td style={{ fontWeight: '800', color: '#10b981' }}>
-                      Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
+              </thead>
+              <tbody>
+                {payoutEligibleList.length === 0 ? (
+                  <tr>
+                    <td colSpan="5" style={{ textAlign: 'center', color: '#64748b', padding: '28px' }}>
+                      Belum ada transaksi pembayaran atau pencairan dana.
                     </td>
-                    <td>
-                      <span className="status-badge status-selesai">TERKIRIM</span>
-                    </td>
-                    <td>{new Date(ord.updated_at).toLocaleString('id-ID')}</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  payoutEligibleList.map((ord) => {
+                    const withdrawn = isOrderWithdrawn(ord);
+                    const canWithdraw = ord.status_pesanan === 'Selesai' && !withdrawn;
+                    return (
+                      <tr key={ord.id}>
+                        <td>
+                          <strong>{ord.nomor_pesanan}</strong>
+                          <div style={{ fontSize: '11.5px', color: '#64748b' }}>{ord.product?.nama_produk}</div>
+                        </td>
+                        <td>{user?.nama_bank || 'BCA'} - {user?.nomor_rekening || '-'}</td>
+                        <td style={{ fontWeight: '800', color: '#0f172a' }}>
+                          Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
+                        </td>
+                        <td>
+                          {withdrawn ? (
+                            <span className="status-badge status-selesai">TERKIRIM</span>
+                          ) : canWithdraw ? (
+                            <span style={{
+                              display: 'inline-block',
+                              padding: '4px 10px',
+                              borderRadius: '9999px',
+                              fontSize: '11px',
+                              fontWeight: 800,
+                              background: '#DCFCE7',
+                              color: '#166534',
+                            }}>
+                              SIAP DICAIRKAN
+                            </span>
+                          ) : (
+                            <span style={{
+                              display: 'inline-block',
+                              padding: '4px 10px',
+                              borderRadius: '9999px',
+                              fontSize: '11px',
+                              fontWeight: 800,
+                              background: '#FEF3C7',
+                              color: '#92400E',
+                            }}>
+                              DITAHAN ({ord.status_pesanan})
+                            </span>
+                          )}
+                        </td>
+                        <td>
+                          {withdrawn ? (
+                            <span style={{ fontSize: '12px', color: '#64748b' }}>
+                              Dicairkan {new Date((ord.payout_record || ord.payoutRecord)?.tanggal_pencairan || ord.updated_at).toLocaleString('id-ID')}
+                            </span>
+                          ) : canWithdraw ? (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => handleWithdrawOrder(ord.id)}
+                              disabled={withdrawingId === ord.id}
+                            >
+                              {withdrawingId === ord.id ? 'Mencairkan...' : 'Cairkan Dana'}
+                            </button>
+                          ) : (
+                            <span style={{ fontSize: '12px', color: '#64748b' }}>
+                              Menunggu pembeli konfirmasi pesanan sampai
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

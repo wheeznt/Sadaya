@@ -8,7 +8,7 @@ import React from 'react';
  */
 export default function FarmerLoader({
   title = 'MEMUAT DATA PANGAN...',
-  subtitle = 'Menghitung jarak terdekat via Radius Haversine GPS & memeriksa ketersediaan stok petani',
+  subtitle = 'Mencari bahan pangan segar terdekat & mengecek ketersediaan stok...',
   badge = 'Sadaya Is On It!',
   fullScreen = false,
   minHeight = '340px',

@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 export default function LocationModal({ isOpen, onClose, currentLocation, onUpdateLocation }) {
   const [alamat, setAlamat] = useState(currentLocation.alamat || '');
-  const [lat, setLat] = useState(currentLocation.lat || -6.932800);
-  const [lng, setLng] = useState(currentLocation.lng || 107.718500);
+  const [lat, setLat] = useState(currentLocation.lat || -6.175392);
+  const [lng, setLng] = useState(currentLocation.lng || 106.827153);
   const [detecting, setDetecting] = useState(false);
 
   if (!isOpen) return null;
@@ -30,12 +30,15 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
     );
   };
 
-  // Preset lokasi sekitar Bandung untuk kemudahan demo pengujian dosen / mahasiswa
+  // Preset kota-kota di Indonesia
   const presets = [
-    { name: 'Kampus UPI di Cibiru', lat: -6.932800, lng: 107.718500, alamat: 'Kampus UPI Cibiru, Bandung Timur' },
-    { name: 'Pusat Kota Bandung (Alun-alun)', lat: -6.921868, lng: 107.607000, alamat: 'Alun-alun Bandung, Asia Afrika' },
-    { name: 'Lembang (Bandung Barat)', lat: -6.816667, lng: 107.616667, alamat: 'Maribaya, Lembang, Bandung Barat' },
-    { name: 'Ujung Berung', lat: -6.915000, lng: 107.695000, alamat: 'Ujung Berung, Bandung' },
+    { name: 'Jakarta Pusat', lat: -6.175392, lng: 106.827153, alamat: 'Jakarta Pusat, DKI Jakarta' },
+    { name: 'Bandung', lat: -6.917464, lng: 107.619123, alamat: 'Kota Bandung, Jawa Barat' },
+    { name: 'Yogyakarta', lat: -7.795580, lng: 110.369490, alamat: 'Sleman & Kota Yogyakarta, DIY' },
+    { name: 'Malang / Surabaya', lat: -7.867100, lng: 112.523900, alamat: 'Batu & Malang, Jawa Timur' },
+    { name: 'Medan / Berastagi', lat: 3.195000, lng: 98.508000, alamat: 'Berastagi & Medan, Sumatera Utara' },
+    { name: 'Bali', lat: -8.368000, lng: 115.131000, alamat: 'Tabanan & Denpasar, Bali' },
+    { name: 'Makassar', lat: -5.147665, lng: 119.432732, alamat: 'Kota Makassar, Sulawesi Selatan' },
   ];
 
   const handleApplyPreset = (p) => {
@@ -66,8 +69,8 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
         </p>
 
         <div style={{ marginBottom: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className="btn btn-secondary btn-sm"
             onClick={handleDetectGPS}
             disabled={detecting}
@@ -77,7 +80,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
         </div>
 
         <div style={{ marginBottom: '16px' }}>
-          <label className="form-label" style={{ fontSize: '12px' }}>Pilih Preset Lokasi Simulasi:</label>
+          <label className="form-label" style={{ fontSize: '12px' }}>Pilih Kota / Wilayah:</label>
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
             {presets.map((p, idx) => (
               <button
@@ -100,7 +103,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
             className="form-control"
             value={alamat}
             onChange={(e) => setAlamat(e.target.value)}
-            placeholder="Contoh: Cibiru, Bandung Timur"
+            placeholder="Contoh: Jakarta Selatan, Bandung, Surabaya"
           />
         </div>
 

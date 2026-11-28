@@ -6,7 +6,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
   if (!isOpen || !product) return null;
 
   const [qty, setQty] = useState(product.minimum_pembelian || 1);
-  const [alamatTujuan, setAlamatTujuan] = useState(user?.alamat || 'Kampus UPI di Cibiru, Jl. Raya Cibiru No. 15, Bandung');
+  const [alamatTujuan, setAlamatTujuan] = useState(user?.alamat || 'Jl. Menteng Raya No. 18, Jakarta Pusat');
   const [metodePembayaran, setMetodePembayaran] = useState('Transfer Bank BCA');
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [loading, setLoading] = useState(false);

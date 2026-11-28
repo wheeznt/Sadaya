@@ -40,15 +40,15 @@ export default function Navbar({
               onClick={onOpenLocation}
               title="Klik untuk ubah lokasi GPS atau manual"
             >
-              <span>{currentLocation.alamat || 'Kampus UPI di Cibiru'}</span>
+              <span>{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
               <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>[Ubah]</span>
             </button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
-            <span>Segar Langsung dari Petani Lokal</span>
+            <span>Segar Langsung dari Kebun &amp; Peternak</span>
             <span style={{ opacity: 0.4 }}>•</span>
-            <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>100% Transaksi Aman Escrow</span>
+            <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>100% Pembayaran Terlindungi</span>
           </div>
         </div>
       </div>

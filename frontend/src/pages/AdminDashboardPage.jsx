@@ -116,7 +116,7 @@ export default function AdminDashboardPage() {
           ADMINISTRATOR SISTEM.
         </h2>
         <p className="wise-body-md" style={{ fontSize: '16px', color: 'var(--wise-text-secondary)', marginTop: '4px' }}>
-          Verifikasi lapak mitra, pemantauan batas waktu pengiriman SLA, dan rekapitulasi perputaran dana escrow hold.
+          Verifikasi toko mitra, pemantauan ketepatan pengiriman, dan rekapitulasi transaksi.
         </p>
       </div>
 
@@ -505,7 +505,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'payouts' && (
         <div className="card">
           <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '14px' }}>
-            Riwayat Pencairan Dana ke Penjual (Escrow Payout Log)
+            Riwayat Pencairan Dana ke Penjual
           </h3>
           <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
             Log otomatis ketika pembeli mengonfirmasi pesanan telah diterima.

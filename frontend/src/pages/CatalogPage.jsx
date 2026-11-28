@@ -77,9 +77,9 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
           }}>
-            <span>PANGAN LOKAL BANDUNG TIMUR</span>
+            <span>PANEN SEGAR NUSANTARA</span>
             <span>•</span>
-            <span>HAVERSINE RADIUS</span>
+            <span>LOKASI TERDEKAT</span>
           </div>
 
           <h1 className="wise-headline-md" style={{ marginBottom: '14px', color: 'var(--wise-text-primary)' }}>
@@ -87,8 +87,8 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
           </h1>
 
           <p className="wise-body-md" style={{ fontSize: '18px', color: 'var(--wise-text-secondary)', lineHeight: 1.5 }}>
-            Dapatkan hasil bumi terbaik langsung dari petani binaan di sekitar Anda.
-            Setiap transaksi dilindungi sistem <strong>Rekening Bersama (Escrow Hold)</strong> bebas calo.
+            Temukan bahan pangan segar berkualitas langsung dari petani, peternak, dan nelayan di seluruh Indonesia.
+            Belanja harian maupun stok katering lebih tenang dengan <strong>jaminan pembayaran aman</strong>.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
               display: 'flex',
               alignItems: 'center',
             }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
             </span>
             <input
               type="text"
@@ -158,14 +158,14 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
       {loading ? (
         <FarmerLoader
           title="MEMUAT KATALOG PANGAN..."
-          subtitle="Menghitung jarak terdekat via Radius Haversine GPS & memeriksa ketersediaan stok petani"
+          subtitle="Mencari produk pangan terdekat dari lokasimu & mengecek ketersediaan stok..."
           badge="Sadaya Is On It!"
         />
       ) : products.length === 0 ? (
         /* Exception Flow UC-04: Produk Tidak Ditemukan */
         <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
           <div style={{ marginBottom: '12px' }}>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="8" y1="11" x2="14" y2="11" /></svg>
           </div>
           <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#0f172a', marginBottom: '6px' }}>
             Produk tidak ditemukan

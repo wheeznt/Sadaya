@@ -80,7 +80,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
-            STATUS TRANSAKSI & ESCROW HOLD
+            STATUS PESANAN &amp; PEMBAYARAN AMAN
           </div>
           <h2 className="wise-headline-md" style={{ color: 'var(--wise-text-primary)' }}>
             PESANAN SAYA.
@@ -111,7 +111,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
       {loading ? (
         <FarmerLoader
           title="MEMUAT STATUS PESANAN..."
-          subtitle="Sinkronisasi status penahanan dana (Escrow Hold) & log pelacakan kurir pangan"
+          subtitle="Memuat status perlindungan pembayaran & pelacakan pengiriman pesananmu..."
           badge="Sadaya Is On It!"
         />
       ) : filteredOrders.length === 0 ? (
@@ -257,9 +257,9 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
               <div className="escrow-text">
-                <h4>Pencairan Dana Penjualan</h4>
+                <h4>Buka Pencairan Dana Penjual</h4>
                 <p>
-                  Dengan menekan konfirmasi ini, status pesanan akan diselesaikan dan sistem akan secara otomatis meneruskan dana sebesar <strong>Rp {Number(confirmModalOrder.total_bayar).toLocaleString('id-ID')}</strong> ke rekening penjual ({confirmModalOrder.seller?.nama_toko || confirmModalOrder.seller?.name}).
+                  Dengan menekan konfirmasi ini, pesanan akan dinyatakan selesai dan dana sebesar <strong>Rp {Number(confirmModalOrder.total_bayar).toLocaleString('id-ID')}</strong> akan dibuka agar dapat dicairkan oleh penjual ({confirmModalOrder.seller?.nama_toko || confirmModalOrder.seller?.name}).
                 </p>
               </div>
             </div>
