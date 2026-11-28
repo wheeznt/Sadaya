@@ -117,7 +117,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
           <div className="escrow-text">
             <h4>Jaminan Transaksi Aman (Sistem Escrow / Dana Ditahan)</h4>
             <p>
-              Sesuai aturan <strong>FR-06</strong> dan <strong>FR-08</strong>, dana pembayaran akan ditahan oleh sistem Sadaya dan hanya akan diteruskan ke penjual setelah Anda mengonfirmasi pesanan telah diterima dengan baik.
+              Dana pembayaran akan ditahan dengan aman oleh sistem Rekening Bersama Sadaya dan hanya diteruskan ke penjual setelah Anda mengonfirmasi pesanan telah diterima dengan baik.
             </p>
           </div>
         </div>

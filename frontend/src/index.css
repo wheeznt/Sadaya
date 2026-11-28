@@ -1177,10 +1177,10 @@ textarea.form-control {
   padding: 8px 18px;
   font-size: 13px;
   font-weight: 700;
-  background: transparent;
-  border: 1px solid transparent;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(22, 51, 0, 0.22);
   border-radius: 9999px;
-  color: var(--wise-text-secondary);
+  color: var(--wise-text-primary);
   cursor: pointer;
   white-space: nowrap;
   position: relative;

@@ -126,21 +126,21 @@ export default function AdminDashboardPage() {
           className={`tab-btn ${activeTab === 'users' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('users')}
         >
-          Manajemen Pengguna (UC-12)
+          Manajemen Pengguna
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'overdue' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('overdue')}
         >
-          Pemantauan Keterlambatan (UC-13)
+          Pemantauan Keterlambatan
         </button>
         <button
           type="button"
           className={`tab-btn ${activeTab === 'reports' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('reports')}
         >
-          Laporan & Rekapitulasi (UC-14)
+          Laporan &amp; Rekapitulasi
         </button>
         <button
           type="button"
@@ -184,7 +184,7 @@ export default function AdminDashboardPage() {
                   <th>Status Akun</th>
                   <th>Status Verifikasi</th>
                   <th>Detail Lapak / Alamat</th>
-                  <th>Tindakan (UC-12)</th>
+                  <th>Tindakan</th>
                 </tr>
               </thead>
               <tbody>
@@ -310,7 +310,7 @@ export default function AdminDashboardPage() {
               Log Pesanan Terlambat (Melebihi Estimasi Waktu Sampai)
             </h4>
             <p style={{ fontSize: '13px', color: '#b45309' }}>
-              Sesuai skenario <strong>UC-13</strong> di SRS, sistem mendeteksi transaksi pangan berstatus "Dikirim" yang tanggal estimasi sampai-nya telah lewat dari waktu sekarang. Admin dapat memantau untuk melakukan intervensi atau menghubungi pihak ekspedisi/penjual.
+              Sistem mendeteksi transaksi pangan berstatus "Dikirim" yang melewati estimasi waktu tiba agar tim dapat menindaklanjuti dengan penjual atau kurir terkait.
             </p>
           </div>
 
@@ -506,7 +506,7 @@ export default function AdminDashboardPage() {
             Riwayat Pencairan Dana ke Penjual (Escrow Payout Log)
           </h3>
           <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
-            Log otomatis ketika pembeli mengonfirmasi pesanan diterima (UC-09, UC-11).
+            Log otomatis ketika pembeli mengonfirmasi pesanan telah diterima.
           </p>
 
           <table className="data-table">

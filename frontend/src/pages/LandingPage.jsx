@@ -11,47 +11,42 @@ export default function LandingPage({
   const [activeStep, setActiveStep] = useState(0);
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
-  // Skenario Kasus SRS (Pak Dedi & Pak Rahmat)
+  // Alur Cara Kerja Sadaya
   const journeySteps = [
     {
       num: '01',
-      title: 'Deteksi Radius GPS (Haversine)',
-      actor: 'Pak Dedi (Warga Cibiru)',
-      desc: 'Koordinat pembeli dicocokkan dengan produsen lokal dalam radius 5 km. Menemukan Peternakan Pak Rahmat berjarak 1.2 km.',
-      spec: 'UC-03 • FR-01',
-      tag: 'Akurasi GPS',
+      title: 'Deteksi Radius GPS Terdekat',
+      actor: 'Pembeli & Produsen Lokal',
+      desc: 'Koordinat lokasi Anda dicocokkan otomatis dengan petani dan peternak terdekat dalam radius beberapa kilometer untuk pengiriman paling cepat.',
+      tag: 'Lokasi Akurat',
     },
     {
       num: '02',
-      title: 'Validasi Stok & Skala Pesanan',
-      actor: 'Pak Dedi & Lapak Pak Rahmat',
-      desc: 'Sistem memverifikasi ketersediaan stok seketika untuk mencegah overselling. Mendukung eceran maupun kuantitas grosir katering.',
-      spec: 'UC-04 • FR-03',
-      tag: 'Validasi Stok',
+      title: 'Pilih Eceran atau Harga Grosir',
+      actor: 'Rumah Tangga & Katering',
+      desc: 'Cek ketersediaan stok panen secara real-time. Tersedia pilihan pembelian eceran harian maupun kuantitas grosir untuk usaha kuliner.',
+      tag: 'Stok Real-Time',
     },
     {
       num: '03',
-      title: 'Pembayaran Ditahan (Escrow Hold)',
-      actor: 'Sistem Escrow Terpadu',
-      desc: 'Dana Rp 140.000 diamankan di rekening penampung Sadaya. Uang TIDAK langsung diteruskan ke penjual sebelum barang diverifikasi.',
-      spec: 'UC-07 • FR-05',
+      title: 'Pembayaran Aman (Escrow Hold)',
+      actor: 'Sistem Rekening Bersama Sadaya',
+      desc: 'Dana pembayaran Anda diamankan di rekening penampung Sadaya. Uang tidak langsung diteruskan ke penjual sebelum barang Anda terima.',
       tag: 'Zero-Risk',
     },
     {
       num: '04',
-      title: 'Pengiriman & Pemantauan SLA',
-      actor: 'Pak Rahmat (Penjual Terverifikasi)',
-      desc: 'Telur dikemas segar dan dikirimkan via kurir lokal dengan batas estimasi waktu pengiriman otomatis terpantau.',
-      spec: 'UC-08 • FR-07',
-      tag: 'Tracking SLA',
+      title: 'Pengiriman Segar & Terpantau',
+      actor: 'Mitra Tani Terverifikasi',
+      desc: 'Hasil bumi dikemas segar dan dikirimkan via kurir lokal dengan estimasi waktu tiba yang terpantau jelas di aplikasi.',
+      tag: 'Pengiriman Terjaga',
     },
     {
       num: '05',
-      title: 'Konfirmasi Diterima & Auto-Payout',
-      actor: 'Pak Dedi & Penjual',
-      desc: 'Pak Dedi memeriksa pesanan lalu menekan tombol Konfirmasi. Sistem otomatis mencairkan saldo bersih ke rekening Pak Rahmat.',
-      spec: 'UC-09 • FR-06',
-      tag: 'Instant Payout',
+      title: 'Konfirmasi Tiba & Dana Cair',
+      actor: 'Pembeli & Mitra Tani',
+      desc: 'Setelah Anda memeriksa kesegaran pesanan dan menekan tombol Konfirmasi, sistem langsung mencairkan dana ke rekening mitra tani.',
+      tag: 'Pencairan Instan',
     },
   ];
 
@@ -115,7 +110,7 @@ export default function LandingPage({
               fontWeight: 700,
               letterSpacing: '0.02em',
             }}>
-              <span>PROYEK RPL UPI CIBIRU 2026</span>
+              <span>PASAR DIGITAL PANGAN LOKAL</span>
               <span style={{
                 background: 'var(--wise-surface-forest)',
                 color: 'var(--wise-accent-lime)',
@@ -124,7 +119,7 @@ export default function LandingPage({
                 fontSize: '10px',
                 fontWeight: 800,
               }}>
-                SRS SPEC VERIFIED
+                BANDUNG RAYA
               </span>
             </span>
           </div>
@@ -168,7 +163,7 @@ export default function LandingPage({
               </button>
 
               <a
-                href="#skenario-srs"
+                href="#cara-kerja"
                 className="wise-btn-glass"
                 style={{
                   height: '56px',
@@ -181,7 +176,7 @@ export default function LandingPage({
                   border: '1px solid rgba(22, 51, 0, 0.2)',
                 }}
               >
-                Lihat Skenario Kasus SRS
+                Pelajari Cara Kerja
               </a>
 
               <button
@@ -399,11 +394,14 @@ export default function LandingPage({
             letterSpacing: '0.08em',
             color: 'var(--wise-accent-positive)',
           }}>
-            Pilar Fungsional Perangkat Lunak
+            Mengapa Memilih Sadaya
           </span>
           <h2 className="wise-headline-md" style={{ marginTop: '8px', color: 'var(--wise-text-primary)' }}>
-            Dibangun Mengacu pada Kebutuhan SRS.
+            Pangan Segar Langsung dari Petani, Aman dan Transparan.
           </h2>
+          <p className="wise-body-md" style={{ marginTop: '12px', maxWidth: '720px', fontSize: '17px' }}>
+            Sadaya menghubungkan Anda dengan produsen pangan lokal terdekat melalui pencocokan lokasi akurat dan perlindungan transaksi rekening bersama.
+          </p>
         </div>
 
         {/* 3 Equal Feature Cards in a Row (30px radius, hairline border) */}
@@ -445,7 +443,7 @@ export default function LandingPage({
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Uji Filter Jarak di Katalog →
+              Jelajahi Produk Terdekat →
             </button>
           </div>
 
@@ -475,14 +473,13 @@ export default function LandingPage({
                 <span>Settlement otomatis tanpa intervensi manual</span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => onSwitchUser('pembeli@sadaya.id')}
+            <a
+              href="#cara-kerja"
               className="wise-btn-glass"
-              style={{ width: '100%', justifyContent: 'center' }}
+              style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
             >
-              Simulasikan Transaksi Escrow →
-            </button>
+              Pelajari Proteksi Escrow →
+            </a>
           </div>
 
           {/* Card 3: Validasi Stok & Grosir */}
@@ -513,11 +510,11 @@ export default function LandingPage({
             </div>
             <button
               type="button"
-              onClick={() => onSwitchUser('tani_makmur@sadaya.id')}
+              onClick={onOpenAuth}
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Lihat Dashboard Lapak Petani →
+              Daftar Sebagai Mitra Tani →
             </button>
           </div>
         </div>
@@ -571,7 +568,7 @@ export default function LandingPage({
                   Rekening Escrow Terkunci:
                 </div>
                 <div style={{ fontSize: '14px', color: '#F1F5F9', lineHeight: 1.5 }}>
-                  Status: <strong>HOLD</strong> • Dana dilepas otomatis <em>(UC-09)</em> hanya bila pembeli menekan konfirmasi atau batas SLA terpenuhi.
+                  Status: <strong>HOLD</strong> • Dana dilepas otomatis hanya bila pembeli menekan konfirmasi atau batas estimasi pengiriman terpenuhi.
                 </div>
               </div>
             </div>
@@ -628,9 +625,9 @@ export default function LandingPage({
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </span>
                 <div>
-                  <h4 style={{ fontSize: '16px', fontWeight: 800 }}>Monitoring Keterlambatan SLA</h4>
+                  <h4 style={{ fontSize: '16px', fontWeight: 800 }}>Pemantauan Pengiriman Tepat Waktu</h4>
                   <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', marginTop: '2px' }}>
-                    Sistem mendeteksi keterlambatan pengiriman secara berkala untuk melindungi hak pembeli (FR-07).
+                    Sistem memantau estimasi pengiriman secara berkala agar bahan pangan tiba segar dan tepat waktu.
                   </p>
                 </div>
               </div>
@@ -668,10 +665,10 @@ export default function LandingPage({
       </section>
 
       {/* ========================================================
-          3. SKENARIO USER JOURNEY (KASUS NYATA SRS PAK DEDI)
+          3. CARA KERJA PLATFORM SADAYA
           Wise layout: Asymmetric cards / step walkthrough
       ======================================================== */}
-      <section id="skenario-srs" style={{
+      <section id="cara-kerja" style={{
         maxWidth: '1440px',
         margin: '88px auto',
         padding: '0 24px',
@@ -684,14 +681,13 @@ export default function LandingPage({
             letterSpacing: '0.08em',
             color: 'var(--wise-accent-positive)',
           }}>
-            Studi Kasus Skenario SRS
+            Cara Kerja Platform
           </span>
           <h2 className="wise-headline-md" style={{ marginTop: '8px' }}>
-            Simulasi Kasus Pak Dedi: Telur Segar Cibiru.
+            Dari Kebun ke Meja Anda dalam 5 Langkah.
           </h2>
           <p className="wise-body-md" style={{ marginTop: '8px', maxWidth: '720px' }}>
-            Ikuti perjalanan nyata bagaimana Pak Dedi membeli telur ayam kampung dari Pak Rahmat (jarak 1.2 km dari Kampus UPI)
-            menggunakan alur spesifikasi fungsional Sadaya.
+            Nikmati pengalaman berbelanja bahan pangan lokal yang mudah, segar, dan dilindungi penuh oleh sistem rekening bersama.
           </p>
         </div>
 
@@ -759,9 +755,6 @@ export default function LandingPage({
                 fontWeight: 700,
               }}>
                 {journeySteps[activeStep].tag}
-              </span>
-              <span style={{ fontSize: '12px', color: 'var(--wise-text-tertiary)', fontWeight: 600 }}>
-                {journeySteps[activeStep].spec}
               </span>
             </div>
 
@@ -838,13 +831,13 @@ export default function LandingPage({
               )}
             </div>
             <div style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#FFFFFF', fontWeight: 700, marginBottom: '6px' }}>
-              Status Alur SRS
+              Jaminan Sistem Sadaya
             </div>
             <div style={{ fontSize: '20px', fontWeight: 900, color: 'var(--wise-accent-lime)' }}>
-              {journeySteps[activeStep].tag} Berjalan Sempurna
+              {journeySteps[activeStep].tag} Terjamin
             </div>
             <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.7)', marginTop: '8px', lineHeight: 1.4 }}>
-              Dukungan pengujian langsung tersedia lewat switcher peran di banner atas.
+              Terintegrasi otomatis dari pencarian lokasi terdekat hingga pencairan dana aman ke mitra tani.
             </p>
           </div>
         </div>
@@ -1013,10 +1006,10 @@ export default function LandingPage({
             letterSpacing: '0.08em',
             color: 'var(--wise-accent-positive)',
           }}>
-            Akses Multi-Peran
+            Ekosistem Sadaya
           </span>
           <h2 className="wise-headline-md" style={{ marginTop: '8px' }}>
-            Masuk Sesuai Kebutuhan Anda.
+            Solusi untuk Setiap Kebutuhan Pangan.
           </h2>
         </div>
 
@@ -1031,18 +1024,18 @@ export default function LandingPage({
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
-              Konsumen & Katering
+              Konsumen Rumah Tangga
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Beli pangan lokal segar berbasis GPS terdekat, pilih eceran atau grosir, dan nikmati proteksi rekening bersama.
+              Beli pangan lokal segar berbasis GPS terdekat, harga transparan tanpa calo, dan nikmati proteksi rekening bersama.
             </p>
             <button
               type="button"
-              onClick={() => onSwitchUser('pembeli@sadaya.id')}
+              onClick={onExploreCatalog}
               className="wise-btn-nav-cta"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Uji Coba Sebagai Pembeli →
+              Mulai Belanja Sekarang →
             </button>
           </div>
 
@@ -1052,39 +1045,39 @@ export default function LandingPage({
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
-              Petani, Peternak, Nelayan
+              Petani, Peternak &amp; Nelayan
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
               Kelola stok panen secara mandiri, tentukan batas minimum pesanan, dan dapatkan kepastian pencairan saldo penjualan.
             </p>
             <button
               type="button"
-              onClick={() => onSwitchUser('tani_makmur@sadaya.id')}
+              onClick={onOpenAuth}
               className="wise-btn-nav-cta"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Uji Coba Sebagai Penjual →
+              Gabung Mitra Tani →
             </button>
           </div>
 
-          {/* Role 3: Admin */}
+          {/* Role 3: Usaha Katering & Kuliner */}
           <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ marginBottom: '16px' }}>
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
-              Administrator Sistem
+              Usaha Katering &amp; Kuliner
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Verifikasi kelayakan toko petani binaan, pantau transaksi escrow hold, dan tangani deteksi keterlambatan SLA pesanan.
+              Pasok bahan baku dapur berkualitas dalam jumlah grosir langsung dari sumbernya dengan harga lebih hemat dan pengiriman terukur.
             </p>
             <button
               type="button"
-              onClick={() => onSwitchUser('admin@sadaya.id')}
+              onClick={onExploreCatalog}
               className="wise-btn-nav-cta"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Uji Coba Sebagai Admin →
+              Belanja Harga Grosir →
             </button>
           </div>
         </div>
@@ -1135,82 +1128,101 @@ export default function LandingPage({
         padding: '64px 24px 48px',
       }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-          
           <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '40px',
-            marginBottom: '48px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: '48px',
+            marginBottom: '44px',
           }}>
-            {/* Wordmark Column */}
-            <div>
+            {/* Left: Wordmark & Deskripsi */}
+            <div style={{ flex: '1 1 340px', maxWidth: '480px' }}>
               <div style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: '28px',
+                fontSize: '32px',
                 fontWeight: 900,
                 letterSpacing: '-0.04em',
                 lineHeight: '0.85',
                 color: 'var(--wise-surface-forest)',
                 textTransform: 'uppercase',
-                marginBottom: '8px',
+                marginBottom: '14px',
               }}>
                 SADAYA
               </div>
-              <p style={{ fontSize: '13px', color: 'var(--wise-text-secondary)', lineHeight: 1.5 }}>
-                Sistem Marketplace Pangan Lokal Berbasis Radius Terdekat dan Rekening Bersama (Escrow Hold) Terintegrasi.
+              <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
+                Sistem Marketplace Pangan Lokal Berbasis Radius Terdekat dan Rekening Bersama (Escrow Hold) Terintegrasi untuk Wilayah Bandung Raya.
               </p>
+              <span style={{
+                display: 'inline-block',
+                fontSize: '12px',
+                fontWeight: 700,
+                color: 'var(--wise-surface-forest)',
+                background: 'rgba(22, 51, 0, 0.08)',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+              }}>
+                Kampus UPI di Cibiru • Bandung Timur
+              </span>
             </div>
 
-            {/* Column 1: Modul SRS */}
-            <div>
-              <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--wise-text-primary)' }}>
-                Modul Fungsional
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', color: 'var(--wise-text-secondary)' }}>
-                <li>UC-01: Autentikasi Pengguna</li>
-                <li>UC-03: Geolocation Radius Terdekat</li>
-                <li>UC-04: Transaksi Grosir & Eceran</li>
-                <li>UC-07: Rekening Bersama Escrow</li>
-                <li>UC-09: Auto Payout & Settlement</li>
-              </ul>
-            </div>
-
-            {/* Column 2: Peran Sistem */}
-            <div>
-              <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--wise-text-primary)' }}>
-                Peran Pengguna
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', color: 'var(--wise-text-secondary)' }}>
-                <li>Lapak Petani & Peternak Binaan</li>
-                <li>Konsumen Rumah Tangga</li>
-                <li>Usaha Katering & Restoran</li>
-                <li>Kurir Lokal & Self Pick-up</li>
-                <li>Verifikator Admin Sistem</li>
-              </ul>
-            </div>
-
-            {/* Column 3: Tim Pengembang */}
-            <div>
-              <div style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--wise-text-primary)' }}>
+            {/* Right: Tim Pengembang */}
+            <div style={{ minWidth: '280px', maxWidth: '520px', flex: '1 1 300px' }}>
+              <div style={{
+                fontSize: '12px',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                marginBottom: '14px',
+                color: 'var(--wise-surface-forest)',
+              }}>
                 Kelompok 4 (RPL-3B)
               </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', color: 'var(--wise-text-secondary)' }}>
+              <ul style={{
+                listStyle: 'none',
+                padding: 0,
+                margin: 0,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                gap: '10px 24px',
+                fontSize: '13.5px',
+                color: 'var(--wise-text-secondary)',
+              }}>
                 <li>Aurel Arta Ghani</li>
                 <li>Azka Athallah Asadul Usud</li>
                 <li>Firzah Ghania Fairuza</li>
                 <li>Najwa Aidatul Karomah</li>
-                <li>Dosen: Dr. Eng. Munawir, M.T.</li>
               </ul>
+              <div style={{
+                marginTop: '16px',
+                paddingTop: '12px',
+                borderTop: '1px solid var(--wise-border-hairline)',
+                fontSize: '13px',
+                fontWeight: 600,
+                color: 'var(--wise-text-primary)',
+              }}>
+                Dosen Pengampu: Dr. Eng. Munawir, M.T.
+              </div>
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--wise-border-hairline)', paddingTop: '28px' }}>
-            {/* Legal / Regulatory Disclaimer in Times New Roman 13px */}
-            <p className="wise-legal-text">
+          <div style={{
+            borderTop: '1px solid var(--wise-border-hairline)',
+            paddingTop: '24px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: '16px',
+          }}>
+            <p className="wise-legal-text" style={{ maxWidth: '920px', lineHeight: 1.6, margin: 0 }}>
               Disclaimer Akademis: Sadaya dikembangkan untuk memenuhi tugas mata kuliah Perancangan dan Pemodelan Perangkat Lunak (PPPL),
               Program Studi Rekayasa Perangkat Lunak, Kampus UPI di Cibiru, Universitas Pendidikan Indonesia. Semua alur transaksi,
               formula radius Haversine, penahanan dana escrow, dan simulasi multi-aktor tunduk pada batasan dokumen SRS Kelompok 4 (2026).
             </p>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--wise-text-tertiary)', whiteSpace: 'nowrap' }}>
+              &copy; 2026 Sadaya
+            </div>
           </div>
         </div>
       </footer>

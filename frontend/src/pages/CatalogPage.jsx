@@ -123,7 +123,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
               className="form-control"
               value={radiusFilter}
               onChange={(e) => setRadiusFilter(e.target.value)}
-              title="Filter Jarak Terdekat (UC-03)"
+              title="Filter Jarak Terdekat"
             >
               <option value="">Semua Jarak Radius</option>
               <option value="5">Radius ≤ 5 km (Terdekat)</option>

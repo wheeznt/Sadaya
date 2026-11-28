@@ -31,7 +31,7 @@ export default function Navbar({
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
-              Titik GPS:
+              Lokasi Pengiriman:
             </span>
             <button
               type="button"
@@ -45,58 +45,10 @@ export default function Navbar({
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontWeight: '700', color: 'var(--wise-text-tertiary)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Uji Cepat Peran:
-            </span>
-            <button
-              type="button"
-              onClick={() => onSwitchUser('pembeli@sadaya.id')}
-              style={{
-                borderRadius: '9999px',
-                padding: '4px 12px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                border: '1px solid var(--wise-border-hairline)',
-                background: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
-                color: user?.email === 'pembeli@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
-              }}
-            >
-              Pembeli
-            </button>
-            <button
-              type="button"
-              onClick={() => onSwitchUser('tani_makmur@sadaya.id')}
-              style={{
-                borderRadius: '9999px',
-                padding: '4px 12px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                border: '1px solid var(--wise-border-hairline)',
-                background: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
-                color: user?.email === 'tani_makmur@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
-              }}
-            >
-              Penjual Aktif
-            </button>
-            <button
-              type="button"
-              onClick={() => onSwitchUser('admin@sadaya.id')}
-              style={{
-                borderRadius: '9999px',
-                padding: '4px 12px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                border: '1px solid var(--wise-border-hairline)',
-                background: user?.email === 'admin@sadaya.id' ? 'var(--wise-surface-forest)' : '#FFFFFF',
-                color: user?.email === 'admin@sadaya.id' ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
-              }}
-            >
-              Admin
-            </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
+            <span>Segar Langsung dari Petani Lokal</span>
+            <span style={{ opacity: 0.4 }}>•</span>
+            <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>100% Transaksi Aman Escrow</span>
           </div>
         </div>
       </div>

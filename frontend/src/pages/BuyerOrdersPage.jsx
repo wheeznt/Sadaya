@@ -244,7 +244,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
         <div className="modal-overlay" onClick={() => setConfirmModalOrder(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">Konfirmasi Penerimaan Pesanan (UC-09)</h3>
+              <h3 className="modal-title">Konfirmasi Penerimaan Pesanan</h3>
               <button className="modal-close" onClick={() => setConfirmModalOrder(null)}>&times;</button>
             </div>
 
@@ -257,7 +257,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
               <div className="escrow-text">
-                <h4>Pencairan Dana Penjualan (UC-11)</h4>
+                <h4>Pencairan Dana Penjualan</h4>
                 <p>
                   Dengan menekan konfirmasi ini, status pesanan akan diselesaikan dan sistem akan secara otomatis meneruskan dana sebesar <strong>Rp {Number(confirmModalOrder.total_bayar).toLocaleString('id-ID')}</strong> ke rekening penjual ({confirmModalOrder.seller?.nama_toko || confirmModalOrder.seller?.name}).
                 </p>

@@ -166,9 +166,9 @@ export default function App() {
           marginTop: 'auto',
         }}>
           <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
-            <strong>Sadaya — Sistem Marketplace Pangan Lokal</strong>
+            <strong>Sadaya — Marketplace Pangan Lokal Bandung Raya</strong>
             <p style={{ marginTop: '4px' }}>
-              Program Studi Rekayasa Perangkat Lunak • Kampus UPI di Cibiru • Universitas Pendidikan Indonesia
+              &copy; 2026 Sadaya. Menghubungkan petani lokal langsung dengan konsumen secara aman dan transparan.
             </p>
           </div>
         </footer>

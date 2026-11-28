@@ -50,7 +50,7 @@ export default function PaymentModal({ order, isOpen, onClose, onPaymentSuccess 
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3 className="modal-title">Simulasi Payment Gateway (UC-08)</h3>
+          <h3 className="modal-title">Pembayaran Aman (Escrow)</h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 

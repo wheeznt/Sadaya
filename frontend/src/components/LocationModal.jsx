@@ -23,7 +23,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
         setDetecting(false);
       },
       (err) => {
-        alert('Gagal mendeteksi GPS. Silakan masukkan koordinat atau alamat secara manual (Alternative Flow UC-03).');
+        alert('Gagal mendeteksi GPS. Silakan masukkan koordinat atau alamat secara manual.');
         setDetecting(false);
       },
       { timeout: 10000 }
@@ -62,7 +62,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, onUpda
         </div>
 
         <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
-          Sesuai <strong>UC-03 (Lihat Produk Terdekat)</strong>, sistem menggunakan lokasi pembeli untuk mengurutkan produk pangan terdekat via Maps Service. Jika GPS tidak aktif, Anda dapat memilih preset atau memasukkan koordinat manual.
+          Sadaya menggunakan lokasi Anda untuk menampilkan dan mengurutkan produk pangan terdekat. Jika GPS tidak aktif, Anda dapat memilih area preset atau memasukkan koordinat secara manual.
         </p>
 
         <div style={{ marginBottom: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

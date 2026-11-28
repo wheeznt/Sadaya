@@ -284,7 +284,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                 Status Akun Penjual: Menunggu Verifikasi
               </h4>
               <p style={{ fontSize: '13px', color: '#b45309', marginTop: '2px' }}>
-                Menurut aturan SRS (UC-01 & FR-02), lapak baru harus disetujui admin sebelum produk dapat tayang.
+                Lapak baru perlu melalui proses verifikasi terlebih dahulu oleh tim Sadaya sebelum produk Anda dapat tampil di katalog.
               </p>
             </div>
           </div>
@@ -360,7 +360,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <span style={{ fontSize: '13px', color: '#64748b' }}>
-              Kelola stok, harga, dan batas minimum pembelian grosir/eceran (UC-10)
+              Kelola stok, harga, dan batas minimum pembelian grosir/eceran.
             </span>
             <button
               type="button"
@@ -595,10 +595,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       {activeTab === 'payouts' && (
         <div className="card">
           <h3 style={{ fontSize: '16px', fontWeight: '800', marginBottom: '14px' }}>
-            Riwayat Pencairan Dana Otomatis ke Rekening Penjual (UC-11)
+            Riwayat Pencairan Dana Otomatis ke Rekening Penjual
           </h3>
           <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
-            Setiap kali pembeli mengonfirmasi bahwa produk telah diterima (UC-09), sistem secara otomatis memicu transfer dana penahanan (escrow payout) ke rekening bank Anda.
+            Setiap kali pembeli mengonfirmasi bahwa produk telah diterima, sistem secara otomatis memicu transfer dana penahanan (escrow payout) ke rekening bank Anda.
           </p>
 
           <table className="data-table">

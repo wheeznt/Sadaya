@@ -172,66 +172,6 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
         {isLoginTab ? (
           /* FORM LOGIN */
           <form onSubmit={handleLogin}>
-            {/* Quick Demo Fillers */}
-            <div style={{
-              background: '#F8FAF8',
-              border: '1px solid #e2e8f0',
-              borderRadius: '14px',
-              padding: '12px 14px',
-              marginBottom: '18px',
-            }}>
-              <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Pilih Akun Demo (Otomatis Terisi):
-              </div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={() => { setEmail('pembeli@sadaya.id'); setPassword('password'); }}
-                  style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #cbd5e1',
-                    padding: '5px 12px',
-                    borderRadius: '9999px',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Pembeli (pembeli@sadaya.id)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setEmail('tani_makmur@sadaya.id'); setPassword('password'); }}
-                  style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #cbd5e1',
-                    padding: '5px 12px',
-                    borderRadius: '9999px',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Penjual (tani_makmur@sadaya.id)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setEmail('admin@sadaya.id'); setPassword('password'); }}
-                  style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #cbd5e1',
-                    padding: '5px 12px',
-                    borderRadius: '9999px',
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Admin (admin@sadaya.id)
-                </button>
-              </div>
-            </div>
-
             <div className="form-group">
               <label className="form-label">Email Pengguna</label>
               <input
@@ -291,7 +231,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
           /* FORM REGISTER */
           <form onSubmit={handleRegister}>
             <div className="form-group">
-              <label className="form-label">Pilih Peran Akun (SRS UC-01):</label>
+              <label className="form-label">Daftar Sebagai:</label>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <button
                   type="button"
@@ -404,7 +344,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   Informasi Toko Pangan & Rekening Pencairan
                 </h4>
                 <p style={{ fontSize: '11.5px', color: '#64748b', marginBottom: '12px' }}>
-                  Catatan: Akun penjual baru akan berstatus <em>"Menunggu Verifikasi Admin"</em> sebelum dapat menambahkan produk (Aturan SRS).
+                  Catatan: Akun mitra penjual baru akan melalui verifikasi singkat oleh tim Sadaya sebelum produk dapat tayang di katalog.
                 </p>
 
                 <div className="form-group">
