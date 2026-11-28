@@ -7,6 +7,7 @@ use App\Models\Payment;
 use App\Models\PayoutRecord;
 use App\Models\Product;
 use App\Models\User;
+use App\Models\UserAddress;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -183,10 +184,34 @@ class DatabaseSeeder extends Seeder
             'role' => 'pembeli',
             'status_akun' => 'Aktif',
             'status_verifikasi' => 'Terverifikasi',
-            'alamat' => 'Jl. Menteng Raya No. 18, Jakarta Pusat',
+            'alamat' => 'Jl. Menteng Raya No. 18, Kec. Menteng, Jakarta Pusat 10340',
             'latitude' => -6.186486,
             'longitude' => 106.834091,
             'catatan_alamat' => 'Apartemen / Rumah Pagar Putih',
+        ]);
+
+        UserAddress::create([
+            'user_id' => $buyer1->id,
+            'label' => 'Rumah',
+            'kota_kabupaten' => 'Kota Jakarta Pusat, DKI Jakarta',
+            'kecamatan' => 'Menteng',
+            'kode_pos' => '10340',
+            'alamat_lengkap' => 'Jl. Menteng Raya No. 18',
+            'latitude' => -6.186486,
+            'longitude' => 106.834091,
+            'is_default' => true,
+        ]);
+
+        UserAddress::create([
+            'user_id' => $buyer1->id,
+            'label' => 'Kantor / Dapur',
+            'kota_kabupaten' => 'Kota Bandung, Jawa Barat',
+            'kecamatan' => 'Cibiru',
+            'kode_pos' => '40615',
+            'alamat_lengkap' => 'Jl. Raya Cibiru No. 25',
+            'latitude' => -6.932800,
+            'longitude' => 107.718500,
+            'is_default' => false,
         ]);
 
         User::create([

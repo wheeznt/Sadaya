@@ -19,11 +19,47 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
-  // Lokasi Pembeli Default: Jakarta Pusat
-  const [currentLocation, setCurrentLocation] = useState({
-    lat: -6.175392,
-    lng: 106.827153,
-    alamat: 'Jakarta Pusat, DKI Jakarta',
+  // Helper untuk mengambil lokasi default dari alamat user yang tersimpan/terdaftar
+  const getLocationFromUser = (u) => {
+    if (!u) return null;
+    const defaultAddr = Array.isArray(u.addresses)
+      ? (u.addresses.find((a) => a.is_default) || u.addresses[0])
+      : null;
+
+    if (defaultAddr && defaultAddr.latitude && defaultAddr.longitude) {
+      return {
+        lat: defaultAddr.latitude,
+        lng: defaultAddr.longitude,
+        alamat: `${defaultAddr.label ? defaultAddr.label + ' — ' : ''}Kec. ${defaultAddr.kecamatan}, ${defaultAddr.kota_kabupaten}`,
+      };
+    }
+    if (u.latitude && u.longitude) {
+      return {
+        lat: u.latitude,
+        lng: u.longitude,
+        alamat: u.alamat || 'Lokasi Tersimpan',
+      };
+    }
+    return null;
+  };
+
+  // Lokasi Pembeli Default: pakai alamat user jika sudah login, atau Jakarta Pusat
+  const [currentLocation, setCurrentLocation] = useState(() => {
+    const saved = localStorage.getItem('sadaya_user');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        const userLoc = getLocationFromUser(parsed);
+        if (userLoc) return userLoc;
+      } catch (e) {
+        // ignore
+      }
+    }
+    return {
+      lat: -6.175392,
+      lng: 106.827153,
+      alamat: 'Jakarta Pusat, DKI Jakarta',
+    };
   });
 
   // Beranda awal: jika belum login, buka 'landing' (deskripsi & perkenalan aplikasi).
@@ -155,7 +191,11 @@ export default function App() {
         {activeTab === 'profile' && (
           <ProfilePage
             user={user}
-            onUserUpdated={(u) => setUser(u)}
+            onUserUpdated={(u) => {
+              setUser(u);
+              const loc = getLocationFromUser(u);
+              if (loc) setCurrentLocation(loc);
+            }}
           />
         )}
       </main>
@@ -185,6 +225,7 @@ export default function App() {
         isOpen={isLocationModalOpen}
         onClose={() => setIsLocationModalOpen(false)}
         currentLocation={currentLocation}
+        user={user}
         onUpdateLocation={(loc) => setCurrentLocation(loc)}
       />
 
@@ -194,6 +235,8 @@ export default function App() {
         onClose={() => setIsAuthModalOpen(false)}
         onAuthSuccess={(u) => {
           setUser(u);
+          const loc = getLocationFromUser(u);
+          if (loc) setCurrentLocation(loc);
           if (u.role === 'admin') setActiveTab('admin_dashboard');
           else if (u.role === 'penjual') setActiveTab('seller_dashboard');
           else setActiveTab('catalog');

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\UserAddress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -22,6 +23,10 @@ class AuthController extends Controller
             'phone' => ['required', 'string', 'regex:/^\+[1-9][0-9]{7,14}$/'],
             'role' => 'required|in:pembeli,penjual',
             'alamat' => 'nullable|string',
+            'label_alamat' => 'nullable|string|max:80',
+            'kota_kabupaten' => 'nullable|string|max:150',
+            'kecamatan' => 'nullable|string|max:150',
+            'kode_pos' => 'nullable|string|max:10',
             'latitude' => 'nullable|numeric',
             'longitude' => 'nullable|numeric',
             'catatan_alamat' => 'nullable|string',
@@ -35,8 +40,18 @@ class AuthController extends Controller
             'phone.regex' => 'Format nomor telepon tidak valid. Pilih kode negara dan masukkan angka yang benar.',
         ]);
 
-        // Status awal berdasarkan peran (SRS Halaman 6: Pembeli langsung aktif, Penjual berstatus Menunggu Verifikasi admin)
+        // Status awal berdasarkan peran
         $statusVerifikasi = ($validated['role'] === 'penjual') ? 'Menunggu' : 'Terverifikasi';
+
+        $fullFormattedAlamat = $validated['alamat'] ?? null;
+        if (!empty($validated['kota_kabupaten']) && !empty($validated['kecamatan'])) {
+            $fullFormattedAlamat = trim(
+                ($validated['alamat'] ?? '') .
+                ', Kec. ' . $validated['kecamatan'] .
+                ', ' . $validated['kota_kabupaten'] .
+                (!empty($validated['kode_pos']) ? ' ' . $validated['kode_pos'] : '')
+            );
+        }
 
         $user = User::create([
             'name' => $validated['name'],
@@ -46,7 +61,7 @@ class AuthController extends Controller
             'role' => $validated['role'],
             'status_akun' => 'Aktif',
             'status_verifikasi' => $statusVerifikasi,
-            'alamat' => $validated['alamat'] ?? null,
+            'alamat' => $fullFormattedAlamat,
             'latitude' => $validated['latitude'] ?? null,
             'longitude' => $validated['longitude'] ?? null,
             'catatan_alamat' => $validated['catatan_alamat'] ?? null,
@@ -56,15 +71,29 @@ class AuthController extends Controller
             'nama_bank' => $validated['nama_bank'] ?? null,
         ]);
 
+        if (!empty($validated['kota_kabupaten']) && !empty($validated['kecamatan'])) {
+            UserAddress::create([
+                'user_id' => $user->id,
+                'label' => $validated['label_alamat'] ?? 'Rumah',
+                'kota_kabupaten' => $validated['kota_kabupaten'],
+                'kecamatan' => $validated['kecamatan'],
+                'kode_pos' => $validated['kode_pos'] ?? null,
+                'alamat_lengkap' => $validated['alamat'] ?? '-',
+                'latitude' => $validated['latitude'] ?? null,
+                'longitude' => $validated['longitude'] ?? null,
+                'is_default' => true,
+            ]);
+        }
+
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
             'status' => 'success',
             'message' => ($validated['role'] === 'penjual')
-                ? 'Registrasi penjual berhasil. Akun Anda sedang menunggu verifikasi oleh Admin.'
+                ? 'Registrasi penjual berhasil. Akun Anda sedang menunggu verifikasi oleh tim kami.'
                 : 'Registrasi pembeli berhasil.',
             'token' => $token,
-            'user' => $user,
+            'user' => $user->fresh('addresses'),
         ], 201);
     }
 
@@ -101,7 +130,7 @@ class AuthController extends Controller
             'status' => 'success',
             'message' => 'Login berhasil.',
             'token' => $token,
-            'user' => $user,
+            'user' => $user->fresh('addresses'),
         ]);
     }
 
@@ -144,7 +173,7 @@ class AuthController extends Controller
             'status' => 'success',
             'message' => 'Berhasil masuk dengan ' . ucfirst($validated['provider']) . '.',
             'token' => $token,
-            'user' => $user,
+            'user' => $user->fresh('addresses'),
         ]);
     }
 
@@ -155,7 +184,7 @@ class AuthController extends Controller
     {
         return response()->json([
             'status' => 'success',
-            'user' => $request->user(),
+            'user' => $request->user()->load('addresses'),
         ]);
     }
 
@@ -212,7 +241,7 @@ class AuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Profil dan data akun berhasil diperbarui.',
-            'user' => $user->fresh(),
+            'user' => $user->fresh('addresses'),
         ]);
     }
 

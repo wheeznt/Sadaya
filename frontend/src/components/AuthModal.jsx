@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
 import WiseSelect from './WiseSelect';
+import SearchableSelect from './SearchableSelect';
+import { INDONESIA_REGIONS } from '../data/indonesiaRegions';
 
 const COUNTRY_CODES = [
   { code: 'ID', name: 'Indonesia', dial: '+62', min: 9, max: 13, placeholder: '81234567890' },
@@ -81,6 +83,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [password, setPassword] = useState('');
   const [countryCode, setCountryCode] = useState('+62');
   const [phone, setPhone] = useState('');
+  const [labelAlamat, setLabelAlamat] = useState('Rumah');
+  const [kotaKabupaten, setKotaKabupaten] = useState('');
+  const [kecamatan, setKecamatan] = useState('');
+  const [kodePos, setKodePos] = useState('');
   const [alamat, setAlamat] = useState('');
   // Seller specific
   const [namaToko, setNamaToko] = useState('');
@@ -89,6 +95,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [namaBank, setNamaBank] = useState('BCA');
 
   const selectedCountry = COUNTRY_CODES.find((c) => c.dial === countryCode) || COUNTRY_CODES[0];
+  const selectedRegionObj = INDONESIA_REGIONS.find((r) => r.name === kotaKabupaten);
+  const kecamatanList = selectedRegionObj ? selectedRegionObj.kecamatan : [];
 
   const resetForms = () => {
     setName('');
@@ -96,6 +104,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
     setPassword('');
     setCountryCode('+62');
     setPhone('');
+    setLabelAlamat('Rumah');
+    setKotaKabupaten('');
+    setKecamatan('');
+    setKodePos('');
     setAlamat('');
     setNamaToko('');
     setAlamatToko('');
@@ -181,6 +193,16 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       return;
     }
 
+    if (!kotaKabupaten || !kecamatan) {
+      setErrorMsg('Silakan pilih Kota / Kabupaten dan Kecamatan Anda.');
+      return;
+    }
+
+    if (kodePos && kodePos.length !== 5) {
+      setErrorMsg('Kode pos harus terdiri dari 5 digit angka.');
+      return;
+    }
+
     setLoading(true);
     try {
       const fullPhone = `${selectedCountry.dial}${phone}`;
@@ -190,7 +212,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
         password,
         phone: fullPhone,
         role,
+        label_alamat: labelAlamat.trim() || 'Rumah',
+        kota_kabupaten: kotaKabupaten,
+        kecamatan,
+        kode_pos: kodePos || null,
         alamat,
+        latitude: selectedRegionObj ? selectedRegionObj.lat : null,
+        longitude: selectedRegionObj ? selectedRegionObj.lng : null,
         ...(role === 'penjual' ? {
           nama_toko: namaToko,
           alamat_toko: alamatToko,
@@ -604,15 +632,76 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                 </div>
               </div>
 
-              <div className="form-group">
-                <label className="form-label">Alamat Lengkap</label>
-                <textarea
-                  className="form-control"
-                  rows="2"
-                  placeholder="Alamat rumah / domisili"
-                  value={alamat}
-                  onChange={(e) => setAlamat(e.target.value)}
-                ></textarea>
+              <div style={{ background: '#F8FAF8', padding: '14px', borderRadius: '14px', border: '1px solid var(--wise-border-hairline)', marginBottom: '16px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--wise-surface-forest)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Alamat Pengiriman Utama
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Label Alamat</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Contoh: Rumah, Kantor, Kos"
+                      value={labelAlamat}
+                      onChange={(e) => setLabelAlamat(e.target.value)}
+                    />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Kode Pos</label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={5}
+                      required
+                      className="form-control"
+                      placeholder="Contoh: 10340"
+                      value={kodePos}
+                      onChange={(e) => setKodePos(e.target.value.replace(/\D/g, '').slice(0, 5))}
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Kota / Kabupaten</label>
+                    <SearchableSelect
+                      value={kotaKabupaten}
+                      onChange={(val) => {
+                        setKotaKabupaten(val);
+                        setKecamatan('');
+                      }}
+                      options={INDONESIA_REGIONS.map((r) => r.name)}
+                      placeholder="Pilih Kota / Kab."
+                      searchPlaceholder="Cari kota atau kabupaten..."
+                    />
+                  </div>
+                  <div className="form-group" style={{ marginBottom: 0 }}>
+                    <label className="form-label">Kecamatan</label>
+                    <SearchableSelect
+                      value={kecamatan}
+                      onChange={(val) => setKecamatan(val)}
+                      options={kecamatanList}
+                      placeholder={kotaKabupaten ? 'Pilih Kecamatan' : 'Pilih kota dulu'}
+                      searchPlaceholder="Cari kecamatan..."
+                      disabled={!kotaKabupaten}
+                      allowCustom
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="form-label">Detail Alamat Lengkap</label>
+                  <textarea
+                    required
+                    className="form-control"
+                    rows="2"
+                    placeholder="Nama jalan, nomor rumah, RT/RW, atau patokan"
+                    value={alamat}
+                    onChange={(e) => setAlamat(e.target.value)}
+                  ></textarea>
+                </div>
               </div>
 
               {role === 'penjual' && (

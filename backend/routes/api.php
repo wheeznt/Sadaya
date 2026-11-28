@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\OrderController;
@@ -25,10 +26,17 @@ Route::get('/products/{id}', [ProductController::class, 'show']);
 
 // Protected Routes (Harus Login)
 Route::middleware('auth:sanctum')->group(function () {
-    // Auth & Profile Management (UC-15)
+    // Auth & Profile Management
     Route::get('/user', [AuthController::class, 'me']);
     Route::put('/user/profile', [AuthController::class, 'updateProfile']);
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    // User Saved Addresses Book
+    Route::get('/user/addresses', [AddressController::class, 'index']);
+    Route::post('/user/addresses', [AddressController::class, 'store']);
+    Route::put('/user/addresses/{id}', [AddressController::class, 'update']);
+    Route::post('/user/addresses/{id}/default', [AddressController::class, 'setDefault']);
+    Route::delete('/user/addresses/{id}', [AddressController::class, 'destroy']);
 
     // Penjual: Product Management (UC-10)
     Route::get('/seller/products', [ProductController::class, 'myProducts']);

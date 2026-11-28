@@ -64,4 +64,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(PayoutRecord::class, 'penjual_id');
     }
+
+    public function addresses()
+    {
+        return $this->hasMany(UserAddress::class, 'user_id')
+            ->orderByDesc('is_default')
+            ->orderByDesc('id');
+    }
 }

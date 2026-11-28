@@ -1,7 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import api from '../api';
 import AvatarCropModal from '../components/AvatarCropModal';
 import WiseSelect from '../components/WiseSelect';
+import SearchableSelect from '../components/SearchableSelect';
+import { INDONESIA_REGIONS } from '../data/indonesiaRegions';
 
 export default function ProfilePage({ user, onUserUpdated }) {
   const [name, setName] = useState(user?.name || '');
@@ -25,6 +27,145 @@ export default function ProfilePage({ user, onUserUpdated }) {
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const fileInputRef = useRef(null);
+
+  // Daftar Alamat Tersimpan (Lihat Alamat)
+  const [addresses, setAddresses] = useState(Array.isArray(user?.addresses) ? user.addresses : []);
+  const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
+  const [editingAddress, setEditingAddress] = useState(null);
+  const [addrForm, setAddrForm] = useState({
+    label: 'Rumah',
+    kota_kabupaten: '',
+    kecamatan: '',
+    kode_pos: '',
+    alamat_lengkap: '',
+    is_default: false,
+  });
+  const [addrLoading, setAddrLoading] = useState(false);
+  const [addrError, setAddrError] = useState('');
+
+  const fetchAddresses = async () => {
+    try {
+      const res = await api.get('/user/addresses');
+      setAddresses(res.data.data || []);
+    } catch (err) {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    fetchAddresses();
+  }, []);
+
+  const syncUpdatedUser = (updatedUser) => {
+    if (!updatedUser) return;
+    localStorage.setItem('sadaya_user', JSON.stringify(updatedUser));
+    setAddresses(Array.isArray(updatedUser.addresses) ? updatedUser.addresses : []);
+    setAlamat(updatedUser.alamat || '');
+    setLatitude(updatedUser.latitude || '');
+    setLongitude(updatedUser.longitude || '');
+    onUserUpdated(updatedUser);
+  };
+
+  const openAddAddressModal = () => {
+    setEditingAddress(null);
+    setAddrForm({
+      label: addresses.length === 0 ? 'Rumah' : '',
+      kota_kabupaten: '',
+      kecamatan: '',
+      kode_pos: '',
+      alamat_lengkap: '',
+      is_default: addresses.length === 0,
+    });
+    setAddrError('');
+    setIsAddressModalOpen(true);
+  };
+
+  const openEditAddressModal = (addr) => {
+    setEditingAddress(addr);
+    setAddrForm({
+      label: addr.label || 'Rumah',
+      kota_kabupaten: addr.kota_kabupaten || '',
+      kecamatan: addr.kecamatan || '',
+      kode_pos: addr.kode_pos || '',
+      alamat_lengkap: addr.alamat_lengkap || '',
+      is_default: Boolean(addr.is_default),
+    });
+    setAddrError('');
+    setIsAddressModalOpen(true);
+  };
+
+  const handleSaveAddress = async (e) => {
+    e.preventDefault();
+    setAddrError('');
+
+    if (!addrForm.label.trim()) {
+      setAddrError('Nama / label alamat wajib diisi (contoh: Rumah, Kantor).');
+      return;
+    }
+    if (!addrForm.kota_kabupaten || !addrForm.kecamatan) {
+      setAddrError('Silakan pilih Kota / Kabupaten dan Kecamatan.');
+      return;
+    }
+    if (addrForm.kode_pos && addrForm.kode_pos.length !== 5) {
+      setAddrError('Kode pos harus terdiri dari 5 digit angka.');
+      return;
+    }
+
+    const regionObj = INDONESIA_REGIONS.find((r) => r.name === addrForm.kota_kabupaten);
+    const payload = {
+      label: addrForm.label.trim(),
+      kota_kabupaten: addrForm.kota_kabupaten,
+      kecamatan: addrForm.kecamatan,
+      kode_pos: addrForm.kode_pos || null,
+      alamat_lengkap: addrForm.alamat_lengkap.trim(),
+      latitude: regionObj ? regionObj.lat : null,
+      longitude: regionObj ? regionObj.lng : null,
+      is_default: addrForm.is_default,
+    };
+
+    setAddrLoading(true);
+    try {
+      let res;
+      if (editingAddress) {
+        res = await api.put(`/user/addresses/${editingAddress.id}`, payload);
+      } else {
+        res = await api.post('/user/addresses', payload);
+      }
+      if (res.data.user) {
+        syncUpdatedUser(res.data.user);
+      } else {
+        await fetchAddresses();
+      }
+      setIsAddressModalOpen(false);
+    } catch (err) {
+      setAddrError(err.response?.data?.message || 'Gagal menyimpan alamat.');
+    } finally {
+      setAddrLoading(false);
+    }
+  };
+
+  const handleSetDefaultAddress = async (addrId) => {
+    try {
+      const res = await api.post(`/user/addresses/${addrId}/default`);
+      if (res.data.user) {
+        syncUpdatedUser(res.data.user);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'Gagal mengubah alamat utama.');
+    }
+  };
+
+  const handleDeleteAddress = async (addrId) => {
+    if (!window.confirm('Hapus alamat ini dari daftar alamat tersimpan?')) return;
+    try {
+      const res = await api.delete(`/user/addresses/${addrId}`);
+      if (res.data.user) {
+        syncUpdatedUser(res.data.user);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'Gagal menghapus alamat.');
+    }
+  };
 
   const handlePhotoChange = (e) => {
     const file = e.target.files?.[0];
@@ -365,6 +506,223 @@ export default function ProfilePage({ user, onUserUpdated }) {
           </button>
         </form>
       </div>
+
+      {/* PANEL LIHAT & KELOLA ALAMAT TERSIMPAN */}
+      <div className="card" style={{ padding: '32px', marginTop: '24px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '18px' }}>
+          <div>
+            <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
+              BUKU ALAMAT PENGIRIMAN
+            </div>
+            <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--wise-text-primary)' }}>
+              Lihat Alamat Tersimpan ({addresses.length})
+            </h3>
+            <p style={{ fontSize: '13px', color: 'var(--wise-text-secondary)', marginTop: '2px' }}>
+              Kelola alamat pengiriman Anda. Alamat berlabel <strong>Utama</strong> otomatis dipakai sebagai lokasi katalog terdekat.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={openAddAddressModal}
+          >
+            + Tambah Alamat Baru
+          </button>
+        </div>
+
+        {addresses.length === 0 ? (
+          <div style={{ background: '#F8FAF8', border: '1px solid var(--wise-border-hairline)', borderRadius: '16px', padding: '24px', textAlign: 'center', color: 'var(--wise-text-secondary)', fontSize: '13.5px' }}>
+            Belum ada alamat tersimpan. Klik <strong>+ Tambah Alamat Baru</strong> untuk menyimpan alamat pengiriman Anda.
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {addresses.map((addr) => (
+              <div
+                key={addr.id}
+                style={{
+                  padding: '16px 18px',
+                  borderRadius: '16px',
+                  border: addr.is_default ? '2px solid var(--wise-surface-forest)' : '1px solid var(--wise-border-hairline)',
+                  background: addr.is_default ? '#F9FCF8' : '#FFFFFF',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  gap: '14px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ flex: 1, minWidth: '220px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--wise-text-primary)' }}>
+                      {addr.label}
+                    </span>
+                    {addr.is_default && (
+                      <span style={{
+                        fontSize: '10.5px',
+                        fontWeight: 800,
+                        background: 'var(--wise-surface-forest)',
+                        color: 'var(--wise-accent-lime)',
+                        padding: '2px 10px',
+                        borderRadius: '9999px',
+                      }}>
+                        UTAMA
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '13.5px', color: 'var(--wise-text-primary)', lineHeight: 1.45 }}>
+                    {addr.alamat_lengkap}
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--wise-text-secondary)', marginTop: '3px' }}>
+                    Kec. {addr.kecamatan}, {addr.kota_kabupaten} {addr.kode_pos ? `(${addr.kode_pos})` : ''}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  {!addr.is_default && (
+                    <button
+                      type="button"
+                      className="wise-btn-glass"
+                      style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                      onClick={() => handleSetDefaultAddress(addr.id)}
+                    >
+                      Jadikan Utama
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="wise-btn-glass"
+                    style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                    onClick={() => openEditAddressModal(addr)}
+                  >
+                    Edit / Rename
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteAddress(addr.id)}
+                    style={{
+                      height: '32px',
+                      padding: '0 12px',
+                      borderRadius: '9999px',
+                      border: '1px solid #fecaca',
+                      background: '#fef2f2',
+                      color: '#b91c1c',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Modal Tambah / Edit Alamat */}
+      {isAddressModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsAddressModalOpen(false)}>
+          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">
+                {editingAddress ? 'Ubah / Rename Alamat' : 'Tambah Alamat Baru'}
+              </h3>
+              <button type="button" className="modal-close" onClick={() => setIsAddressModalOpen(false)}>&times;</button>
+            </div>
+
+            {addrError && (
+              <div style={{ background: '#fee2e2', border: '1px solid #f87171', color: '#991b1b', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '14px' }}>
+                {addrError}
+              </div>
+            )}
+
+            <form onSubmit={handleSaveAddress}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="form-group">
+                  <label className="form-label">Nama / Label Alamat</label>
+                  <input
+                    type="text"
+                    required
+                    className="form-control"
+                    placeholder="Rumah, Kantor, Katering..."
+                    value={addrForm.label}
+                    onChange={(e) => setAddrForm({ ...addrForm, label: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Kode Pos</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={5}
+                    required
+                    className="form-control"
+                    placeholder="5 digit angka"
+                    value={addrForm.kode_pos}
+                    onChange={(e) => setAddrForm({ ...addrForm, kode_pos: e.target.value.replace(/\D/g, '').slice(0, 5) })}
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="form-label">Kota / Kabupaten</label>
+                  <SearchableSelect
+                    value={addrForm.kota_kabupaten}
+                    onChange={(val) => setAddrForm({ ...addrForm, kota_kabupaten: val, kecamatan: '' })}
+                    options={INDONESIA_REGIONS.map((r) => r.name)}
+                    placeholder="Pilih Kota / Kab."
+                    searchPlaceholder="Cari kota atau kabupaten..."
+                  />
+                </div>
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="form-label">Kecamatan</label>
+                  <SearchableSelect
+                    value={addrForm.kecamatan}
+                    onChange={(val) => setAddrForm({ ...addrForm, kecamatan: val })}
+                    options={(INDONESIA_REGIONS.find((r) => r.name === addrForm.kota_kabupaten)?.kecamatan) || []}
+                    placeholder={addrForm.kota_kabupaten ? 'Pilih Kecamatan' : 'Pilih kota dulu'}
+                    searchPlaceholder="Cari kecamatan..."
+                    disabled={!addrForm.kota_kabupaten}
+                    allowCustom
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Detail Alamat Lengkap</label>
+                <textarea
+                  required
+                  className="form-control"
+                  rows="2"
+                  placeholder="Nama jalan, nomor rumah, RT/RW, atau patokan"
+                  value={addrForm.alamat_lengkap}
+                  onChange={(e) => setAddrForm({ ...addrForm, alamat_lengkap: e.target.value })}
+                ></textarea>
+              </div>
+
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 600, color: 'var(--wise-text-primary)', marginBottom: '18px', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={addrForm.is_default}
+                  onChange={(e) => setAddrForm({ ...addrForm, is_default: e.target.checked })}
+                />
+                <span>Jadikan sebagai alamat utama (default pengiriman)</span>
+              </label>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setIsAddressModalOpen(false)}>
+                  Batal
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={addrLoading}>
+                  {addrLoading ? 'Menyimpan...' : 'Simpan Alamat'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       <AvatarCropModal
         isOpen={isCropOpen}
