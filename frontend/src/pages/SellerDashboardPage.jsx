@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '../api';
 import WiseSelect from '../components/WiseSelect';
+import ProductImageCropModal from '../components/ProductImageCropModal';
 
 export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [products, setProducts] = useState([]);
@@ -8,7 +9,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [activeTab, setActiveTab] = useState('products'); // 'products', 'orders', 'payouts'
   const [loading, setLoading] = useState(true);
 
-  // Modal Tambah/Edit Produk (UC-10)
+  // Modal Tambah/Edit Produk
   const [isProductModalOpen, setIsProductModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [formData, setFormData] = useState({
@@ -19,14 +20,18 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
     minimum_pembelian: '1',
     deskripsi: '',
     foto: '',
+    galeri_gambar: [],
     status_aktif: true,
   });
   const [productError, setProductError] = useState('');
   const [savingProduct, setSavingProduct] = useState(false);
+  const [cropQueue, setCropQueue] = useState([]);
+  const [cropTotalCount, setCropTotalCount] = useState(0);
+  const fileInputRef = useRef(null);
 
   // Modal Kirim Pesanan
   const [shippingOrder, setShippingOrder] = useState(null);
-  const [kurir, setKurir] = useState('Kurir Tani Mandiri');
+  const [kurir, setKurir] = useState('J&T Express');
   const [nomorResi, setNomorResi] = useState('');
   const [estimasiHari, setEstimasiHari] = useState('2');
   const [shippingLoading, setShippingLoading] = useState(false);
@@ -127,8 +132,11 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       minimum_pembelian: '1',
       deskripsi: '',
       foto: '',
+      galeri_gambar: [],
       status_aktif: true,
     });
+    setCropQueue([]);
+    setCropTotalCount(0);
     setProductError('');
     setIsProductModalOpen(true);
   };
@@ -142,11 +150,15 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       minimum_pembelian: String(tpl.minimum_pembelian),
       deskripsi: tpl.deskripsi,
       foto: tpl.foto,
+      galeri_gambar: tpl.foto ? [tpl.foto] : [],
       status_aktif: true,
     });
   };
 
   const openEditProductModal = (prod) => {
+    const existingGallery = Array.isArray(prod.galeri_gambar) && prod.galeri_gambar.length > 0
+      ? prod.galeri_gambar
+      : (prod.foto ? [prod.foto] : []);
     setEditingProduct(prod);
     setFormData({
       nama_produk: prod.nama_produk,
@@ -156,10 +168,60 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       minimum_pembelian: String(prod.minimum_pembelian),
       deskripsi: prod.deskripsi || '',
       foto: prod.foto || '',
+      galeri_gambar: existingGallery,
       status_aktif: Boolean(prod.status_aktif),
     });
+    setCropQueue([]);
+    setCropTotalCount(0);
     setProductError('');
     setIsProductModalOpen(true);
+  };
+
+  const handleUploadProductImages = (e) => {
+    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    Promise.all(
+      files.map(
+        (file) =>
+          new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => resolve(ev.target.result);
+            reader.readAsDataURL(file);
+          })
+      )
+    ).then((dataUrls) => {
+      setCropQueue(dataUrls);
+      setCropTotalCount(dataUrls.length);
+    });
+  };
+
+  const handleCropConfirm = (croppedDataUrl) => {
+    setFormData((prev) => {
+      const nextGallery = [...(prev.galeri_gambar || []), croppedDataUrl];
+      return {
+        ...prev,
+        galeri_gambar: nextGallery,
+        foto: prev.foto || nextGallery[0] || '',
+      };
+    });
+    setCropQueue((prev) => prev.slice(1));
+  };
+
+  const handleCropSkip = () => {
+    setCropQueue((prev) => prev.slice(1));
+  };
+
+  const handleRemoveImage = (idxToRemove) => {
+    setFormData((prev) => {
+      const nextGallery = (prev.galeri_gambar || []).filter((_, idx) => idx !== idxToRemove);
+      return {
+        ...prev,
+        galeri_gambar: nextGallery,
+        foto: nextGallery[0] || '',
+      };
+    });
   };
 
   const handleSaveProduct = async (e) => {
@@ -186,6 +248,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
 
     setSavingProduct(true);
     try {
+      const galleryList = formData.galeri_gambar || [];
       const payload = {
         nama_produk: formData.nama_produk.trim(),
         kategori: formData.kategori,
@@ -193,7 +256,8 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         stok: parseInt(formData.stok, 10),
         minimum_pembelian: parseInt(formData.minimum_pembelian, 10),
         deskripsi: formData.deskripsi.trim() || null,
-        foto: formData.foto.trim() || null,
+        foto: galleryList[0] || formData.foto.trim() || null,
+        galeri_gambar: galleryList,
         status_aktif: formData.status_aktif,
       };
 
@@ -751,14 +815,89 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               </div>
 
               <div className="form-group">
-                <label className="form-label">URL Foto Produk (Opsional / Otomatis)</label>
+                <label className="form-label">Foto Produk (Bisa Unggah Lebih dari 1 Gambar)</label>
+
                 <input
-                  type="text"
-                  className="form-control"
-                  placeholder="https://images.unsplash.com/..."
-                  value={formData.foto}
-                  onChange={(e) => setFormData({ ...formData, foto: e.target.value })}
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleUploadProductImages}
+                  style={{ display: 'none' }}
                 />
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                  <button
+                    type="button"
+                    className="wise-btn-glass"
+                    onClick={() => fileInputRef.current?.click()}
+                    style={{ height: '38px', padding: '0 16px', fontSize: '13px', fontWeight: 700 }}
+                  >
+                    + Pilih Gambar dari Perangkat
+                  </button>
+                </div>
+
+                {/* Preview Galeri Gambar */}
+                {formData.galeri_gambar && formData.galeri_gambar.length > 0 && (
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                    {formData.galeri_gambar.map((imgSrc, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          position: 'relative',
+                          width: '108px',
+                          height: '64px',
+                          borderRadius: '12px',
+                          overflow: 'hidden',
+                          border: idx === 0 ? '2px solid var(--wise-surface-forest)' : '1px solid var(--wise-border-hairline)',
+                          background: '#f8fafc',
+                        }}
+                      >
+                        <img src={imgSrc} alt={`Preview ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        {idx === 0 && (
+                          <span style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            background: 'rgba(22, 51, 0, 0.85)',
+                            color: '#9FE870',
+                            fontSize: '9px',
+                            fontWeight: 800,
+                            textAlign: 'center',
+                            padding: '2px 0',
+                          }}>
+                            BANNER UTAMA
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(idx)}
+                          title="Hapus gambar ini"
+                          style={{
+                            position: 'absolute',
+                            top: '4px',
+                            right: '4px',
+                            width: '20px',
+                            height: '20px',
+                            borderRadius: '9999px',
+                            border: 'none',
+                            background: 'rgba(15, 23, 42, 0.78)',
+                            color: '#FFFFFF',
+                            fontSize: '12px',
+                            lineHeight: 1,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          &times;
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="form-group">
@@ -801,7 +940,6 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                   value={kurir}
                   onChange={(val) => setKurir(val)}
                   options={[
-                    { value: 'Kurir Tani Mandiri', label: 'Kurir Tani Mandiri (Armada Toko)' },
                     { value: 'J&T Express', label: 'J&T Express' },
                     { value: 'SiCepat', label: 'SiCepat' },
                     { value: 'Gosend / GrabExpress', label: 'Gosend / GrabExpress Sameday' },
@@ -844,6 +982,15 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           </div>
         </div>
       )}
+
+      {/* Modal Crop Banner Foto Produk */}
+      <ProductImageCropModal
+        isOpen={cropQueue.length > 0}
+        imageSrc={cropQueue[0] || ''}
+        queueInfo={cropTotalCount > 1 ? `Foto ${cropTotalCount - cropQueue.length + 1} dari ${cropTotalCount}` : ''}
+        onClose={handleCropSkip}
+        onConfirm={handleCropConfirm}
+      />
     </div>
   );
 }

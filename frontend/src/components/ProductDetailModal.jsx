@@ -8,7 +8,18 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
   const [qty, setQty] = useState(product.minimum_pembelian || 1);
   const [alamatTujuan, setAlamatTujuan] = useState(user?.alamat || 'Kampus UPI di Cibiru, Jl. Raya Cibiru No. 15, Bandung');
   const [metodePembayaran, setMetodePembayaran] = useState('Transfer Bank BCA');
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const galleryImages = Array.from(
+    new Set(
+      [
+        product.foto,
+        ...(Array.isArray(product.galeri_gambar) ? product.galeri_gambar : []),
+      ].filter(Boolean)
+    )
+  );
+  const mainPhoto = galleryImages[activePhotoIdx] || product.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=80';
   const [errorMsg, setErrorMsg] = useState('');
 
   const minBeli = product.minimum_pembelian || 1;
@@ -79,15 +90,111 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '16px', marginBottom: '16px' }}>
-          <img
-            src={product.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80'}
-            alt={product.nama_produk}
-            style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '10px' }}
-            onError={(e) => {
-              e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80';
-            }}
-          />
+        <div style={{ display: 'grid', gridTemplateColumns: '210px 1fr', gap: '18px', marginBottom: '16px', alignItems: 'start' }}>
+          <div>
+            <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--wise-border-hairline)', background: '#f8fafc' }}>
+              <img
+                src={mainPhoto}
+                alt={product.nama_produk}
+                style={{ width: '100%', height: '132px', objectFit: 'cover', display: 'block' }}
+                onError={(e) => {
+                  e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80';
+                }}
+              />
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActivePhotoIdx((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)}
+                    aria-label="Foto sebelumnya"
+                    style={{
+                      position: 'absolute',
+                      left: '6px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '26px',
+                      height: '26px',
+                      borderRadius: '9999px',
+                      border: 'none',
+                      background: 'rgba(14, 15, 12, 0.65)',
+                      color: '#FFFFFF',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '13px',
+                      fontWeight: 700,
+                    }}
+                  >
+                    &lsaquo;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActivePhotoIdx((prev) => (prev + 1) % galleryImages.length)}
+                    aria-label="Foto berikutnya"
+                    style={{
+                      position: 'absolute',
+                      right: '6px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '26px',
+                      height: '26px',
+                      borderRadius: '9999px',
+                      border: 'none',
+                      background: 'rgba(14, 15, 12, 0.65)',
+                      color: '#FFFFFF',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '13px',
+                      fontWeight: 700,
+                    }}
+                  >
+                    &rsaquo;
+                  </button>
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '6px',
+                    right: '8px',
+                    background: 'rgba(14, 15, 12, 0.72)',
+                    color: '#FFFFFF',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                  }}>
+                    {activePhotoIdx + 1} / {galleryImages.length}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {galleryImages.length > 1 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginTop: '8px' }}>
+                {galleryImages.map((imgUrl, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActivePhotoIdx(idx)}
+                    style={{
+                      height: '36px',
+                      padding: 0,
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      border: activePhotoIdx === idx ? '2px solid var(--wise-surface-forest)' : '1px solid var(--wise-border-hairline)',
+                      opacity: activePhotoIdx === idx ? 1 : 0.68,
+                      cursor: 'pointer',
+                      background: '#fff',
+                      transition: 'opacity 0.15s ease, border-color 0.15s ease',
+                    }}
+                  >
+                    <img src={imgUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div>
             <h4 style={{ fontSize: '18px', fontWeight: '800', color: '#0f172a' }}>{product.nama_produk}</h4>
             <div style={{ fontSize: '13px', color: '#10b981', fontWeight: '700', marginTop: '2px' }}>
@@ -116,9 +223,9 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div className="escrow-text">
-            <h4>Jaminan Transaksi Aman (Sistem Escrow / Dana Ditahan)</h4>
+            <h4>Belanja Tenang di Sadaya</h4>
             <p>
-              Dana pembayaran akan ditahan dengan aman oleh sistem Rekening Bersama Sadaya dan hanya diteruskan ke penjual setelah Anda mengonfirmasi pesanan telah diterima dengan baik.
+              Pembayaranmu kami jaga dengan aman. Penjual baru akan menerima uangnya setelah kamu memastikan pesanan tiba dalam kondisi segar dan sesuai.
             </p>
           </div>
         </div>

@@ -19,6 +19,7 @@ class Product extends Model
         'deskripsi',
         'status_aktif',
         'foto',
+        'galeri_gambar',
     ];
 
     protected function casts(): array
@@ -28,6 +29,7 @@ class Product extends Model
             'stok' => 'integer',
             'minimum_pembelian' => 'integer',
             'status_aktif' => 'boolean',
+            'galeri_gambar' => 'array',
         ];
     }
 

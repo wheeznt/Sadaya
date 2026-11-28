@@ -95,7 +95,9 @@ export default function ProfilePage({ user, onUserUpdated }) {
           PROFIL AKUN SAYA.
         </h2>
         <p className="wise-body-md" style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', marginBottom: '24px' }}>
-          Atur informasi kontak, alamat koordinat peta, nomor rekening pencairan, dan kata sandi akun Anda.
+          {user?.role === 'penjual'
+            ? 'Atur informasi kontak, alamat koordinat peta, nomor rekening pencairan, dan kata sandi akun Anda.'
+            : 'Atur informasi kontak, alamat pengiriman, koordinat peta, dan kata sandi akun Anda.'}
         </p>
 
         {msg.text && (

@@ -174,6 +174,8 @@ class ProductController extends Controller
             'minimum_pembelian' => 'required|integer|min:1',
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|string',
+            'galeri_gambar' => 'nullable|array',
+            'galeri_gambar.*' => 'string',
             'status_aktif' => 'nullable|boolean',
         ]);
 
@@ -186,9 +188,12 @@ class ProductController extends Controller
             'Bumbu & Rempah' => 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600&auto=format&fit=crop&q=80',
         ];
 
+        $galeri = !empty($validated['galeri_gambar']) ? array_values($validated['galeri_gambar']) : [];
         $foto = !empty($validated['foto'])
             ? $validated['foto']
-            : ($fotoDefault[$validated['kategori']] ?? 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=80');
+            : (!empty($galeri)
+                ? $galeri[0]
+                : ($fotoDefault[$validated['kategori']] ?? 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=80'));
 
         $product = Product::create([
             'penjual_id' => $user->id,
@@ -199,6 +204,7 @@ class ProductController extends Controller
             'minimum_pembelian' => $validated['minimum_pembelian'],
             'deskripsi' => $validated['deskripsi'] ?? null,
             'foto' => $foto,
+            'galeri_gambar' => !empty($galeri) ? $galeri : [$foto],
             'status_aktif' => $validated['status_aktif'] ?? true,
         ]);
 
@@ -232,8 +238,14 @@ class ProductController extends Controller
             'minimum_pembelian' => 'required|integer|min:1',
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|string',
+            'galeri_gambar' => 'nullable|array',
+            'galeri_gambar.*' => 'string',
             'status_aktif' => 'nullable|boolean',
         ]);
+
+        if (!empty($validated['galeri_gambar']) && empty($validated['foto'])) {
+            $validated['foto'] = $validated['galeri_gambar'][0];
+        }
 
         $product->update($validated);
 
