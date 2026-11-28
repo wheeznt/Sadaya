@@ -45,9 +45,15 @@ export default function App() {
 
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authDefaultRole, setAuthDefaultRole] = useState('pembeli');
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [payingOrder, setPayingOrder] = useState(null);
+
+  const openAuthModal = (role = 'pembeli') => {
+    setAuthDefaultRole(typeof role === 'string' ? role : 'pembeli');
+    setIsAuthModalOpen(true);
+  };
 
   // Quick switch akun untuk kemudahan pengujian sistem & presentasi dosen
   const handleSwitchUser = async (email, redirect = true) => {
@@ -105,7 +111,7 @@ export default function App() {
         currentLocation={currentLocation}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenAuth={() => openAuthModal('pembeli')}
         onOpenLocation={() => setIsLocationModalOpen(true)}
         onSwitchUser={handleSwitchUser}
         onLogout={handleLogout}
@@ -116,7 +122,7 @@ export default function App() {
         {activeTab === 'landing' && (
           <LandingPage
             onExploreCatalog={() => setActiveTab('catalog')}
-            onOpenAuth={() => setIsAuthModalOpen(true)}
+            onOpenAuth={openAuthModal}
             onSwitchUser={handleSwitchUser}
             currentLocation={currentLocation}
             onOpenLocation={() => setIsLocationModalOpen(true)}
@@ -184,6 +190,7 @@ export default function App() {
 
       <AuthModal
         isOpen={isAuthModalOpen}
+        defaultRole={authDefaultRole}
         onClose={() => setIsAuthModalOpen(false)}
         onAuthSuccess={(u) => {
           setUser(u);
@@ -199,7 +206,7 @@ export default function App() {
         onClose={() => setSelectedProduct(null)}
         user={user}
         onOrderSuccess={handleOrderSuccess}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenAuth={() => openAuthModal('pembeli')}
       />
 
       <PaymentModal

@@ -917,8 +917,10 @@ section[style*="var(--wise-surface-forest)"] .wise-headline-md {
   will-change: transform, box-shadow;
 }
 
+textarea,
 textarea.form-control {
   border-radius: 16px;
+  resize: none;
 }
 
 .form-control:hover {

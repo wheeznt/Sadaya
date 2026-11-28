@@ -159,7 +159,6 @@ export default function LandingPage({
                 }}
               >
                 <span>Mulai Belanja Pangan</span>
-                <span style={{ fontSize: '20px' }}>→</span>
               </button>
 
               <a
@@ -443,7 +442,7 @@ export default function LandingPage({
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Jelajahi Produk Terdekat →
+              Jelajahi Produk Terdekat
             </button>
           </div>
 
@@ -478,7 +477,7 @@ export default function LandingPage({
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
             >
-              Pelajari Proteksi Escrow →
+              Pelajari Proteksi Escrow
             </a>
           </div>
 
@@ -514,7 +513,7 @@ export default function LandingPage({
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Daftar Sebagai Mitra Tani →
+              Daftar Sebagai Mitra Tani
             </button>
           </div>
         </div>
@@ -786,7 +785,7 @@ export default function LandingPage({
                 className="wise-btn-glass"
                 style={{ opacity: activeStep === 0 ? 0.5 : 1, cursor: activeStep === 0 ? 'not-allowed' : 'pointer' }}
               >
-                ← Tahap Sebelumnya
+                Tahap Sebelumnya
               </button>
               <button
                 type="button"
@@ -803,7 +802,7 @@ export default function LandingPage({
                   cursor: activeStep === journeySteps.length - 1 ? 'not-allowed' : 'pointer',
                 }}
               >
-                Tahap Berikutnya →
+                Tahap Berikutnya
               </button>
             </div>
           </div>
@@ -990,7 +989,7 @@ export default function LandingPage({
       </section>
 
       {/* ========================================================
-          5. 3 PERAN PENGGUNA (LIGHT BENTO)
+          5. 2 PERAN PENGGUNA (PEMBELI & PETANI)
           Wise rules: 30px card radius, hairline borders, pill buttons
       ======================================================== */}
       <section style={{
@@ -1006,10 +1005,10 @@ export default function LandingPage({
             letterSpacing: '0.08em',
             color: 'var(--wise-accent-positive)',
           }}>
-            Ekosistem Sadaya
+            Akses Akun Sadaya
           </span>
           <h2 className="wise-headline-md" style={{ marginTop: '8px' }}>
-            Solusi untuk Setiap Kebutuhan Pangan.
+            Masuk Sesuai Kebutuhan Anda.
           </h2>
         </div>
 
@@ -1024,22 +1023,22 @@ export default function LandingPage({
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
-              Konsumen Rumah Tangga
+              Konsumen &amp; Pembeli
             </h3>
             <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Beli pangan lokal segar berbasis GPS terdekat, harga transparan tanpa calo, dan nikmati proteksi rekening bersama.
+              Beli pangan lokal segar berbasis GPS terdekat, pilih eceran atau grosir, dan nikmati proteksi rekening bersama.
             </p>
             <button
               type="button"
-              onClick={onExploreCatalog}
+              onClick={() => onOpenAuth('pembeli')}
               className="wise-btn-nav-cta"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Mulai Belanja Sekarang →
+              Masuk Sebagai Pembeli
             </button>
           </div>
 
-          {/* Role 2: Penjual */}
+          {/* Role 2: Petani / Penjual */}
           <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ marginBottom: '16px' }}>
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -1052,32 +1051,11 @@ export default function LandingPage({
             </p>
             <button
               type="button"
-              onClick={onOpenAuth}
+              onClick={() => onOpenAuth('penjual')}
               className="wise-btn-nav-cta"
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Gabung Mitra Tani →
-            </button>
-          </div>
-
-          {/* Role 3: Usaha Katering & Kuliner */}
-          <div className="wise-card-light" style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ marginBottom: '16px' }}>
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--wise-surface-forest)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '8px' }}>
-              Usaha Katering &amp; Kuliner
-            </h3>
-            <p className="wise-body-dense" style={{ color: 'var(--wise-text-secondary)', marginBottom: '24px', flex: 1 }}>
-              Pasok bahan baku dapur berkualitas dalam jumlah grosir langsung dari sumbernya dengan harga lebih hemat dan pengiriman terukur.
-            </p>
-            <button
-              type="button"
-              onClick={onExploreCatalog}
-              className="wise-btn-nav-cta"
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              Belanja Harga Grosir →
+              Masuk Sebagai Petani
             </button>
           </div>
         </div>
@@ -1100,7 +1078,7 @@ export default function LandingPage({
           textAlign: 'center',
           border: '1px solid var(--wise-border-hairline)',
         }}>
-          <h2 className="wise-headline-md" style={{ marginBottom: '16px' }}>
+          <h2 className="wise-headline-md" style={{ margin: '0 auto 16px', textAlign: 'center' }}>
             Saatnya Memangkas Tengkulak Bersama Sadaya.
           </h2>
           <p className="wise-body-md" style={{ maxWidth: '640px', margin: '0 auto 36px' }}>
@@ -1113,7 +1091,6 @@ export default function LandingPage({
             onClick={onExploreCatalog}
           >
             <span>Buka Katalog Pangan Sekarang</span>
-            <span>→</span>
           </button>
         </div>
       </section>

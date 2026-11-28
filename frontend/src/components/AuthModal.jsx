@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import api from '../api';
 
 // Ikon Mata Standar (SVG) seperti web modern
@@ -42,13 +42,22 @@ function EyeOffIcon({ size = 18 }) {
   );
 }
 
-export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab = 'login' }) {
+export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab = 'login', defaultRole = 'pembeli' }) {
   const [isLoginTab, setIsLoginTab] = useState(defaultTab === 'login');
-  const [role, setRole] = useState('pembeli');
+  const [role, setRole] = useState(defaultRole);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setRole(defaultRole || 'pembeli');
+      setIsLoginTab(defaultTab === 'login');
+      setErrorMsg('');
+      setSuccessMsg('');
+    }
+  }, [isOpen, defaultRole, defaultTab]);
 
   // Form states
   const [name, setName] = useState('');
@@ -135,7 +144,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3 className="modal-title">
-            {isLoginTab ? 'Masuk ke Akun Anda' : 'Registrasi Akun Baru'}
+            {isLoginTab
+              ? (role === 'penjual' ? 'Masuk Sebagai Petani' : 'Masuk Sebagai Pembeli')
+              : 'Registrasi Akun Baru'}
           </h3>
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
