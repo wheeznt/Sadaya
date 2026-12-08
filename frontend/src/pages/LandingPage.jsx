@@ -1148,7 +1148,7 @@ export default function LandingPage({
                 padding: '6px 14px',
                 borderRadius: '9999px',
               }}>
-                Kampus UPI di Cibiru • Bandung Timur
+                Kampus UPI di Cibiru
               </span>
             </div>
 
