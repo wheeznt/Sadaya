@@ -141,7 +141,7 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '80px 1fr auto', gap: '16px', alignItems: 'center' }}>
+                <div className="order-item-grid">
                   <img
                     src={order.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80'}
                     alt={order.product?.nama_produk}

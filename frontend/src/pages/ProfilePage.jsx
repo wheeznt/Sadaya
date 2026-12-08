@@ -364,7 +364,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">Nama Lengkap</label>
               <input
@@ -408,7 +408,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
             ></textarea>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">Latitude Lokasi</label>
               <input
@@ -457,7 +457,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Nama Bank</label>
                   <WiseSelect
@@ -638,7 +638,7 @@ export default function ProfilePage({ user, onUserUpdated }) {
             )}
 
             <form onSubmit={handleSaveAddress}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Nama / Label Alamat</label>
                   <input

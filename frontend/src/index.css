@@ -104,7 +104,7 @@ h1, h2, .wise-display-lg, .wise-headline-md, .header-slide-mask {
 /* Global Heading Fade Text Effect & Fluid Scaling */
 h1:not(.no-fade) {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: clamp(2.5rem, 5.5vw + 0.5rem, 4.75rem);
+  font-size: clamp(1.85rem, 5.5vw + 0.4rem, 4.75rem);
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -117,7 +117,7 @@ h1:not(.no-fade) {
 
 h2:not(.no-fade) {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: clamp(1.85rem, 3.8vw + 0.3rem, 3.25rem);
+  font-size: clamp(1.45rem, 3.8vw + 0.3rem, 3.25rem);
   font-weight: 900;
   line-height: 1.14;
   letter-spacing: -0.03em;
@@ -131,7 +131,7 @@ h2:not(.no-fade) {
 /* Wise Oversized Display (Fluid Viewport Scaling + Deep Tone Fade) */
 .wise-display-lg {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: clamp(3.8rem, 9.2vw + 1rem, 8.5rem);
+  font-size: clamp(2.25rem, 8.5vw + 0.5rem, 8.5rem);
   font-weight: 900;
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -1102,9 +1102,15 @@ textarea.form-control {
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   box-shadow: rgba(14, 15, 12, 0.12) 0px 20px 40px;
   padding: 32px 28px;
   position: relative;
+}
+
+.modal-content::-webkit-scrollbar {
+  display: none;
 }
 
 .modal-header {
@@ -1617,7 +1623,7 @@ textarea.form-control {
 /* Utilities */
 .grid-products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 20px;
 }
 
@@ -1625,3 +1631,254 @@ textarea.form-control {
 .text-danger { color: var(--danger); }
 .text-success { color: var(--primary); }
 .font-bold { font-weight: 700; }
+
+/* ========================================================
+   RESPONSIVE LAYOUT HELPERS & MOBILE NAVIGATION
+======================================================== */
+html, body, #root, .app-container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Responsive Grids (Desktop defaults) */
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.responsive-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.order-item-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.catalog-filter-radius {
+  width: 215px;
+}
+
+/* Hide scrollbars cleanly on horizontal tab strips */
+.tabs-header {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs-header::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile Navbar Controls (hidden on desktop) */
+.navbar-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-hamburger {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--wise-border-hairline);
+  background: #FFFFFF;
+  color: var(--wise-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.navbar-mobile-drawer {
+  display: none;
+}
+
+.mobile-nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--wise-text-primary);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-nav-item.active {
+  background: rgba(62, 59, 7, 0.08);
+  font-weight: 800;
+}
+
+.top-location-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
+/* Tablet & Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .top-utility-bar {
+    padding: 6px 12px !important;
+  }
+
+  .top-utility-tagline,
+  .top-location-label {
+    display: none !important;
+  }
+
+  .top-location-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .top-location-text {
+    max-width: calc(100vw - 110px);
+  }
+
+  .main-navbar {
+    min-height: 64px !important;
+  }
+
+  .main-navbar-inner {
+    padding: 8px 14px !important;
+  }
+
+  .navbar-logo-img {
+    height: 40px !important;
+    border-radius: 10px !important;
+  }
+
+  .navbar-brand-title {
+    font-size: 20px !important;
+  }
+
+  .navbar-desktop-nav {
+    display: none !important;
+  }
+
+  .navbar-mobile-actions {
+    display: flex;
+  }
+
+  .navbar-mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px 16px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--wise-border-hairline);
+    box-shadow: 0 12px 24px rgba(14, 15, 12, 0.08);
+  }
+
+  .main-content {
+    padding: 20px 14px !important;
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    padding: 22px 16px;
+    border-radius: 24px;
+    max-height: 92vh;
+  }
+
+  .modal-title {
+    font-size: 18px;
+  }
+
+  .product-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .order-item-grid {
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .order-item-grid > :nth-child(3) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  .catalog-filter-radius {
+    width: 100%;
+    flex: 1 1 180px;
+  }
+
+  .catalog-filter-submit {
+    width: 100%;
+  }
+
+  .grid-products {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 14px;
+  }
+
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .escrow-banner {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+/* Small Mobile (<= 540px) */
+@media (max-width: 540px) {
+  .responsive-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .responsive-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-overlay {
+    padding: 8px;
+  }
+
+  .modal-content {
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+
+  .btn {
+    padding: 9px 16px;
+    font-size: 13.5px;
+  }
+}

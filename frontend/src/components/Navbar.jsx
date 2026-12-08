@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import api from '../api';
 import sadayaLogo from '../assets/sadaya-logo.png';
 
@@ -12,10 +12,17 @@ export default function Navbar({
   onSwitchUser,
   onLogout,
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (tab) => {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
+
   return (
     <>
       {/* Top Banner: Glass Utility & Quick Role Switcher */}
-      <div style={{
+      <div className="top-utility-bar" style={{
         background: '#F6F8F6',
         borderBottom: '1px solid var(--wise-border-hairline)',
         fontSize: '12px',
@@ -30,23 +37,23 @@ export default function Navbar({
           flexWrap: 'wrap',
           gap: '12px',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%' }}>
+            <span className="top-location-label" style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
               Lokasi Pengiriman:
             </span>
             <button
               type="button"
-              className="wise-btn-glass"
-              style={{ height: '30px', padding: '4px 12px', fontSize: '12px' }}
+              className="wise-btn-glass top-location-btn"
+              style={{ height: '30px', padding: '4px 12px', fontSize: '12px', maxWidth: '100%' }}
               onClick={onOpenLocation}
               title="Klik untuk ubah lokasi GPS atau manual"
             >
-              <span>{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
-              <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>[Ubah]</span>
+              <span className="top-location-text">{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
+              <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700', flexShrink: 0 }}>[Ubah]</span>
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
+          <div className="top-utility-tagline" style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
             <span>Segar Langsung dari Kebun &amp; Peternak</span>
             <span style={{ opacity: 0.4 }}>•</span>
             <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700' }}>100% Pembayaran Terlindungi</span>
@@ -55,21 +62,22 @@ export default function Navbar({
       </div>
 
       {/* Main Navbar (Wise 76px Height, Hairline Border) */}
-      <header style={{
-        height: '76px',
+      <header className="main-navbar" style={{
+        minHeight: '76px',
         background: '#FFFFFF',
         borderBottom: '1px solid var(--wise-border-hairline)',
         position: 'sticky',
         top: 0,
         zIndex: 50,
         display: 'flex',
-        alignItems: 'center',
+        flexDirection: 'column',
+        justifyContent: 'center',
       }}>
-        <div style={{
+        <div className="main-navbar-inner" style={{
           maxWidth: '1440px',
           width: '100%',
           margin: '0 auto',
-          padding: '0 24px',
+          padding: '10px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -77,15 +85,16 @@ export default function Navbar({
         }}>
           {/* Wise Condensed Brand Lockup */}
           <div
+            className="navbar-brand"
             onClick={() => {
               if (!user) {
-                setActiveTab('landing');
+                handleNavClick('landing');
               } else if (user.role === 'admin') {
-                setActiveTab('admin_dashboard');
+                handleNavClick('admin_dashboard');
               } else if (user.role === 'penjual') {
-                setActiveTab('seller_dashboard');
+                handleNavClick('seller_dashboard');
               } else {
-                setActiveTab('catalog'); // Beranda pembeli = Katalog Pangan
+                handleNavClick('catalog'); // Beranda pembeli = Katalog Pangan
               }
             }}
             style={{
@@ -94,12 +103,14 @@ export default function Navbar({
               gap: '10px',
               cursor: 'pointer',
               textDecoration: 'none',
+              flexShrink: 0,
             }}
             title={user ? 'Kembali ke Beranda' : 'Tentang Sadaya'}
           >
             <img
               src={sadayaLogo}
               alt="Sadaya — Sadayana aya..!!"
+              className="navbar-logo-img"
               style={{
                 height: '50px',
                 width: 'auto',
@@ -109,7 +120,7 @@ export default function Navbar({
               }}
             />
             <div>
-              <span style={{
+              <span className="navbar-brand-title" style={{
                 fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                 fontSize: '24px',
                 fontWeight: 900,
@@ -132,8 +143,70 @@ export default function Navbar({
             </div>
           </div>
 
-          {/* Navigation Items */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {/* Mobile Quick Actions (Avatar + Hamburger) */}
+          <div className="navbar-mobile-actions">
+            {user && (
+              <button
+                type="button"
+                onClick={() => handleNavClick('profile')}
+                title={`${user.name} (${user.role}) — Buka Profil`}
+                aria-label="Profil Pengguna"
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  padding: 0,
+                  borderRadius: '9999px',
+                  overflow: 'hidden',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--wise-surface-muted)',
+                  color: 'var(--wise-surface-forest)',
+                  border: activeTab === 'profile'
+                    ? '2px solid var(--wise-surface-forest)'
+                    : '1px solid var(--wise-border-hairline)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+              >
+                {user.profile_picture ? (
+                  <img
+                    src={user.profile_picture}
+                    alt={user.name}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                )}
+              </button>
+            )}
+            <button
+              type="button"
+              className="navbar-hamburger"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Tutup Menu' : 'Buka Menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </button>
+          </div>
+
+          {/* Desktop Navigation Items */}
+          <nav className="navbar-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             {!user ? (
               /* MENU UNTUK PENGUNJUNG YANG BELUM LOGIN (GUEST) */
               <>
@@ -397,6 +470,136 @@ export default function Navbar({
             )}
           </nav>
         </div>
+
+        {/* Mobile Dropdown Drawer */}
+        {mobileMenuOpen && (
+          <div className="navbar-mobile-drawer">
+            {!user ? (
+              <>
+                <button
+                  type="button"
+                  className={`mobile-nav-item ${activeTab === 'landing' ? 'active' : ''}`}
+                  onClick={() => handleNavClick('landing')}
+                >
+                  Tentang Sadaya
+                </button>
+                <button
+                  type="button"
+                  className={`mobile-nav-item ${activeTab === 'catalog' ? 'active' : ''}`}
+                  onClick={() => handleNavClick('catalog')}
+                >
+                  Katalog Pangan
+                </button>
+                <button
+                  type="button"
+                  className="wise-btn-nav-cta"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAuth();
+                  }}
+                  style={{ width: '100%', justifyContent: 'center', marginTop: '6px' }}
+                >
+                  Masuk / Daftar
+                </button>
+              </>
+            ) : (
+              <>
+                {user.role === 'pembeli' && (
+                  <>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'catalog' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('catalog')}
+                    >
+                      Beranda
+                    </button>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'buyer_orders' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('buyer_orders')}
+                    >
+                      Pesanan Saya
+                    </button>
+                  </>
+                )}
+
+                {user.role === 'penjual' && (
+                  <>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'seller_dashboard' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('seller_dashboard')}
+                    >
+                      Kelola Lapak
+                    </button>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'catalog' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('catalog')}
+                    >
+                      Beranda Belanja
+                    </button>
+                  </>
+                )}
+
+                {user.role === 'admin' && (
+                  <>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'admin_dashboard' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('admin_dashboard')}
+                    >
+                      Admin Panel
+                    </button>
+                    <button
+                      type="button"
+                      className={`mobile-nav-item ${activeTab === 'catalog' ? 'active' : ''}`}
+                      onClick={() => handleNavClick('catalog')}
+                    >
+                      Katalog Pangan
+                    </button>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  className={`mobile-nav-item ${activeTab === 'landing' ? 'active' : ''}`}
+                  onClick={() => handleNavClick('landing')}
+                >
+                  Tentang Sadaya
+                </button>
+                <button
+                  type="button"
+                  className={`mobile-nav-item ${activeTab === 'profile' ? 'active' : ''}`}
+                  onClick={() => handleNavClick('profile')}
+                >
+                  Profil ({user.name})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onLogout();
+                  }}
+                  style={{
+                    width: '100%',
+                    marginTop: '6px',
+                    borderRadius: '9999px',
+                    padding: '10px 16px',
+                    fontSize: '14px',
+                    fontWeight: '700',
+                    border: '1px solid var(--wise-border-hairline)',
+                    background: '#FFFFFF',
+                    color: '#dc2626',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Keluar
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </header>
     </>
   );

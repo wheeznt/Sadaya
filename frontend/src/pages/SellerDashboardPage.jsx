@@ -123,21 +123,6 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
     fetchData();
   }, [user]);
 
-  // Verifikasi Instan untuk Kemudahan Demo / Testing Penjual
-  const handleQuickVerify = async () => {
-    try {
-      const res = await api.post('/seller/quick-verify');
-      alert(res.data.message);
-      if (onUserUpdated) {
-        onUserUpdated(res.data.user);
-      }
-      localStorage.setItem('sadaya_user', JSON.stringify(res.data.user));
-      fetchData();
-    } catch (err) {
-      alert(err.response?.data?.message || 'Gagal verifikasi.');
-    }
-  };
-
   const openAddProductModal = () => {
     setEditingProduct(null);
     setFormData({
@@ -428,15 +413,6 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               </p>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            style={{ background: '#059669', whiteSpace: 'nowrap' }}
-            onClick={handleQuickVerify}
-          >
-            Verifikasi Toko Ini Sekarang (Mode Uji)
-          </button>
         </div>
       )}
 
@@ -647,7 +623,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '80px 1fr auto', gap: '16px', alignItems: 'center' }}>
+                <div className="order-item-grid">
                   <img
                     src={ord.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
                     alt={ord.product?.nama_produk}
@@ -937,7 +913,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Kategori Pangan</label>
                   <WiseSelect
@@ -967,7 +943,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
                 <div className="form-group">
                   <label className="form-label">Jumlah Stok Tersedia</label>
                   <input

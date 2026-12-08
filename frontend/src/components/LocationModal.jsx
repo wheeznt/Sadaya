@@ -197,7 +197,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, user, 
         </div>
 
         {/* Pilih Kota/Kabupaten & Kecamatan Indonesia (Bisa Di-Search) */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
+        <div className="responsive-grid-2" style={{ gap: '12px', marginBottom: '14px' }}>
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label className="form-label">Kota / Kabupaten</label>
             <SearchableSelect
