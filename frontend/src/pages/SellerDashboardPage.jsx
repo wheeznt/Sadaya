@@ -480,31 +480,50 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       {/* TAB 1: MANAJEMEN PRODUK (UC-10) */}
       {activeTab === 'products' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
             <span style={{ fontSize: '13px', color: '#64748b' }}>
-              Kelola stok, harga, dan batas minimum pembelian grosir/eceran.
+              {isVerified
+                ? 'Kelola stok, harga, dan batas minimum pembelian grosir/eceran.'
+                : 'Penambahan produk akan tersedia otomatis setelah akun penjual Anda terverifikasi.'}
             </span>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={openAddProductModal}
-            >
-              Tambah / Listing Produk Baru
-            </button>
+            {isVerified && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={openAddProductModal}
+              >
+                Tambah / Listing Produk Baru
+              </button>
+            )}
           </div>
 
           {products.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: '48px 20px' }}>
-              <div style={{ marginBottom: '10px' }}>
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-              <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '6px' }}>Belum ada produk di lapak Anda</h4>
-              <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '16px' }}>
-                Mulai pasarkan produk pangan lokal Anda (beras, sayur, cabai, telur, rempah) ke pembeli sekitar.
-              </p>
-              <button type="button" className="btn btn-primary btn-sm" onClick={openAddProductModal}>
-                Tambah Produk Pertama Sekarang
-              </button>
+              {!isVerified ? (
+                <>
+                  <div style={{ fontSize: '36px', marginBottom: '10px' }}>⏳</div>
+                  <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '6px', color: '#92400e' }}>
+                    Akun Penjual Masih Dalam Proses Verifikasi
+                  </h4>
+                  <p style={{ color: '#64748b', fontSize: '13.5px', maxWidth: '480px', margin: '0 auto', lineHeight: 1.6 }}>
+                    Anda belum dapat menambahkan atau memasarkan produk baru saat ini.
+                    Fitur tambah produk akan terbuka secara otomatis setelah akun penjual Anda diverifikasi oleh tim Admin Sadaya.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div style={{ marginBottom: '10px' }}>
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  </div>
+                  <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '6px' }}>Belum ada produk di lapak Anda</h4>
+                  <p style={{ color: '#64748b', fontSize: '13px', marginBottom: '16px' }}>
+                    Mulai pasarkan produk pangan lokal Anda (beras, sayur, cabai, telur, rempah) ke pembeli sekitar.
+                  </p>
+                  <button type="button" className="btn btn-primary btn-sm" onClick={openAddProductModal}>
+                    Tambah Produk Pertama Sekarang
+                  </button>
+                </>
+              )}
             </div>
           ) : (
             <div className="table-responsive card" style={{ padding: 0, overflow: 'hidden' }}>

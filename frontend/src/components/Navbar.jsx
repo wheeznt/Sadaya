@@ -19,6 +19,14 @@ export default function Navbar({
     setMobileMenuOpen(false);
   };
 
+  const displayLocation = (() => {
+    const raw = currentLocation?.alamat || 'Jakarta Pusat, DKI Jakarta';
+    if (raw.includes(' — ')) {
+      return raw.split(' — ')[0].trim();
+    }
+    return raw;
+  })();
+
   return (
     <>
       {/* Top Banner: Glass Utility & Quick Role Switcher */}
@@ -46,9 +54,9 @@ export default function Navbar({
               className="wise-btn-glass top-location-btn"
               style={{ height: '30px', padding: '4px 12px', fontSize: '12px', maxWidth: '100%' }}
               onClick={onOpenLocation}
-              title="Klik untuk ubah lokasi GPS atau manual"
+              title={currentLocation?.alamat || 'Klik untuk ubah lokasi GPS atau manual'}
             >
-              <span className="top-location-text">{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
+              <span className="top-location-text">{displayLocation}</span>
               <span style={{ color: 'var(--wise-accent-positive)', fontWeight: '700', flexShrink: 0 }}>[Ubah]</span>
             </button>
           </div>
