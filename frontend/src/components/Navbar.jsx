@@ -1,5 +1,6 @@
 import React from 'react';
 import api from '../api';
+import sadayaLogo from '../assets/sadaya-logo.png';
 
 export default function Navbar({
   user,
@@ -96,21 +97,17 @@ export default function Navbar({
             }}
             title={user ? 'Kembali ke Beranda' : 'Tentang Sadaya'}
           >
-            <div style={{
-              background: 'var(--wise-surface-hero)',
-              color: 'var(--wise-surface-forest)',
-              width: '40px',
-              height: '40px',
-              borderRadius: '9999px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '20px',
-              fontWeight: '900',
-              border: '1px solid rgba(22, 51, 0, 0.1)',
-            }}>
-              S
-            </div>
+            <img
+              src={sadayaLogo}
+              alt="Sadaya — Sadayana aya..!!"
+              style={{
+                height: '50px',
+                width: 'auto',
+                borderRadius: '12px',
+                display: 'block',
+                objectFit: 'contain',
+              }}
+            />
             <div>
               <span style={{
                 fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
@@ -128,10 +125,9 @@ export default function Navbar({
                 fontSize: '11px',
                 fontWeight: 600,
                 color: 'var(--wise-text-secondary)',
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
+                letterSpacing: '0.02em',
               }}>
-                Marketplace Pangan Lokal
+                Sadayana aya..!!
               </span>
             </div>
           </div>
