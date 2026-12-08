@@ -1,14 +1,19 @@
 <div align="center">
 
-# Sadaya
+<img src="frontend/src/assets/sadaya-logo.png" alt="Logo Sadaya — Sadayana aya..!!" width="180" />
 
-**Marketplace MOU (Mitra Usaha Utama) pangan lokal**
+# SADAYA
+### *Sadayana aya..!! — Marketplace Pangan Segar Nusantara*
 
-Menghubungkan rumah tangga dan usaha katering dengan produsen pangan lokal terdekat,
-dengan pencocokan lokasi GPS dan pembayaran dijaga di rekening bersama (escrow) sampai
-barang benar-benar diterima.
+Menghubungkan rumah tangga dan pelaku usaha kuliner langsung dengan petani, peternak, serta nelayan lokal terdekat melalui pencocokan lokasi GPS (**Haversine**) dan perlindungan pembayaran **rekening bersama (Escrow)**.
 
-Tugas mata kuliah **Perancangan dan Pemodelan Perangkat Lunak (PPPL)**
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-sadaya--keren.vercel.app-163300?style=for-the-badge&logo=vercel&logoColor=9FE870)](https://sadaya-keren.vercel.app)
+[![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![React 19](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
+[![PostgreSQL](https://img.shields.io/badge/Supabase-PostgreSQL%20%26%20Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Railway](https://img.shields.io/badge/Railway-Backend%20API-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app)
+
+Tugas Mata Kuliah **Perancangan dan Pemodelan Perangkat Lunak (PPPL)**  
 Program Studi Rekayasa Perangkat Lunak · Kampus UPI di Cibiru · Universitas Pendidikan Indonesia · 2026
 
 </div>
@@ -19,295 +24,249 @@ Program Studi Rekayasa Perangkat Lunak · Kampus UPI di Cibiru · Universitas Pe
 
 - [Tentang Sadaya](#tentang-sadaya)
 - [Fitur Utama](#fitur-utama)
-- [Alur Transaksi](#alur-transaksi)
-- [Teknologi](#teknologi)
-- [Arsitektur](#arsitektur)
+- [Alur Transaksi & Escrow](#alur-transaksi--escrow)
+- [Teknologi & Arsitektur](#teknologi--arsitektur)
 - [Struktur Repository](#struktur-repository)
 - [Menjalankan di Lokal](#menjalankan-di-lokal)
 - [Akun Demo](#akun-demo)
 - [Model Data](#model-data)
 - [Ringkasan API](#ringkasan-api)
 - [Keamanan](#keamanan)
-- [Deployment](#deployment)
+- [Tim & Acknowledgment](#tim--acknowledgment)
 
 ---
 
 ## Tentang Sadaya
 
-Sadaya adalah marketplace yang menempatkan **produsen pangan lokal** (petani, peternak,
-pelaku UMKM) sebagai mitra aktif — bukan sekadar sellers pasif. Dua hal yang membedakan
-Sadaya dari marketplace biasa:
+**Sadaya** adalah platform *marketplace* pangan lokal yang menempatkan **produsen pangan** (petani, peternak, nelayan, dan UMKM) sebagai mitra aktif. Tiga pilar utama yang membedakan Sadaya:
 
-1. **Pencocokan berbasis lokasi.** Buyer dikunci ke koordinat GPS-nya, lalu katalog
-   difilter dengan formula radius Haversine sehingga produk yang tampil adalah panen
-   terdekat. Belanja eceran untuk dapur rumah tangga dan harga grosir untuk usaha
-   katering keduanya tersedia, lengkap dengan cek stok panen.
+1. **Pencocokan Lokasi Terdekat (Haversine)**  
+   Katalog menghitung jarak otomatis dari koordinat GPS/alamat pengiriman pengguna ke lokasi lapak petani, dilengkapi filter radius (`≤ 5 km`, `≤ 10 km`, `≤ 25 km`), kategori, pencarian kata kunci, pengurutan (*Terdekat, Termurah, Termahal, Terbaru*), serta *pagination*.
+2. **Perlindungan Dana Rekening Bersama (Escrow)**  
+   Pembayaran pembeli **ditahan** oleh sistem hingga pembeli menekan **Konfirmasi Pesanan Diterima**. Pembeli aman dari barang tidak dikirim, dan penjual aman dari gagal bayar.
+3. **Satu Akun untuk Belanja & Berjualan (*Dual Capability*)**  
+   Pembeli dapat langsung membuka lapak jualan melalui menu **Buka Lapak Penjual** di halaman Profil tanpa perlu membuat email baru, dan akun penjual tetap dapat berbelanja bahan pangan dari lapak produsen lain.
 
-2. **Rekening bersama (escrow).** Uang pembeli **ditahan** di sistem dan baru dibuka
-   setelah pembeli menekan tombol "Konfirmasi Diterima". Penjual baru bisa mencairkan
-   dana setelah barang diterima dalam kondisi segar. Ada dua sisi yang dilindungi:
-   pembeli tidak kehilangan uang sebelum barang sampai, penjual tidak kirim tanpa uang masuk.
+Sistem ini dikembangkan mengikuti **Software Requirements Specification (SRS) Kelompok 4 (2026)** dengan cakupan 15 *use case* (`UC-01` – `UC-15`) dan 11 *functional requirement* (`FR-01` – `FR-11`).
 
-Sistem ini transpose dari **SRS Kelompok 4 (2026)** dan diimplementasikan sesuai
-batasan dokumen: 15 use case (UC-01 … UC-15) dan 11 functional requirement (FR-01 … FR-11).
+---
 
 ## Fitur Utama
 
-### Pembeli
-
+### Pembeli & Umum
 | Fitur | Keterangan |
 |---|---|
-| Registrasi & login | Akun separately untuk `pembeli` dan `penjual`, token Bearer (Laravel Sanctum) |
-| Katalog berbasis lokasi | Filter produk terdekat via Haversine + filter kategori, stok, dan harga |
-| Eceran & grosir | Harga bertingkat mengikuti `minimum_pembelian` |
-| Alamat pengiriman | Buku alamat dengan penanda `default`, lengkap dengan titik peta |
-| Checkout & pesanan | Nomor pesanan unik, status `Menunggu Pembayaran → Dibayar → Diproses → Dikirim → Selesai` |
-| Simulasi pembayaran | Pembayaran sukses / gagal / kedaluwarsa, dengan dana tertahan sampai konfirmasi |
-| Konfirmasi penerimaan | Membuka dana untuk pencairan penjual |
-| Pembatalan | Dengan alasan pembatalan yang tercatat di pesanan |
+| **Autentikasi & Reset Sandi** | Registrasi, login (Laravel Sanctum Bearer Token), validasi 100% Bahasa Indonesia, dan alur **Lupa Kata Sandi** 2 langkah (kode verifikasi 6 digit) |
+| **Katalog Berbasis Lokasi** | Pencarian komoditas, filter kategori, radius jarak Haversine, pengurutan (*Terdekat / Termurah / Termahal / Terbaru*), dan *pagination* |
+| **Buku Alamat & GPS** | Manajemen multi-alamat (`Rumah`, `Kantor`, dll.), alamat utama (*default*), deteksi GPS, dan data kecamatan seluruh Indonesia |
+| **Checkout & Validasi Stok** | Validasi otomatis batas minimum pembelian grosir/eceran dan ketersediaan stok *real-time* |
+| **Simulasi Pembayaran & Escrow** | Pembayaran QRIS / Virtual Account dengan status dana `Ditahan → Terkirim` atau `Dikembalikan` saat batal/ditolak |
+| **Buka Lapak dari Profil** | Pembeli dapat meningkatkan akunnya menjadi penjual langsung menggunakan email yang sama |
+| **Responsif Desktop & Mobile** | Navigasi *hamburger drawer* di layar HP, modal tanpa scrollbar mengganggu, *smooth scroll*, dan tampilan adaptif di berbagai ukuran layar |
 
-### Penjual
-
+### Penjual (Mitra Tani & UMKM)
 | Fitur | Keterangan |
 |---|---|
-| Verifikasi & lapak | Profil toko, rekening, dan bank untuk pencairan dana |
-| Manajemen produk | Tambah, ubah, hapus, galeri gambar, dan stok Minimum pembelian |
-| Verifikasi instan | Tombol pintas verifikasi akun untuk keperluan demo |
-| Pemrosesan pesanan | Terima pesanan, tolak pesanan (dengan alasan + pengembalian stok), kirim nomor resi |
-| Pencairan dana | Pencairan per pesanan maupun sekaligus, dengan riwayat payout |
+| **Verifikasi Lapak** | Akun penjual baru wajib melalui verifikasi Admin sebelum dapat menayangkan produk di katalog |
+| **Manajemen Produk & Galeri** | Tambah, ubah, hapus produk, *crop* gambar, serta penyimpanan foto otomatis ke **Supabase Storage** (database hanya menyimpan URL) |
+| **Pemrosesan Pesanan** | Terima & proses pesanan, tolak pesanan disertai alasan (stok kembali otomatis), dan input kurir + nomor resi pengiriman |
+| **Pencairan Dana (*Payout*)** | Pencairan dana per transaksi atau sekaligus ke rekening bank terdaftar, lengkap dengan riwayat pencairan |
+| **Tetap Bisa Berbelanja** | Penjual dapat berbelanja ke lapak lain dan memantau pembelian melalui menu **Pesanan Saya** |
 
 ### Admin
-
 | Fitur | Keterangan |
 |---|---|
-| Manajemen pengguna | Ubah status akun (aktif/nonaktif) dan verifikasi penjual |
-| Pemantauan pesanan | Daftar pesanan lewat tenggat, termasuk yang sudah terlambat |
-| Laporan | Rekap pendapatan, transaksi, dan pencairan dana |
+| **Manajemen Pengguna** | Verifikasi/tolak pendaftaran penjual baru, blokir/aktifkan akun (blokir otomatis mencabut sesi token aktif), dan hapus pengguna |
+| **Pemantauan Pesanan** | Memantau pesanan yang melewati tenggat waktu pemrosesan/pembayaran |
+| **Laporan & Analitik** | Ringkasan total pengguna, transaksi, perputaran dana, serta log pencairan dana penjual |
 
-## Alur Transaksi
+---
 
+## Alur Transaksi & Escrow
+
+```text
+Pembeli            Sistem (Escrow)          Penjual            Admin
+   │  pilih lokasi        │                    │                 │
+   ├─────────────────────►│                    │                 │
+   │◄─────────────────────┤ katalog terdekat   │                 │
+   │                      │                    │                 │
+   │  buat pesanan        │                    │                 │
+   ├─────────────────────►│ stok dikurangi     │                 │
+   │  bayar (simulasi)    │ dana ── Ditahan    │                 │
+   ├─────────────────────►│ status → Dibayar   ├────────────────►│ catat transaksi
+   │                      │                    │                 │
+   │                      │◄───────────────────┤ terima / tolak  │
+   │                      │◄───────────────────┤ kirim + resi    │
+   │  konfirmasi tiba     │                    │                 │
+   ├─────────────────────►│ status → Selesai   │                 │
+   │                      │ dana ── Siap Cair ─► cairkan dana    │
 ```
-Pembeli            Sistem                Penjual            Admin
-   │  pilih lokasi     │                   │                  │
-   ├──────────────────►│                   │                  │
-   │◄──────────────────┤ katalog terdekat │                  │
-   │                   │                  │                  │
-   │  buat pesanan     │                  │                  │
-   ├──────────────────►│ dana ── Ditahan  │                  │
-   │                   ├────────────────────────────────────►│ catat transaksi
-   │  bayar (simulasi) │                  │                  │
-   ├──────────────────►│ status → Dibayar  │                  │
-   │                   │                  │                  │
-   │                   │◄─────────────────┤ terima / tolak   │
-   │                   │                  │                  │
-   │                   │◄─────────────────┤ kirim + resi     │
-   │  konfirmasi tiba  │                  │                  │
-   ├──────────────────►│ dana ── Terkirim │                  │
-   │                   ├─────────────────►│ cairkan dana      │
-```
 
-**Status dana:** `Ditahan` (escrow) → `Terkirim` (sudah dikonfirmasi pembeli) atau
-`Dikembalikan` (pesanan ditolak/batal).
+**Siklus Status Dana:** `Ditahan` (Escrow) → `Terkirim` (setelah konfirmasi pembeli & pencairan penjual) atau `Dikembalikan` (pesanan dibatalkan/ditolak).
 
-## Teknologi
+---
+
+## Teknologi & Arsitektur
 
 | Lapisan | Teknologi |
 |---|---|
-| Backend | PHP 8.3 · Laravel 13 · Laravel Sanctum (Bearer token) |
-| Database | SQLite (lokal) · PostgreSQL (production, Supabase) |
-| Frontend | React 19 · Vite 8 · React Router · Axios |
-| Auth | Sanctum — token disimpan di `localStorage`, dikirim sebagai header `Authorization` |
-| Deployment | Vercel (frontend) · Railway (backend) · Supabase (database) |
+| **Frontend** | React 19 · Vite 8 · React Router · Axios · Custom Responsive CSS |
+| **Backend** | PHP 8.3 · Laravel 13 · Laravel Sanctum (Bearer Token) |
+| **Database** | SQLite (lokal) · PostgreSQL via **Supabase** (production) |
+| **Media Storage** | **Supabase Storage** (bucket publik `sadaya-media`, simpan URL di DB) |
+| **Hosting** | **Vercel** (Frontend SPA) · **Railway** (Backend REST API) |
 
-## Arsitektur
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Browser                                                       │
-│  sadaya.vercel.app          React + Vite, SPA statis          │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ HTTPS + header Authorization
-                            ▼
-┌──────────────────────────────────────────────────────────────┐
-│  sadaya-api.up.railway.app     Laravel 13 REST API           │
-│  • Sanctum (validasi token)   • rate limiter                │
-│  • guard role (pembeli/penjual/admin)                        │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ PDO + TLS
-                            ▼
-┌──────────────────────────────────────────────────────────────┐
-│  Supabase PostgreSQL         db.<ref>.supabase.co:5432      │
-│  500 MB • hanya diakses dari backend, tidak pernah dari UI  │
-└──────────────────────────────────────────────────────────────┘
+```text
+┌────────────────────────────────────────────────────────────────┐
+│  Browser / Mobile                                              │
+│  https://sadaya-keren.vercel.app      (React 19 + Vite SPA)    │
+└───────────────────────────────┬────────────────────────────────┘
+                                │ HTTPS + Bearer Token (CORS ketat)
+                                ▼
+┌────────────────────────────────────────────────────────────────┐
+│  https://sadaya-production.up.railway.app  (Laravel 13 API)    │
+│  • Sanctum Auth  • Rate Limiter  • RBAC  • Storage Service     │
+└───────────────┬───────────────────────────────┬────────────────┘
+                │ PDO + TLS (port 5432)         │ REST API (Service Role)
+                ▼                               ▼
+┌──────────────────────────────┐  ┌──────────────────────────────┐
+│  Supabase PostgreSQL         │  │  Supabase Storage            │
+│  Data user, produk, pesanan  │  │  Bucket foto produk & avatar │
+└──────────────────────────────┘  └──────────────────────────────┘
 ```
 
-**Frontend tidak pernah menyentuh database.** Browser hanya bicara dengan Laravel API;
-password database dan `APP_KEY` hanya ada di environment server. Satu-satunya nilai yang
-tidak rahasia dan masuk ke bundle browser adalah `VITE_API_URL`.
+---
 
 ## Struktur Repository
 
-```
-.
-├── backend/                  Laravel 13 REST API
+```text
+Sadaya/
+├── backend/                          # Laravel 13 REST API
 │   ├── app/
-│   │   ├── Http/Controllers/Api/   Auth, Product, Order, Payment, Address, Admin
-│   │   ├── Models/                 Order, Payment, Product, PayoutRecord, User, UserAddress
-│   │   └── Providers/              AppServiceProvider (rate limiter)
-│   ├── config/                    features.php (feature flag), cors.php
+│   │   ├── Http/Controllers/Api/     # Auth, Product, Order, Payment, Address, Admin
+│   │   ├── Models/                   # User, UserAddress, Product, Order, Payment, PayoutRecord
+│   │   ├── Providers/                # AppServiceProvider (rate limiter)
+│   │   └── Services/                 # SupabaseStorageService (upload media -> URL)
+│   ├── config/                       # app.php (locale id), cors.php, features.php, services.php
 │   ├── database/
-│   │   ├── migrations/             11 migration
-│   │   └── seeders/                12 akun demo + 22 produk
-│   ├── routes/api.php              37 endpoint
-│   ├── Procfile                    Railway
+│   │   ├── migrations/               # Skema tabel lengkap
+│   │   └── seeders/                  # Akun demo + 22 produk pangan Nusantara
+│   ├── lang/id/validation.php        # Pesan validasi Bahasa Indonesia
+│   ├── routes/api.php                # 39 endpoint REST API
+│   ├── Procfile                      # Konfigurasi start Railway
 │   └── .env.example
-├── frontend/                 React + Vite SPA
+├── frontend/                         # React 19 + Vite SPA
+│   ├── public/favicon.png            # Favicon logo Sadaya
 │   ├── src/
-│   │   ├── components/             AuthModal, PaymentModal, Navbar, LocationModal, ...
-│   │   ├── pages/                  Landing, Catalog, BuyerOrders, SellerDashboard, AdminDashboard, Profile
-│   │   ├── data/                   indonesiaRegions.js (kecamatan se-Indonesia)
-│   │   └── api.js                  Axios instance + interceptor token
-│   ├── vercel.json
+│   │   ├── assets/                   # Logo & aset visual Sadaya
+│   │   ├── components/               # Navbar, AuthModal, ProductDetailModal, PaymentModal, LocationModal, ...
+│   │   ├── pages/                    # Landing, Catalog, BuyerOrders, SellerDashboard, AdminDashboard, Profile
+│   │   ├── data/indonesiaRegions.js  # Data kota/kabupaten & kecamatan se-Indonesia
+│   │   ├── api.js                    # Axios instance + interceptor Bearer token
+│   │   └── index.css                 # Design system, custom scrollbar, & responsive mobile CSS
+│   ├── vercel.json                   # SPA rewrite rule untuk Vercel
 │   └── .env.example
-└── DEPLOYMENT.md              Panduan deploy gratis Supabase → Railway → Vercel
+└── README.md
 ```
+
+---
 
 ## Menjalankan di Lokal
 
 **Prasyarat:** PHP 8.3+ (ekstensi `pdo_sqlite` atau `pdo_pgsql`), Composer, Node.js 20+.
 
-### 1. Backend
-
+### 1. Backend (Laravel)
 ```bash
 cd backend
 composer install
 cp .env.example .env          # Windows: copy .env.example .env
 php artisan key:generate
-php artisan migrate --seed    # 12 akun demo + 22 produk
-php artisan serve             # http://127.0.0.1:8000
+php artisan migrate --seed    # Mengisi akun demo + 22 produk awal
+php artisan serve             # Berjalan di http://127.0.0.1:8000
 ```
 
-### 2. Frontend
-
+### 2. Frontend (React + Vite)
 ```bash
 cd frontend
 npm install
 cp .env.example .env          # VITE_API_URL=http://localhost:8000/api
-npm run dev                   # http://localhost:5173
+npm run dev                   # Berjalan di http://localhost:5173
 ```
 
-### 3. Akses
+Buka `http://localhost:5173` di browser untuk mencoba versi lokal.
 
-Buka `http://localhost:5173`. CORS untuk development sudah terbuka (`CORS_ALLOWED_ORIGINS=*`).
+---
 
 ## Akun Demo
 
-Semua akun hasil seeder memakai password **`password`**.
+Seluruh akun hasil *seeder* lokal menggunakan kata sandi default **`password`** *(khusus server production, kata sandi admin telah diganti untuk keamanan)*:
 
 | Peran | Email | Catatan |
 |---|---|---|
-| Admin | `admin@sadaya.id` | Kelola pengguna, laporan, pesanan |
-| Pembeli | `pembeli@sadaya.id` | sudah punya alamat & pesanan |
-| Penjual | `tani_makmur@sadaya.id` | lapak + produk + pesanan masuk |
-| Penjual | `penjual_baru@sadaya.id` | akun tanpa verifikasi, untuk uji alur |
+| **Admin** | `admin@sadaya.id` | Kelola pengguna, verifikasi penjual, laporan, pencairan dana |
+| **Pembeli** | `pembeli@sadaya.id` | Akun pembeli dengan alamat & riwayat pesanan |
+| **Penjual** | `tani_makmur@sadaya.id` | Lapak terverifikasi dengan produk & pesanan masuk |
+| **Penjual** | `penjual_baru@sadaya.id` | Akun penjual berstatus `Menunggu` verifikasi |
 
-Seeder juga membuat 9 mitra tani/UMKM lain di berbagai wilayah Indonesia.
-
-> **Penting:** sebelum aplikasi dipublikasikan, ganti password admin di server —
-> password seed terlihat oleh siapa pun yang membaca repository ini.
-> Perintahnya ada di [DEPLOYMENT.md](DEPLOYMENT.md#tahap-3--isi-database-di-supabase).
+---
 
 ## Model Data
 
-```
-users ──┬──< user_addresses        (buku alamat, satu alamat default)
-        ├──< products               (penjual_id)
-        ├──< orders  ──< payments   (pesanan + riwayat pembayaran)
-        └──< personal_access_tokens (token Sanctum)
+```text
+users ──┬──< user_addresses        (buku alamat tersimpan, 1 alamat default)
+        ├──< products              (penjual_id, URL foto & galeri)
+        ├──< orders ──< payments   (pesanan & status dana escrow)
+        └──< personal_access_tokens (token autentikasi Sanctum)
 
-orders ──< payout_records           (riwayat pencairan dana penjual)
+orders ──< payout_records          (riwayat pencairan dana penjual)
 ```
 
-| Tabel | Isi |
-|---|---|
-| `users` | Profil, peran (`pembeli`/`penjual`/`admin`), status akun & verifikasi, info toko & rekening |
-| `user_addresses` | Label alamat, kota/kabupaten, kecamatan, kode pos, titik lat-long |
-| `products` | Nama, kategori, harga, stok, minimum pembelian, foto & galeri, status aktif |
-| `orders` | Nomor pesanan, kuantitas, harga satuan, total, status pesanan, resi, kurir, alasan batal |
-| `payments` | Nomor transaksi, metode, jumlah, status pembayaran, status dana escrow, instruksi |
-| `payout_records` | Pencairan dana penjual beserta nominal dan status |
+---
 
 ## Ringkasan API
 
-Base URL: `/api` · 37 endpoint · autentikasi memakai header `Authorization: Bearer <token>`.
+Base URL: `/api` · Autentikasi: `Authorization: Bearer <token>`
 
-| Prefix | Akses | Contoh |
+| Prefix | Akses | Contoh Endpoint |
 |---|---|---|
-| `/register`, `/login`, `/auth/social` | publik | `POST /api/login` |
-| `/features` | publik | `GET /api/features` — status fitur yang aktif |
-| `/products`, `/products/{id}` | publik | `GET /api/products` |
-| `/user`, `/user/profile`, `/user/addresses` | login | `PUT /api/user/profile` |
-| `/seller/products`, `/seller/orders`, `/seller/payouts` | penjual | `POST /api/seller/orders/{id}/reject` |
-| `/orders`, `/buyer/orders`, `/orders/{id}/pay` | pembeli | `POST /api/orders/{id}/confirm-received` |
-| `/admin/users`, `/admin/reports`, `/admin/overdue-orders` | admin | `GET /api/admin/reports` |
+| `/register`, `/login`, `/forgot-password`, `/reset-password` | Publik | `POST /api/login`, `POST /api/forgot-password` |
+| `/features` | Publik | `GET /api/features` |
+| `/products`, `/products/{id}` | Publik | `GET /api/products?sort=termurah&per_page=12` |
+| `/user`, `/user/profile`, `/user/upgrade-seller`, `/user/addresses` | Login | `POST /api/user/upgrade-seller` |
+| `/buyer/orders`, `/orders`, `/orders/{id}/pay`, `/orders/{id}/confirm-received` | Pembeli / Penjual | `POST /api/orders` |
+| `/seller/products`, `/seller/orders`, `/seller/payouts` | Penjual | `POST /api/seller/orders/{id}/reject` |
+| `/admin/users`, `/admin/overdue-orders`, `/admin/reports`, `/admin/payouts` | Admin | `POST /api/admin/users/{id}/action` |
 
-Endpoint `auth/social` adalah **simulasi** (client mengirim email tanpa verifikasi token
-provider) dan sengaja dimatikan di production — lihat [Keamanan](#keamanan).
+---
 
 ## Keamanan
 
-| Proteksi | Implementasi |
-|---|---|
-| Password | Disimpan dengan `Hash::make` (bcrypt), bukan teks biasa |
-| Brute force login | Rate limiter 5 percobaan/menit, dikunci per **email + IP** ([AppServiceProvider.php](backend/app/Providers/AppServiceProvider.php)) |
-| Spam registrasi | 3 permintaan/menit per IP |
-| Beban API | `throttleApi()` — 60 request/menit untuk seluruh `/api/*` |
-| Impersonasi | Endpoint `auth/social` mati di production lewat flag `SOCIAL_AUTH_ENABLED` |
-| Otorisasi | Guard peran + cek kepemilikan data di tiap controller (tidak ada IDOR) |
-| CORS | Dikendalikan `CORS_ALLOWED_ORIGINS`; production dibatasi ke domain frontend |
-| Rahasia | `.env` di-ignore, hanya `.env.example` yang masuk Git; tidak ada key/API yang di-hardcode |
-| Error produksi | `APP_DEBUG=false` — halaman error tidak membocorkan stack trace maupun isi `.env` |
-
-Response rate limiter bernada 429 dengan pesan JSON yang jelas, dan token Sanctum pada
-aplikasi ini tidak memiliki masa kedaluwarsa (`expiration => null`).
-
-## Deployment
-
-Seluruh stack bisa dijalankan gratis. Panduan lengkap — dari membuat project Supabase
-hingga verifying URL yang hidup — ada di **[DEPLOYMENT.md](DEPLOYMENT.md)**, termasuk:
-
-- Koneksi Supabase (mode Session, port 5432) dan migrasi schema
-- Variabel environment Railway yang wajib diisi
-- Deploy Vercel untuk frontend
-- Checklist verifikasi keamanan 9 poin
-- Penanganan project Supabase yang di-pause otomatis setelah 7 hari idle
+- **CORS Terbatas**: Backend production hanya mengizinkan origin frontend resmi (`https://sadaya-keren.vercel.app`).
+- **Rate Limiting**: Pembatasan percobaan pada `/api/login`, `/api/register`, `/api/forgot-password`, dan API umum untuk mencegah *brute-force* & *spam*.
+- **Proteksi RBAC & Sesi**: Pemisahan hak akses ketat antar peran (`pembeli`, `penjual`, `admin`), pencabutan token otomatis saat logout/reset sandi/pemblokiran akun oleh admin.
+- **Produksi Aman**: `APP_DEBUG=false`, login sosial *mock* dinonaktifkan di production, dan kredensial database/storage disimpan eksklusif di environment server.
 
 ---
 
 ## Tim & Acknowledgment
 
-Sadaya dikembangkan sebagai tugas mata kuliah **Perancangan dan Pemodelan Perangkat
-Lunak (PPPL)**, Program Studi Rekayasa Perangkat Lunak, Kampus UPI di Cibiru,
-Universitas Pendidikan Indonesia (2026), mengikuti Software Requirements Specification
-(SRS) Kelompok 4.
+Sadaya dikembangkan sebagai tugas mata kuliah **Perancangan dan Pemodelan Perangkat Lunak (PPPL)**, Program Studi Rekayasa Perangkat Lunak, **Kampus UPI di Cibiru**, Universitas Pendidikan Indonesia (2026), mengikuti *Software Requirements Specification (SRS)* Kelompok 4.
 
-Seluruh alur transaksi, formula radius Haversine, penahanan dana escrow, dan simulasi
-multi-aktor diturunkan dari batasan dokumen SRS.
+Seluruh alur transaksi, formula radius Haversine, penahanan dana escrow, dan simulasi multi-aktor diturunkan dari batasan dokumen SRS.
 
 ### Anggota Tim (Kelompok 4)
 
-- Azka Athallah Asadul Usud
-- Najwa Aidatul Karomah
-- Firzah Ghania Fairuza
-- Aurel Arta Ghani
-
-## Lisensi
-
-Kode dalam repository ini dibuat untuk keperluan akademik. Silakan digunakan dan
-bmodifikasi sesuai kebutuhan, dengan menyertakan atribusi.
+- **Azka Athallah Asadul Usud**
+- **Najwa Aidatul Karomah**
+- **Firzah Ghania Fairuza**
+- **Aurel Arta Ghani**
 
 ---
 
+## Lisensi
+
+Kode dalam repository ini dibuat untuk keperluan akademik. Silakan digunakan dan dimodifikasi sesuai kebutuhan dengan menyertakan atribusi.
+
 <div align="center">
-<sub>Sadaya — Marketplace MOU Pangan lokal · Dibangun dengan Laravel 13 & React 19</sub>
+<sub><strong>SADAYA</strong> — Sadayana aya..!! · Dibangun dengan Laravel 13, React 19, Supabase, Railway & Vercel</sub>
 </div>
