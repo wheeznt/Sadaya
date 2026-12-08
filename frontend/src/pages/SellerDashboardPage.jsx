@@ -29,12 +29,28 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [cropTotalCount, setCropTotalCount] = useState(0);
   const fileInputRef = useRef(null);
 
-  // Modal Kirim Pesanan
+  // Modal Kirim Pesanan (Resi & Estimasi Auto-Generated)
   const [shippingOrder, setShippingOrder] = useState(null);
   const [kurir, setKurir] = useState('J&T Express');
   const [nomorResi, setNomorResi] = useState('');
   const [estimasiHari, setEstimasiHari] = useState('2');
   const [shippingLoading, setShippingLoading] = useState(false);
+
+  // Modal Tolak Pesanan
+  const [rejectingOrder, setRejectingOrder] = useState(null);
+  const [rejectReason, setRejectReason] = useState('');
+  const [rejectLoading, setRejectLoading] = useState(false);
+
+  const generateShippingDetails = (selectedKurir) => {
+    const prefix = selectedKurir === 'Gosend / GrabExpress'
+      ? 'GSN-'
+      : selectedKurir === 'SiCepat'
+        ? 'SCP-'
+        : 'JNT-';
+    const est = selectedKurir === 'Gosend / GrabExpress' ? '1' : '2';
+    setNomorResi(prefix + Math.floor(100000 + Math.random() * 900000));
+    setEstimasiHari(est);
+  };
 
   const isVerified = user?.status_verifikasi === 'Terverifikasi';
 
@@ -295,6 +311,25 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       fetchData();
     } catch (err) {
       alert(err.response?.data?.message || 'Gagal memproses pesanan.');
+    }
+  };
+
+  const handleRejectOrder = async (e) => {
+    e.preventDefault();
+    if (!rejectingOrder) return;
+    setRejectLoading(true);
+    try {
+      const res = await api.post(`/seller/orders/${rejectingOrder.id}/reject`, {
+        alasan: rejectReason.trim() || 'Pesanan ditolak oleh penjual',
+      });
+      alert(res.data.message);
+      setRejectingOrder(null);
+      setRejectReason('');
+      fetchData();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Gagal menolak pesanan.');
+    } finally {
+      setRejectLoading(false);
     }
   };
 
@@ -641,33 +676,50 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                       </div>
                     </div>
 
-                    {/* AKSI TOMBOL SESUAI STATE MACHINE SRS */}
+                    {/* AKSI TOMBOL PESANAN PENJUAL */}
                     {ord.status_pesanan === 'Menunggu Pembayaran' && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-end' }}>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          style={{ background: '#0284c7' }}
-                          onClick={() => handleProcessOrder(ord.id)}
-                          title="Langsung proses pesanan dan catat pembayaran lunas"
-                        >
-                          Mulai Proses Pesanan
-                        </button>
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>
-                          (Pembayaran akan otomatis diverifikasi)
-                        </span>
-                      </div>
+                      <span style={{
+                        fontSize: '12px',
+                        color: '#92400e',
+                        fontWeight: '700',
+                        background: '#fef3c7',
+                        padding: '6px 12px',
+                        borderRadius: '9999px',
+                      }}>
+                        Menunggu Pembeli Membayar
+                      </span>
                     )}
 
                     {ord.status_pesanan === 'Dibayar' && (
-                      <button
-                        type="button"
-                        className="btn btn-primary"
-                        style={{ background: '#10b981', fontWeight: '700' }}
-                        onClick={() => handleProcessOrder(ord.id)}
-                      >
-                        Mulai Proses Pesanan (Siapkan Pangan)
-                      </button>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRejectingOrder(ord);
+                            setRejectReason('');
+                          }}
+                          style={{
+                            padding: '8px 16px',
+                            borderRadius: '9999px',
+                            border: '1px solid #fecaca',
+                            background: '#fef2f2',
+                            color: '#b91c1c',
+                            fontSize: '13px',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Tolak Pesanan
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          style={{ fontWeight: '700' }}
+                          onClick={() => handleProcessOrder(ord.id)}
+                        >
+                          Terima &amp; Proses Pesanan
+                        </button>
+                      </div>
                     )}
 
                     {ord.status_pesanan === 'Diproses' && (
@@ -676,10 +728,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                         className="btn btn-warning"
                         onClick={() => {
                           setShippingOrder(ord);
-                          setNomorResi('RESI-' + Math.floor(100000 + Math.random() * 900000));
+                          generateShippingDetails(kurir);
                         }}
                       >
-                        Kirim Pesanan (Input Resi & Kurir)
+                        Kirim Pesanan
                       </button>
                     )}
 
@@ -1068,7 +1120,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                 <label className="form-label">Pilih Kurir / Armada</label>
                 <WiseSelect
                   value={kurir}
-                  onChange={(val) => setKurir(val)}
+                  onChange={(val) => {
+                    setKurir(val);
+                    generateShippingDetails(val);
+                  }}
                   options={[
                     { value: 'J&T Express', label: 'J&T Express' },
                     { value: 'SiCepat', label: 'SiCepat' },
@@ -1078,25 +1133,24 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Nomor Resi / Bukti Pengiriman</label>
+                <label className="form-label">Nomor Resi Pengiriman (Otomatis)</label>
                 <input
                   type="text"
-                  required
+                  readOnly
                   className="form-control"
+                  style={{ background: '#F8FAF8', fontWeight: 700, color: 'var(--wise-surface-forest)', cursor: 'default' }}
                   value={nomorResi}
-                  onChange={(e) => setNomorResi(e.target.value)}
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">Estimasi Waktu Tiba (Hari)</label>
+                <label className="form-label">Estimasi Waktu Tiba (Otomatis)</label>
                 <input
-                  type="number"
-                  min="1"
-                  max="14"
+                  type="text"
+                  readOnly
                   className="form-control"
-                  value={estimasiHari}
-                  onChange={(e) => setEstimasiHari(e.target.value)}
+                  style={{ background: '#F8FAF8', fontWeight: 700, color: 'var(--wise-text-primary)', cursor: 'default' }}
+                  value={`${estimasiHari} Hari`}
                 />
               </div>
 
@@ -1106,6 +1160,55 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={shippingLoading}>
                   {shippingLoading ? 'Mengirim...' : 'Konfirmasi Pengiriman'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Tolak Pesanan */}
+      {rejectingOrder && (
+        <div className="modal-overlay" onClick={() => setRejectingOrder(null)}>
+          <div className="modal-content" style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">Tolak Pesanan</h3>
+              <button type="button" className="modal-close" onClick={() => setRejectingOrder(null)}>&times;</button>
+            </div>
+            <p style={{ fontSize: '13.5px', color: 'var(--wise-text-secondary)', marginBottom: '14px', lineHeight: 1.5 }}>
+              Pesanan <strong>{rejectingOrder.nomor_pesanan}</strong> ({rejectingOrder.product?.nama_produk}) akan dibatalkan, stok dikembalikan, dan dana pembeli dikembalikan.
+            </p>
+            <form onSubmit={handleRejectOrder}>
+              <div className="form-group">
+                <label className="form-label">Alasan Penolakan</label>
+                <textarea
+                  required
+                  className="form-control"
+                  rows="2"
+                  placeholder="Contoh: Stok sedang kosong / kondisi panen tidak memenuhi kualitas"
+                  value={rejectReason}
+                  onChange={(e) => setRejectReason(e.target.value)}
+                ></textarea>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setRejectingOrder(null)}>
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={rejectLoading}
+                  style={{
+                    padding: '10px 20px',
+                    borderRadius: '9999px',
+                    border: 'none',
+                    background: '#dc2626',
+                    color: '#ffffff',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {rejectLoading ? 'Menolak...' : 'Konfirmasi Tolak Pesanan'}
                 </button>
               </div>
             </form>

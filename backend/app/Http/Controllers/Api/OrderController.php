@@ -222,7 +222,7 @@ class OrderController extends Controller
     }
 
     /**
-     * Penjual: Proses Pesanan ('Dibayar' / 'Menunggu Pembayaran' -> 'Diproses')
+     * Penjual: Terima & Proses Pesanan (Hanya untuk status 'Dibayar' -> 'Diproses')
      */
     public function processOrder(Request $request, $id)
     {
@@ -233,19 +233,11 @@ class OrderController extends Controller
             return response()->json(['message' => 'Pesanan tidak ditemukan.'], 404);
         }
 
-        if (!in_array($order->status_pesanan, ['Dibayar', 'Menunggu Pembayaran'])) {
+        if ($order->status_pesanan !== 'Dibayar') {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Pesanan dengan status "' . $order->status_pesanan . '" tidak dapat diproses lagi.',
+                'message' => 'Pesanan hanya dapat diproses setelah pembayaran lunas (status Dibayar).',
             ], 400);
-        }
-
-        // Jika masih berstatus Menunggu Pembayaran, konfirmasi pembayaran otomatis (Escrow Hold)
-        if ($order->status_pesanan === 'Menunggu Pembayaran' && $order->payment) {
-            $order->payment->status_pembayaran = 'Berhasil';
-            $order->payment->status_dana = 'Ditahan';
-            $order->payment->tanggal_pembayaran = now();
-            $order->payment->save();
         }
 
         $order->status_pesanan = 'Diproses';
@@ -253,9 +245,55 @@ class OrderController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Pesanan berhasil diproses! Penjual kini sedang menyiapkan dan mengemas bahan pangan.',
+            'message' => 'Pesanan diterima dan sedang diproses! Silakan siapkan & kemas bahan pangan.',
             'data' => $order->fresh(['product', 'buyer', 'payment']),
         ]);
+    }
+
+    /**
+     * Penjual: Tolak Pesanan ('Dibayar' / 'Diproses' -> 'Dibatalkan')
+     */
+    public function rejectOrder(Request $request, $id)
+    {
+        $user = $request->user();
+        $order = Order::with('payment')->where('penjual_id', $user->id)->find($id);
+
+        if (!$order) {
+            return response()->json(['message' => 'Pesanan tidak ditemukan.'], 404);
+        }
+
+        if (!in_array($order->status_pesanan, ['Dibayar', 'Diproses'])) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pesanan dengan status "' . $order->status_pesanan . '" tidak dapat ditolak.',
+            ], 400);
+        }
+
+        return DB::transaction(function () use ($order, $request) {
+            $order->status_pesanan = 'Dibatalkan';
+            $order->alasan_batal = $request->input('alasan', 'Ditolak oleh penjual (stok/operasional)');
+            $order->save();
+
+            // Kembalikan stok produk
+            $product = Product::find($order->produk_id);
+            if ($product) {
+                $product->stok += $order->kuantitas;
+                $product->save();
+            }
+
+            // Kembalikan / batalkan status dana pembayaran
+            if ($order->payment) {
+                $order->payment->status_pembayaran = 'Gagal';
+                $order->payment->status_dana = 'Dikembalikan';
+                $order->payment->save();
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Pesanan berhasil ditolak. Stok dikembalikan dan dana pembeli dikembalikan.',
+                'data' => $order->fresh(['product', 'buyer', 'payment']),
+            ]);
+        });
     }
 
     /**

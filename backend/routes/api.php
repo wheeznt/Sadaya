@@ -16,13 +16,16 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Public Authentication Routes (UC-01, UC-02)
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/auth/social', [AuthController::class, 'socialAuth']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/auth/social', [AuthController::class, 'socialAuth'])->middleware('throttle:social');
 
 // Public Product Catalog Routes (UC-03, UC-04, UC-05)
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{id}', [ProductController::class, 'show']);
+
+// Public: fitur yang tersedia di environment ini
+Route::get('/features', [AuthController::class, 'features']);
 
 // Protected Routes (Harus Login)
 Route::middleware('auth:sanctum')->group(function () {
@@ -48,6 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Penjual: Order Processing & Shipping & Payout Withdrawal
     Route::get('/seller/orders', [OrderController::class, 'sellerOrders']);
     Route::post('/seller/orders/{id}/process', [OrderController::class, 'processOrder']);
+    Route::post('/seller/orders/{id}/reject', [OrderController::class, 'rejectOrder']);
     Route::post('/seller/orders/{id}/ship', [OrderController::class, 'shipOrder']);
     Route::post('/seller/orders/{id}/withdraw', [OrderController::class, 'withdrawFunds']);
     Route::post('/seller/payouts/withdraw-all', [OrderController::class, 'withdrawAllFunds']);
