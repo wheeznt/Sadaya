@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\SupabaseStorageService;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -18,6 +19,9 @@ class ProductController extends Controller
         $userLat = $request->query('lat');
         $userLng = $request->query('lng');
         $maxRadius = $request->query('radius'); // in KM (optional)
+        $sort = $request->query('sort', 'terdekat'); // terdekat | termurah | termahal | terbaru
+        $perPage = $request->query('per_page');
+        $page = max(1, (int) $request->query('page', 1));
 
         // Query produk aktif yang penjualnya terverifikasi dan aktif
         $query = Product::with(['seller' => function ($q) {
@@ -67,23 +71,52 @@ class ProductController extends Controller
             return $productArray;
         });
 
-        // Urutkan berdasarkan jarak jika koordinat aktif
-        if ($hasCoordinates) {
+        // Filter radius jika diatur
+        if ($hasCoordinates && $maxRadius && is_numeric($maxRadius)) {
+            $productsWithDistance = $productsWithDistance->filter(function ($item) use ($maxRadius) {
+                return $item['jarak_km'] !== null && $item['jarak_km'] <= (float)$maxRadius;
+            })->values();
+        }
+
+        // Pengurutan (Sorting): terdekat | termurah | termahal | terbaru
+        if ($sort === 'termurah') {
+            $productsWithDistance = $productsWithDistance->sortBy(fn ($item) => (float) ($item['harga'] ?? 0))->values();
+        } elseif ($sort === 'termahal') {
+            $productsWithDistance = $productsWithDistance->sortByDesc(fn ($item) => (float) ($item['harga'] ?? 0))->values();
+        } elseif ($sort === 'terbaru') {
+            $productsWithDistance = $productsWithDistance->sortByDesc(fn ($item) => $item['created_at'] ?? $item['id'])->values();
+        } elseif ($hasCoordinates) {
             $productsWithDistance = $productsWithDistance->sortBy(function ($item) {
                 return $item['jarak_km'] ?? 999999;
             })->values();
+        }
 
-            // Filter radius jika diatur
-            if ($maxRadius && is_numeric($maxRadius)) {
-                $productsWithDistance = $productsWithDistance->filter(function ($item) use ($maxRadius) {
-                    return $item['jarak_km'] !== null && $item['jarak_km'] <= (float)$maxRadius;
-                })->values();
-            }
+        $total = $productsWithDistance->count();
+
+        // Pagination opsional (aktif jika per_page diberikan)
+        if ($perPage && is_numeric($perPage) && (int) $perPage > 0) {
+            $perPageInt = min(100, (int) $perPage);
+            $lastPage = max(1, (int) ceil($total / $perPageInt));
+            $currentPage = min($page, $lastPage);
+            $sliced = $productsWithDistance->slice(($currentPage - 1) * $perPageInt, $perPageInt)->values();
+
+            return response()->json([
+                'status' => 'success',
+                'count' => $sliced->count(),
+                'total' => $total,
+                'current_page' => $currentPage,
+                'last_page' => $lastPage,
+                'per_page' => $perPageInt,
+                'data' => $sliced,
+            ]);
         }
 
         return response()->json([
             'status' => 'success',
-            'count' => $productsWithDistance->count(),
+            'count' => $total,
+            'total' => $total,
+            'current_page' => 1,
+            'last_page' => 1,
             'data' => $productsWithDistance,
         ]);
     }
@@ -188,12 +221,14 @@ class ProductController extends Controller
             'Bumbu & Rempah' => 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600&auto=format&fit=crop&q=80',
         ];
 
-        $galeri = !empty($validated['galeri_gambar']) ? array_values($validated['galeri_gambar']) : [];
-        $foto = !empty($validated['foto'])
+        $rawGaleri = !empty($validated['galeri_gambar']) ? array_values($validated['galeri_gambar']) : [];
+        $galeri = SupabaseStorageService::storeImageArray($rawGaleri, 'products');
+        $rawFoto = !empty($validated['foto'])
             ? $validated['foto']
             : (!empty($galeri)
                 ? $galeri[0]
                 : ($fotoDefault[$validated['kategori']] ?? 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=80'));
+        $foto = SupabaseStorageService::storeImage($rawFoto, 'products') ?? $rawFoto;
 
         $product = Product::create([
             'penjual_id' => $user->id,
@@ -243,7 +278,12 @@ class ProductController extends Controller
             'status_aktif' => 'nullable|boolean',
         ]);
 
-        if (!empty($validated['galeri_gambar']) && empty($validated['foto'])) {
+        if (!empty($validated['galeri_gambar'])) {
+            $validated['galeri_gambar'] = SupabaseStorageService::storeImageArray(array_values($validated['galeri_gambar']), 'products');
+        }
+        if (!empty($validated['foto'])) {
+            $validated['foto'] = SupabaseStorageService::storeImage($validated['foto'], 'products');
+        } elseif (!empty($validated['galeri_gambar'])) {
             $validated['foto'] = $validated['galeri_gambar'][0];
         }
 

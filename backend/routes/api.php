@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('/auth/social', [AuthController::class, 'socialAuth'])->middleware('throttle:social');
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:login');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:login');
 
 // Public Product Catalog Routes (UC-03, UC-04, UC-05)
 Route::get('/products', [ProductController::class, 'index']);
@@ -32,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth & Profile Management
     Route::get('/user', [AuthController::class, 'me']);
     Route::put('/user/profile', [AuthController::class, 'updateProfile']);
+    Route::post('/user/upgrade-seller', [AuthController::class, 'upgradeToSeller']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
     // User Saved Addresses Book

@@ -48,8 +48,13 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
       return;
     }
 
-    if (user.role !== 'pembeli') {
-      setErrorMsg('Hanya akun Pembeli yang dapat melakukan pemesanan.');
+    if (!['pembeli', 'penjual'].includes(user.role)) {
+      setErrorMsg('Hanya akun Pembeli atau Penjual yang dapat melakukan pemesanan.');
+      return;
+    }
+
+    if (product.penjual_id === user.id) {
+      setErrorMsg('Anda tidak dapat membeli produk dari lapak Anda sendiri.');
       return;
     }
 

@@ -78,6 +78,15 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [socialName, setSocialName] = useState('');
   const [socialAuthEnabled, setSocialAuthEnabled] = useState(true);
 
+  // Forgot Password state (2-step)
+  const [forgotMode, setForgotMode] = useState(false);
+  const [forgotStep, setForgotStep] = useState(1); // 1 = input email, 2 = input OTP + new password
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [resetToken, setResetToken] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [newPasswordConfirm, setNewPasswordConfirm] = useState('');
+  const [demoResetCode, setDemoResetCode] = useState('');
+
   // Form states
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -120,6 +129,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
     setSocialProvider(null);
     setSocialEmail('');
     setSocialName('');
+    setForgotMode(false);
+    setForgotStep(1);
+    setForgotEmail('');
+    setResetToken('');
+    setNewPassword('');
+    setNewPasswordConfirm('');
+    setDemoResetCode('');
   };
 
   useEffect(() => {
@@ -298,6 +314,56 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
     setSocialName('');
   };
 
+  const handleForgotRequest = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+    setLoading(true);
+    try {
+      const res = await api.post('/forgot-password', { email: forgotEmail });
+      setSuccessMsg(res.data.message || 'Kode reset 6 digit berhasil dibuat.');
+      if (res.data.reset_code) {
+        setDemoResetCode(res.data.reset_code);
+        setResetToken(res.data.reset_code);
+      }
+      setForgotStep(2);
+    } catch (err) {
+      setErrorMsg(err.response?.data?.message || 'Gagal memproses permintaan reset kata sandi.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+    if (newPassword !== newPasswordConfirm) {
+      setErrorMsg('Konfirmasi kata sandi baru tidak cocok.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await api.post('/reset-password', {
+        email: forgotEmail,
+        token: resetToken.trim(),
+        password: newPassword,
+        password_confirmation: newPasswordConfirm,
+      });
+      setForgotMode(false);
+      setForgotStep(1);
+      setIsLoginTab(true);
+      setEmail(forgotEmail);
+      setPassword('');
+      setDemoResetCode('');
+      setSuccessMsg(res.data.message || 'Kata sandi berhasil diperbarui! Silakan login.');
+    } catch (err) {
+      setErrorMsg(err.response?.data?.message || 'Gagal mengatur ulang kata sandi.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const providerLabel = socialProvider === 'google' ? 'Google' : socialProvider === 'apple' ? 'Apple' : 'Facebook';
 
   return (
@@ -305,16 +371,18 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3 className="modal-title">
-            {socialProvider
-              ? `Lanjutkan dengan ${providerLabel}`
-              : isLoginTab
-                ? (role === 'penjual' ? 'Masuk Sebagai Penjual' : 'Masuk ke Akun Anda')
-                : (role === 'penjual' ? 'Daftar Sebagai Penjual' : 'Registrasi Akun Baru')}
+            {forgotMode
+              ? 'Atur Ulang Kata Sandi'
+              : socialProvider
+                ? `Lanjutkan dengan ${providerLabel}`
+                : isLoginTab
+                  ? (role === 'penjual' ? 'Masuk Sebagai Penjual' : 'Masuk ke Akun Anda')
+                  : (role === 'penjual' ? 'Daftar Sebagai Penjual' : 'Registrasi Akun Baru')}
           </h3>
           <button className="modal-close" onClick={handleClose}>&times;</button>
         </div>
 
-        {!socialProvider && (
+        {!socialProvider && !forgotMode && (
           <div className="tabs-header" style={{ marginBottom: '16px' }}>
             <button
               type="button"
@@ -345,7 +413,90 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
           </div>
         )}
 
-        {socialProvider ? (
+        {forgotMode ? (
+          forgotStep === 1 ? (
+            <form onSubmit={handleForgotRequest}>
+              <p style={{ fontSize: '13.5px', color: 'var(--wise-text-secondary)', marginBottom: '16px', lineHeight: 1.55 }}>
+                Masukkan alamat email akun Sadaya Anda untuk mendapatkan kode verifikasi 6 digit guna mengatur ulang kata sandi.
+              </p>
+              <div className="form-group">
+                <label className="form-label">Email Terdaftar</label>
+                <input
+                  type="email"
+                  required
+                  className="form-control"
+                  placeholder="nama@email.com"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '6px' }} disabled={loading}>
+                {loading ? 'Memproses...' : 'Kirim Kode Reset'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setForgotMode(false); setErrorMsg(''); setSuccessMsg(''); }}
+                style={{ width: '100%', marginTop: '10px', background: 'transparent', border: 'none', color: 'var(--wise-text-secondary)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              >
+                ← Kembali ke Halaman Masuk
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleResetPassword}>
+              {demoResetCode && (
+                <div style={{ background: '#F4FAF0', border: '1px solid rgba(22,51,0,0.18)', borderRadius: '12px', padding: '12px 14px', marginBottom: '14px', fontSize: '13px', color: '#163300' }}>
+                  Kode verifikasi Anda: <strong style={{ fontSize: '16px', letterSpacing: '0.12em' }}>{demoResetCode}</strong>
+                </div>
+              )}
+              <div className="form-group">
+                <label className="form-label">Kode Verifikasi (6 Digit)</label>
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  className="form-control"
+                  placeholder="Masukkan 6 digit kode"
+                  value={resetToken}
+                  onChange={(e) => setResetToken(e.target.value)}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Kata Sandi Baru</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  className="form-control"
+                  placeholder="Minimal 6 karakter"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Konfirmasi Kata Sandi Baru</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  className="form-control"
+                  placeholder="Ulangi kata sandi baru"
+                  value={newPasswordConfirm}
+                  onChange={(e) => setNewPasswordConfirm(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '6px' }} disabled={loading}>
+                {loading ? 'Menyimpan...' : 'Simpan Kata Sandi Baru'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { setForgotStep(1); setErrorMsg(''); setSuccessMsg(''); }}
+                style={{ width: '100%', marginTop: '10px', background: 'transparent', border: 'none', color: 'var(--wise-text-secondary)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              >
+                ← Ganti Email
+              </button>
+            </form>
+          )
+        ) : socialProvider ? (
           /* OAUTH PROVIDER CONTINUE FORM */
           <form onSubmit={handleSocialSubmit}>
             <div style={{
@@ -464,7 +615,31 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                 </div>
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '10px', marginTop: '-4px' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForgotMode(true);
+                    setForgotStep(1);
+                    setForgotEmail(email || '');
+                    setErrorMsg('');
+                    setSuccessMsg('');
+                  }}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--wise-accent-positive)',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  Lupa Kata Sandi?
+                </button>
+              </div>
+
+              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '4px' }} disabled={loading}>
                 {loading ? 'Sedang Memeriksa...' : 'Masuk Sekarang'}
               </button>
             </form>

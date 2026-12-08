@@ -5,8 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\UserAddress;
+use App\Services\SupabaseStorageService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -247,7 +251,9 @@ class AuthController extends Controller
         ];
 
         if (array_key_exists('profile_picture', $validated)) {
-            $updateData['profile_picture'] = $validated['profile_picture'];
+            $updateData['profile_picture'] = $validated['profile_picture']
+                ? SupabaseStorageService::storeImage($validated['profile_picture'], 'avatars')
+                : null;
         }
 
         if ($user->role === 'penjual') {
@@ -267,6 +273,168 @@ class AuthController extends Controller
             'status' => 'success',
             'message' => 'Profil dan data akun berhasil diperbarui.',
             'user' => $user->fresh('addresses'),
+        ]);
+    }
+
+    /**
+     * Upgrade akun Pembeli menjadi Penjual (Buka Lapak dengan 1 akun yang sama)
+     */
+    public function upgradeToSeller(Request $request)
+    {
+        $user = $request->user();
+
+        if ($user->role === 'penjual') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Akun Anda sudah terdaftar sebagai penjual.',
+            ], 400);
+        }
+
+        if ($user->role === 'admin') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Akun admin tidak dapat diubah menjadi akun penjual.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'nama_toko' => 'required|string|max:255',
+            'alamat_toko' => 'required|string',
+            'nama_bank' => 'required|string|max:50',
+            'nomor_rekening' => 'required|string|max:50',
+        ]);
+
+        $user->update([
+            'role' => 'penjual',
+            'status_verifikasi' => 'Menunggu',
+            'nama_toko' => $validated['nama_toko'],
+            'alamat_toko' => $validated['alamat_toko'],
+            'nama_bank' => $validated['nama_bank'],
+            'nomor_rekening' => $validated['nomor_rekening'],
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Lapak berhasil didaftarkan! Akun Anda kini berstatus Menunggu Verifikasi Admin dan Anda tetap dapat berbelanja seperti biasa.',
+            'user' => $user->fresh('addresses'),
+        ]);
+    }
+
+    /**
+     * Lupa Kata Sandi — Langkah 1: Minta kode reset 6 digit
+     */
+    public function forgotPassword(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $user = User::where('email', $email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Email tersebut belum terdaftar di Sadaya.',
+            ], 404);
+        }
+
+        if ($user->status_akun === 'Diblokir') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Akun Anda sedang diblokir. Hubungi Admin Sadaya untuk bantuan.',
+            ], 403);
+        }
+
+        $code = (string) random_int(100000, 999999);
+
+        DB::table('password_reset_tokens')->updateOrInsert(
+            ['email' => $email],
+            [
+                'token' => Hash::make($code),
+                'created_at' => now(),
+            ]
+        );
+
+        $mailer = config('mail.default');
+        $sentViaEmail = false;
+
+        if (!in_array($mailer, ['log', 'array', null, ''], true)) {
+            try {
+                Mail::raw(
+                    "Halo {$user->name},\n\nKode reset kata sandi akun Sadaya Anda adalah: {$code}\nKode ini berlaku selama 15 menit.\n\nAbaikan email ini jika Anda tidak meminta reset kata sandi.",
+                    function ($msg) use ($email) {
+                        $msg->to($email)->subject('Kode Reset Kata Sandi Sadaya');
+                    }
+                );
+                $sentViaEmail = true;
+            } catch (\Throwable $e) {
+                $sentViaEmail = false;
+            }
+        }
+
+        $payload = [
+            'status' => 'success',
+            'message' => $sentViaEmail
+                ? 'Kode reset 6 digit telah dikirim ke email Anda. Berlaku 15 menit.'
+                : 'Kode reset 6 digit berhasil dibuat (berlaku 15 menit). Masukkan kode di bawah untuk mengatur ulang kata sandi.',
+            'sent_via_email' => $sentViaEmail,
+        ];
+
+        // Jika server belum memakai SMTP eksternal, tampilkan kode agar fitur reset tetap bisa dipakai langsung
+        if (!$sentViaEmail) {
+            $payload['reset_code'] = $code;
+        }
+
+        return response()->json($payload);
+    }
+
+    /**
+     * Lupa Kata Sandi — Langkah 2: Verifikasi kode 6 digit & simpan password baru
+     */
+    public function resetPassword(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'token' => 'required|string|size:6',
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $record = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        if (!$record || !Hash::check($validated['token'], $record->token)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kode verifikasi reset tidak valid atau salah.',
+            ], 422);
+        }
+
+        if (Carbon::parse($record->created_at)->addMinutes(15)->isPast()) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kode verifikasi sudah kedaluwarsa (lebih dari 15 menit). Silakan minta kode baru.',
+            ], 422);
+        }
+
+        $user = User::where('email', $email)->first();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Akun tidak ditemukan.',
+            ], 404);
+        }
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+        $user->tokens()->delete();
+
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Kata sandi berhasil diperbarui! Silakan masuk menggunakan kata sandi baru Anda.',
         ]);
     }
 

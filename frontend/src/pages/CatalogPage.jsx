@@ -10,6 +10,17 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
   const [keyword, setKeyword] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [radiusFilter, setRadiusFilter] = useState(''); // Empty = all distance
+  const [sortBy, setSortBy] = useState('terdekat');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pagination, setPagination] = useState({ total: 0, current_page: 1, last_page: 1 });
+  const PER_PAGE = 12;
+
+  const sortLabels = {
+    terdekat: 'jarak terdekat',
+    termurah: 'harga termurah',
+    termahal: 'harga termahal',
+    terbaru: 'produk terbaru',
+  };
 
   const categories = [
     'Semua',
@@ -20,10 +31,14 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
     'Bumbu & Rempah',
   ];
 
-  const fetchProducts = async () => {
+  const fetchProducts = async (targetPage = currentPage) => {
     setLoading(true);
     try {
-      const params = {};
+      const params = {
+        sort: sortBy,
+        page: targetPage,
+        per_page: PER_PAGE,
+      };
       if (keyword.trim()) params.keyword = keyword.trim();
       if (selectedCategory !== 'Semua') params.category = selectedCategory;
       if (currentLocation.lat && currentLocation.lng) {
@@ -36,6 +51,11 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
 
       const res = await api.get('/products', { params });
       setProducts(res.data.data || []);
+      setPagination({
+        total: res.data.total ?? (res.data.data || []).length,
+        current_page: res.data.current_page ?? 1,
+        last_page: res.data.last_page ?? 1,
+      });
     } catch (err) {
       console.error('Error fetching products:', err);
     } finally {
@@ -44,12 +64,21 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
   };
 
   useEffect(() => {
-    fetchProducts();
-  }, [selectedCategory, radiusFilter, currentLocation]);
+    setCurrentPage(1);
+    fetchProducts(1);
+  }, [selectedCategory, radiusFilter, sortBy, currentLocation]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    fetchProducts();
+    setCurrentPage(1);
+    fetchProducts(1);
+  };
+
+  const handlePageChange = (nextPage) => {
+    if (nextPage < 1 || nextPage > pagination.last_page || nextPage === currentPage) return;
+    setCurrentPage(nextPage);
+    fetchProducts(nextPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -134,6 +163,20 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             />
           </div>
 
+          <div className="catalog-filter-radius">
+            <WiseSelect
+              value={sortBy}
+              onChange={(val) => setSortBy(val)}
+              title="Urutkan Produk"
+              menuMinWidth="210px"
+              options={[
+                { value: 'terdekat', label: 'Urutkan: Terdekat' },
+                { value: 'termurah', label: 'Harga: Termurah' },
+                { value: 'termahal', label: 'Harga: Termahal' },
+                { value: 'terbaru', label: 'Produk: Terbaru' },
+              ]}
+            />
+          </div>
           <button type="submit" className="btn btn-primary catalog-filter-submit" style={{ height: '42px', padding: '0 24px' }}>
             Cari Produk
           </button>
@@ -176,17 +219,22 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={() => { setKeyword(''); setSelectedCategory('Semua'); setRadiusFilter(''); }}
+            onClick={() => { setKeyword(''); setSelectedCategory('Semua'); setRadiusFilter(''); setSortBy('terdekat'); setCurrentPage(1); }}
           >
             Reset Pencarian
           </button>
         </div>
       ) : (
         <>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
             <span style={{ fontSize: '13.5px', color: '#475569', fontWeight: '600' }}>
-              Menampilkan {products.length} produk pangan lokal (diurutkan berdasarkan jarak terdekat)
+              Menampilkan {products.length} dari {pagination.total} produk pangan lokal (diurutkan berdasarkan {sortLabels[sortBy] || 'jarak terdekat'})
             </span>
+            {pagination.last_page > 1 && (
+              <span style={{ fontSize: '12.5px', color: '#64748b', fontWeight: '600' }}>
+                Halaman {pagination.current_page} dari {pagination.last_page}
+              </span>
+            )}
           </div>
 
           <div className="grid-products">
@@ -198,6 +246,58 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
               />
             ))}
           </div>
+
+          {pagination.last_page > 1 && (
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '10px',
+              marginTop: '32px',
+              flexWrap: 'wrap',
+            }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={pagination.current_page <= 1}
+                onClick={() => handlePageChange(pagination.current_page - 1)}
+                style={{ opacity: pagination.current_page <= 1 ? 0.45 : 1 }}
+              >
+                ← Sebelumnya
+              </button>
+
+              {Array.from({ length: pagination.last_page }, (_, idx) => idx + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  type="button"
+                  onClick={() => handlePageChange(pageNum)}
+                  style={{
+                    minWidth: '38px',
+                    height: '38px',
+                    borderRadius: '9999px',
+                    border: pageNum === pagination.current_page ? 'none' : '1px solid var(--wise-border-hairline)',
+                    background: pageNum === pagination.current_page ? 'var(--wise-surface-forest)' : '#FFFFFF',
+                    color: pageNum === pagination.current_page ? 'var(--wise-accent-lime)' : 'var(--wise-text-primary)',
+                    fontWeight: 800,
+                    fontSize: '13px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {pageNum}
+                </button>
+              ))}
+
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={pagination.current_page >= pagination.last_page}
+                onClick={() => handlePageChange(pagination.current_page + 1)}
+                style={{ opacity: pagination.current_page >= pagination.last_page ? 0.45 : 1 }}
+              >
+                Berikutnya →
+              </button>
+            </div>
+          )}
         </>
       )}
     </div>

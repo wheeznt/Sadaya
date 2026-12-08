@@ -20,10 +20,10 @@ class OrderController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role !== 'pembeli') {
+        if (!in_array($user->role, ['pembeli', 'penjual'], true)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Hanya akun pembeli yang dapat membuat pesanan.',
+                'message' => 'Hanya akun pembeli atau penjual yang dapat membuat pesanan.',
             ], 403);
         }
 
@@ -43,6 +43,13 @@ class OrderController extends Controller
                     'status' => 'error',
                     'message' => 'Produk tidak tersedia lagi.',
                 ], 400);
+            }
+
+            if ($product->penjual_id === $user->id) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Anda tidak dapat membeli produk dari lapak Anda sendiri.',
+                ], 422);
             }
 
             // UC-07: Validasi batas minimum pembelian
