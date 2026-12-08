@@ -53,6 +53,14 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #FFFFFF;
@@ -62,11 +70,11 @@ body {
 }
 
 /* ========================================================
-   SADAYA CUSTOM SCROLLBAR (Meadow Lime & Deep Forest Pill)
+   SADAYA CUSTOM SCROLLBAR (Calm Botanical Sage Pill)
 ======================================================== */
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 9px;
+  width: 9px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-button {
@@ -76,36 +84,36 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F8F1;
-  border-left: 1px solid rgba(22, 51, 0, 0.08);
+  background: #F8FAF7;
+  border-left: 1px solid rgba(22, 51, 0, 0.05);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #9FE870 0%, #3E8E2E 52%, #163300 100%);
+  background: #B8CCB4;
   border-radius: 9999px;
-  border: 2.5px solid #F4F8F1;
+  border: 2px solid #F8FAF7;
   min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #8AE055 0%, #246818 48%, #0E2200 100%);
-  border-width: 2px;
+  background: #8FAE89;
+  border: 2px solid #F8FAF7;
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: #163300;
-  border-width: 2px;
+  background: #6D8F67;
+  border: 2px solid #F8FAF7;
 }
 
 ::-webkit-scrollbar-corner {
-  background: #F4F8F1;
+  background: #F8FAF7;
 }
 
 /* Fallback khusus Firefox (agar Chrome/Edge tetap memakai ::-webkit-scrollbar) */
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #246818 #F4F8F1;
+    scrollbar-color: #B8CCB4 #F8FAF7;
   }
 }
 

@@ -164,6 +164,10 @@ export default function LandingPage({
 
               <a
                 href="#cara-kerja"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('cara-kerja')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
                 className="wise-btn-glass"
                 style={{
                   height: '56px',
@@ -475,6 +479,10 @@ export default function LandingPage({
             </div>
             <a
               href="#cara-kerja"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('cara-kerja')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               className="wise-btn-glass"
               style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
             >
