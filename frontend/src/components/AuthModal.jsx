@@ -480,7 +480,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
               <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+            <div className="responsive-grid-3" style={{ gap: '10px' }}>
               <button
                 type="button"
                 className="wise-btn-glass"
@@ -654,7 +654,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   Alamat Pengiriman Utama
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
+                <div className="responsive-grid-2" style={{ gap: '10px', marginBottom: '10px' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">Label Alamat</label>
                     <input
@@ -680,7 +680,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
+                <div className="responsive-grid-2" style={{ gap: '10px', marginBottom: '10px' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
                     <label className="form-label">Kota / Kabupaten</label>
                     <SearchableSelect
@@ -753,7 +753,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                     />
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div className="responsive-grid-2" style={{ gap: '10px' }}>
                     <div className="form-group">
                       <label className="form-label">Nama Bank</label>
                       <WiseSelect
@@ -800,7 +800,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
               <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '16px' }}>
+            <div className="responsive-grid-3" style={{ gap: '10px', marginBottom: '16px' }}>
               <button
                 type="button"
                 className="wise-btn-glass"

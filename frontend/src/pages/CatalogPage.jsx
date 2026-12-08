@@ -119,7 +119,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             />
           </div>
 
-          <div style={{ width: '215px' }}>
+          <div className="catalog-filter-radius">
             <WiseSelect
               value={radiusFilter}
               onChange={(val) => setRadiusFilter(val)}
@@ -134,7 +134,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary" style={{ height: '42px', padding: '0 24px' }}>
+          <button type="submit" className="btn btn-primary catalog-filter-submit" style={{ height: '42px', padding: '0 24px' }}>
             Cari Produk
           </button>
         </form>

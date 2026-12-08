@@ -90,7 +90,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
           <button className="modal-close" onClick={onClose}>&times;</button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '210px 1fr', gap: '18px', marginBottom: '16px', alignItems: 'start' }}>
+        <div className="product-detail-layout" style={{ marginBottom: '16px' }}>
           <div>
             <div style={{ position: 'relative', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--wise-border-hairline)', background: '#f8fafc' }}>
               <img
@@ -243,7 +243,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
               Atur Kuantitas & Validasi Pembelian
             </h5>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+            <div className="responsive-grid-2" style={{ gap: '12px', marginBottom: '12px' }}>
               <div>
                 <label className="form-label">Jumlah Pembelian</label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

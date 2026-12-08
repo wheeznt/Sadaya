@@ -206,7 +206,7 @@ export default function LandingPage({
           {/* Hero Value Metric Pillars (Wise flat data panels) */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
             gap: '16px',
             marginBottom: '44px',
           }}>
@@ -323,7 +323,7 @@ export default function LandingPage({
           {/* 3-Up Icon+Text Row on Lime */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
             gap: '24px',
             marginTop: '36px',
             paddingTop: '28px',
@@ -407,7 +407,7 @@ export default function LandingPage({
         {/* 3 Equal Feature Cards in a Row (30px radius, hairline border) */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '30px',
         }}>
 
@@ -531,7 +531,7 @@ export default function LandingPage({
           maxWidth: '1440px',
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
           gap: '56px',
           alignItems: 'center',
         }}>
@@ -730,7 +730,7 @@ export default function LandingPage({
           borderRadius: '0px',
           padding: '40px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '40px',
           alignItems: 'center',
         }}>
@@ -927,7 +927,7 @@ export default function LandingPage({
           {/* Testimonial Cards Row (0px radius, hairline border, signaling edge peek) */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '24px',
           }}>
             {testimonials.map((t, idx) => (
@@ -1015,7 +1015,7 @@ export default function LandingPage({
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '24px',
         }}>
           {/* Role 1: Pembeli */}
@@ -1115,7 +1115,7 @@ export default function LandingPage({
             marginBottom: '44px',
           }}>
             {/* Left: Wordmark & Deskripsi */}
-            <div style={{ flex: '1 1 340px', maxWidth: '480px' }}>
+            <div style={{ flex: '1 1 260px', maxWidth: '480px', width: '100%' }}>
               <img
                 src={sadayaLogo}
                 alt="Sadaya — Sadayana ayaa..!!"
@@ -1145,7 +1145,7 @@ export default function LandingPage({
             </div>
 
             {/* Right: Tim Pengembang */}
-            <div style={{ minWidth: '280px', maxWidth: '520px', flex: '1 1 300px' }}>
+            <div style={{ minWidth: 0, maxWidth: '520px', flex: '1 1 260px', width: '100%' }}>
               <div style={{
                 fontSize: '12px',
                 fontWeight: 800,

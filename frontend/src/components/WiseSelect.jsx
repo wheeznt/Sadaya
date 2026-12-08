@@ -99,6 +99,7 @@ export default function WiseSelect({
             top: 'calc(100% + 6px)',
             left: 0,
             minWidth: menuMinWidth || '100%',
+            maxWidth: 'calc(100vw - 32px)',
             width: menuMinWidth ? 'max-content' : '100%',
             maxWidth: '320px',
             maxHeight: '240px',
