@@ -294,7 +294,12 @@ Universitas Pendidikan Indonesia (2026), mengikuti Software Requirements Specifi
 Seluruh alur transaksi, formula radius Haversine, penahanan dana escrow, dan simulasi
 multi-aktor diturunkan dari batasan dokumen SRS.
 
-<!-- Tambahkan nama anggota kelompok di sini -->
+### Anggota Tim (Kelompok 4)
+
+- Azka Athallah Asadul Usud
+- Najwa Aidatul Karomah
+- Firzah Ghania Fairuza
+- Aurel Arta Ghani
 
 ## Lisensi
 
