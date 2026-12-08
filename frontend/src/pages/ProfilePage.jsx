@@ -43,6 +43,33 @@ export default function ProfilePage({ user, onUserUpdated }) {
   const [addrLoading, setAddrLoading] = useState(false);
   const [addrError, setAddrError] = useState('');
 
+  // Upgrade Pembeli -> Penjual (Buka Lapak dengan 1 akun yang sama)
+  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
+  const [upgradeForm, setUpgradeForm] = useState({
+    nama_toko: '',
+    alamat_toko: user?.alamat || '',
+    nama_bank: 'BCA',
+    nomor_rekening: '',
+  });
+  const [upgradeLoading, setUpgradeLoading] = useState(false);
+  const [upgradeError, setUpgradeError] = useState('');
+
+  const handleUpgradeToSeller = async (e) => {
+    e.preventDefault();
+    setUpgradeError('');
+    setUpgradeLoading(true);
+    try {
+      const res = await api.post('/user/upgrade-seller', upgradeForm);
+      syncUpdatedUser(res.data.user);
+      setIsUpgradeModalOpen(false);
+      setMsg({ type: 'success', text: res.data.message || 'Lapak berhasil didaftarkan!' });
+    } catch (err) {
+      setUpgradeError(err.response?.data?.message || 'Gagal mendaftarkan lapak penjual.');
+    } finally {
+      setUpgradeLoading(false);
+    }
+  };
+
   const fetchAddresses = async () => {
     try {
       const res = await api.get('/user/addresses');
@@ -619,6 +646,133 @@ export default function ProfilePage({ user, onUserUpdated }) {
           </div>
         )}
       </div>
+
+      {/* Fitur Buka Lapak untuk Pembeli (1 Akun Bisa Beli & Jual) */}
+      {user?.role === 'pembeli' && (
+        <div className="card" style={{
+          marginTop: '24px',
+          background: 'linear-gradient(135deg, #F4FAF0 0%, #ECF9F9 100%)',
+          border: '1px solid rgba(22, 51, 0, 0.16)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '16px',
+        }}>
+          <div style={{ flex: '1 1 300px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--wise-accent-positive)', marginBottom: '4px' }}>
+              SATU AKUN UNTUK BELANJA &amp; BERJUALAN
+            </div>
+            <h3 style={{ fontSize: '18px', fontWeight: 900, color: 'var(--wise-text-primary)', marginBottom: '6px' }}>
+              Ingin Menjual Hasil Panen di Sadaya?
+            </h3>
+            <p style={{ fontSize: '13.5px', color: 'var(--wise-text-secondary)', lineHeight: 1.55 }}>
+              Aktifkan lapak penjual langsung menggunakan email yang sama. Anda tetap bisa berbelanja kebutuhan pangan sambil mengelola lapak jualan sendiri.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              setUpgradeForm({
+                nama_toko: '',
+                alamat_toko: user?.alamat || '',
+                nama_bank: 'BCA',
+                nomor_rekening: '',
+              });
+              setUpgradeError('');
+              setIsUpgradeModalOpen(true);
+            }}
+          >
+            + Buka Lapak Penjual
+          </button>
+        </div>
+      )}
+
+      {/* Modal Buka Lapak Penjual */}
+      {isUpgradeModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsUpgradeModalOpen(false)}>
+          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">Buka Lapak Penjual Sadaya</h3>
+              <button type="button" className="modal-close" onClick={() => setIsUpgradeModalOpen(false)}>&times;</button>
+            </div>
+
+            {upgradeError && (
+              <div style={{ background: '#fee2e2', border: '1px solid #f87171', color: '#991b1b', padding: '10px 14px', borderRadius: '10px', fontSize: '13px', marginBottom: '14px' }}>
+                {upgradeError}
+              </div>
+            )}
+
+            <p style={{ fontSize: '13px', color: 'var(--wise-text-secondary)', marginBottom: '16px', lineHeight: 1.5 }}>
+              Lengkapi data lapak Anda. Setelah dikirim, tim Admin Sadaya akan memverifikasi lapak Anda sebelum produk dapat tayang di katalog.
+            </p>
+
+            <form onSubmit={handleUpgradeToSeller}>
+              <div className="form-group">
+                <label className="form-label">Nama Toko / Lapak</label>
+                <input
+                  type="text"
+                  required
+                  className="form-control"
+                  placeholder="Contoh: Kebun Segar Cibiru"
+                  value={upgradeForm.nama_toko}
+                  onChange={(e) => setUpgradeForm((f) => ({ ...f, nama_toko: e.target.value }))}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Alamat Toko / Kebun</label>
+                <textarea
+                  rows="2"
+                  required
+                  className="form-control"
+                  placeholder="Alamat lengkap lokasi panen / pengiriman toko"
+                  value={upgradeForm.alamat_toko}
+                  onChange={(e) => setUpgradeForm((f) => ({ ...f, alamat_toko: e.target.value }))}
+                />
+              </div>
+
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
+                <div className="form-group">
+                  <label className="form-label">Nama Bank Pencairan</label>
+                  <select
+                    className="form-control"
+                    value={upgradeForm.nama_bank}
+                    onChange={(e) => setUpgradeForm((f) => ({ ...f, nama_bank: e.target.value }))}
+                  >
+                    <option value="BCA">BCA</option>
+                    <option value="BRI">BRI</option>
+                    <option value="BNI">BNI</option>
+                    <option value="Mandiri">Bank Mandiri</option>
+                    <option value="BSI">BSI</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Nomor Rekening</label>
+                  <input
+                    type="text"
+                    required
+                    className="form-control"
+                    placeholder="Nomor rekening aktif"
+                    value={upgradeForm.nomor_rekening}
+                    onChange={(e) => setUpgradeForm((f) => ({ ...f, nomor_rekening: e.target.value }))}
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '12px' }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setIsUpgradeModalOpen(false)}>
+                  Batal
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={upgradeLoading}>
+                  {upgradeLoading ? 'Mendaftarkan...' : 'Aktifkan Lapak Penjual'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal Tambah / Edit Alamat */}
       {isAddressModalOpen && (

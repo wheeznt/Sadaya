@@ -1,0 +1,226 @@
+﻿Test Case ID,Test Scenario,Test Steps,Test Data,Expected Result,Actual Result,Pass/Fail
+TC01,Membuka halaman utama (Landing Page) website Sadaya,"1. Buka browser
+2. Akses URL https://sadaya-keren.vercel.app",URL: https://sadaya-keren.vercel.app,"Halaman Landing Page Sadaya tampil lengkap dengan logo, hero section, dan menu navigasi",Halaman Landing Page Sadaya tampil lengkap (HTTP 200 OK),Pass
+TC02,"Mengklik tombol ""Pelajari Cara Kerja"" pada hero section","1. Buka Landing Page
+2. Klik tombol Pelajari Cara Kerja",Tombol: Pelajari Cara Kerja (anchor #cara-kerja),Halaman melakukan smooth scroll menuju bagian Cara Kerja Platform Sadaya,Halaman melakukan smooth scroll ke bagian Cara Kerja Platform (#cara-kerja),Pass
+TC03,Masuk ke halaman Katalog Pangan dari Landing Page tanpa login,"1. Buka Landing Page
+2. Klik menu Katalog Pangan atau tombol Mulai Belanja Pangan",Menu: Katalog Pangan,Masuk ke halaman Katalog Pangan dan menampilkan daftar produk segar,"Masuk ke halaman Katalog Pangan, tampil 22 produk",Pass
+TC04,Membuka modal Masuk / Daftar dari Navbar,"1. Buka website Sadaya
+2. Klik tombol Masuk / Daftar di kanan atas Navbar",Tombol: Masuk / Daftar,Modal autentikasi terbuka dengan tab Masuk (Login) dan Daftar Akun Baru,Modal autentikasi terbuka dengan tab Masuk (Login) dan Daftar Akun Baru,Pass
+TC05,Register sebagai pembeli dengan data lengkap dan benar,"1. Klik Masuk / Daftar
+2. Pilih tab Daftar Akun Baru
+3. Isi nama, email, password, nomor HP, dan alamat
+4. Klik Daftar Sekarang","Nama: Budi Santoso QA
+Email: budi.qa@sadaya.id
+Password: Rahasia123!
+HP: +6281234567890
+Role: pembeli
+Alamat: Rumah, Cibiru, Kota Bandung",Registrasi berhasil dan akun langsung login sebagai pembeli,Registrasi berhasil dan akun login sebagai pembeli,Pass
+TC06,Register sebagai pembeli dengan email dan password yang terbalik (format email salah),"1. Buka tab Daftar Akun Baru
+2. Isi kolom Email dengan teks tanpa format email
+3. Isi kolom Password dengan email
+4. Klik Daftar Sekarang","Email: Rahasia123
+Password: budi.terbalik@sadaya.id
+Role: pembeli",Registrasi gagal dengan pesan validasi format email tidak valid,Registrasi gagal: The email field must be a valid email address.,Pass
+TC07,"Register sebagai pembeli dengan nama, email, dan password kosong","1. Buka tab Daftar Akun Baru
+2. Kosongkan nama, email, dan password
+3. Klik Daftar Sekarang","Nama: (kosong)
+Email: (kosong)
+Password: (kosong)
+Role: pembeli",Registrasi gagal karena field wajib kosong,Registrasi gagal: The name field is required. (and 3 more errors),Pass
+TC08,Register sebagai pembeli dengan password satu huruf (kurang dari minimal karakter),"1. Buka tab Daftar Akun Baru
+2. Isi email valid dan password hanya 1 huruf
+3. Klik Daftar Sekarang","Email: pendek.qa@sadaya.id
+Password: a
+Role: pembeli",Registrasi gagal karena password minimal 6 karakter,Registrasi gagal: The password field must be at least 6 characters.,Pass
+TC09,Register sebagai pembeli menggunakan email yang sudah terdaftar,"1. Buka tab Daftar Akun Baru
+2. Isi email yang sudah terdaftar sebelumnya
+3. Klik Daftar Sekarang","Email: budi.qa@sadaya.id
+Password: Rahasia123!
+Role: pembeli",Registrasi gagal dengan pesan email sudah terdaftar,Registrasi gagal: The email has already been taken.,Pass
+TC10,Register sebagai penjual dengan data akun dan toko lengkap,"1. Klik Daftar Sebagai Penjual
+2. Isi data diri, nama toko, alamat toko, bank, dan nomor rekening
+3. Klik Daftar Sekarang","Nama: Siti Aminah QA
+Email: siti.penjual@sadaya.id
+Role: penjual
+Toko: Kebun Segar Siti QA
+Bank: BCA (1234567890)",Registrasi berhasil dengan status verifikasi awal Menunggu,"Registrasi berhasil, status verifikasi: Menunggu",Pass
+TC11,Register sebagai penjual menggunakan email yang sudah terdaftar di role pembeli,"1. Buka form Daftar Sebagai Penjual
+2. Isi email milik akun pembeli yang sudah terdaftar
+3. Klik Daftar Sekarang","Email: budi.qa@sadaya.id
+Role: penjual",Registrasi gagal karena email sudah terdaftar,Registrasi gagal: The email has already been taken.,Pass
+TC12,Register dengan role tidak valid (mencoba mendaftar sebagai admin),1. Kirim form registrasi dengan memodifikasi nilai role menjadi admin,"Email: hacker.role@sadaya.id
+Password: Rahasia123!
+Role: admin",Registrasi gagal karena role hanya boleh pembeli atau penjual,Registrasi gagal: The selected role is invalid.,Pass
+TC13,Register sebagai penjual tanpa mengisi nama toko dan nomor rekening,"1. Buka form Daftar Sebagai Penjual
+2. Kosongkan nama toko dan nomor rekening
+3. Klik Daftar Sekarang","Email: toko.kosong@sadaya.id
+Role: penjual
+Nama Toko: (kosong)
+No Rekening: (kosong)",Registrasi gagal karena nama toko dan rekening wajib diisi untuk penjual,Registrasi gagal: The nama toko field is required when role is penjual. (and 1 more error),Pass
+TC14,Login sebagai pembeli menggunakan email dan password yang benar,"1. Klik Masuk / Daftar
+2. Isi email dan password pembeli yang benar
+3. Klik Masuk Sekarang","Email: budi.qa@sadaya.id
+Password: Rahasia123!",Login berhasil dan diarahkan ke Beranda Katalog Pembeli,Login berhasil sebagai pembeli,Pass
+TC15,Login menggunakan password yang salah,"1. Klik Masuk / Daftar
+2. Isi email benar dan password salah
+3. Klik Masuk Sekarang","Email: budi.qa@sadaya.id
+Password: PasswordSalah999",Login gagal dengan pesan email atau kata sandi tidak valid,Login gagal: Email atau kata sandi tidak valid.,Pass
+TC16,Login menggunakan email yang belum terdaftar,"1. Klik Masuk / Daftar
+2. Isi email yang tidak terdaftar
+3. Klik Masuk Sekarang","Email: tidakada@sadaya.id
+Password: Rahasia123!",Login gagal dengan pesan email atau kata sandi tidak valid,Login gagal: Email atau kata sandi tidak valid.,Pass
+TC17,Login tanpa memasukkan email dan password (kosong),"1. Klik Masuk / Daftar
+2. Kosongkan kolom email dan password
+3. Klik Masuk Sekarang","Email: (kosong)
+Password: (kosong)",Login gagal dengan pesan validasi field wajib diisi,Login gagal: The email field is required. (and 1 more error),Pass
+TC18,Login sebagai penjual menggunakan kredensial yang benar,"1. Klik Masuk / Daftar
+2. Isi email dan password penjual
+3. Klik Masuk Sekarang","Email: siti.penjual@sadaya.id
+Password: Penjual123!",Login berhasil dan diarahkan ke halaman Kelola Lapak Penjual,Login berhasil sebagai penjual,Pass
+TC19,Login sebagai admin menggunakan kredensial yang benar,"1. Klik Masuk / Daftar
+2. Isi email dan password admin
+3. Klik Masuk Sekarang","Email: admin@sadaya.id
+Password: (password admin)",Login berhasil dan diarahkan ke Admin Panel,Login berhasil sebagai admin,Pass
+TC20,Logout dari akun pengguna dan memastikan sesi berakhir,"1. Dalam kondisi login, klik tombol Keluar di Navbar
+2. Coba akses ulang data profil menggunakan sesi lama",Akun: budi.qa@sadaya.id,Logout berhasil dan token sesi lama tidak dapat digunakan lagi (401),"Logout berhasil, akses dengan token lama ditolak (HTTP 401)",Pass
+TC21,Mencari produk di katalog dengan kata kunci yang tersedia,"1. Buka Katalog Pangan
+2. Ketik 'Beras' di kolom pencarian
+3. Klik Cari Produk",Keyword: Beras,Menampilkan daftar produk beras yang sesuai dengan kata kunci,Menampilkan 5 produk yang cocok dengan kata kunci Beras,Pass
+TC22,Mencari produk dengan kata kunci yang tidak tersedia,"1. Buka Katalog Pangan
+2. Ketik kata kunci yang tidak ada di database
+3. Klik Cari Produk",Keyword: ProdukTidakAdaXYZ999,Menampilkan hasil kosong (Produk tidak ditemukan),Menampilkan 0 produk (Produk tidak ditemukan),Pass
+TC23,Filter produk katalog berdasarkan kategori Sayuran,"1. Buka Katalog Pangan
+2. Klik pill kategori Sayuran",Kategori: Sayuran,Hanya menampilkan produk yang berkategori Sayuran,Menampilkan 4 produk dan seluruhnya berkategori Sayuran,Pass
+TC24,Filter produk berdasarkan radius jarak terdekat (<= 25 km),"1. Atur lokasi pengiriman ke Bandung Timur
+2. Pilih filter jarak Radius <= 25 km
+3. Klik Cari Produk","Lat: -6.931252, Lng: 107.717142
+Radius: 25 km",Hanya menampilkan produk dari penjual dalam radius <= 25 km beserta estimasi jarak,Menampilkan 6 produk terdekat (semua <= 25 km),Pass
+TC25,Melihat detail produk dari kartu produk di katalog,"1. Buka Katalog Pangan
+2. Klik salah satu kartu produk",Produk ID: 1,"Modal detail produk terbuka menampilkan foto, harga, stok, deskripsi, dan info toko penjual",Detail produk tampil: Beras Pandan Wangi Cianjur Premium (1 kg),Pass
+TC26,Mengakses detail produk dengan ID yang tidak terdaftar,1. Akses detail produk dengan ID 999999,Produk ID: 999999,Sistem mengembalikan status 404 Produk tidak ditemukan,Produk tidak ditemukan (HTTP 404),Pass
+TC27,Melihat halaman Profil Pengguna yang sedang login,"1. Login sebagai pembeli
+2. Klik ikon Avatar Profil di Navbar",Akun: budi.qa@sadaya.id,"Menampilkan informasi nama, email, nomor HP, dan alamat tersimpan",Profil pengguna tampil sesuai data akun,Pass
+TC28,Memperbarui informasi nama dan nomor HP pada halaman Profil,"1. Buka halaman Profil
+2. Ubah nama lengkap dan nomor HP
+3. Klik Simpan Perubahan","Nama: Budi Santoso Updated
+HP: +6281234567899",Perubahan data profil berhasil disimpan ke database,Profil berhasil diperbarui menjadi Budi Santoso Updated,Pass
+TC29,Melihat daftar buku alamat tersimpan milik pengguna,"1. Buka halaman Profil atau Modal Lokasi
+2. Lihat bagian Daftar Alamat Tersimpan",Akun: budi.qa@sadaya.id,Menampilkan alamat utama Rumah yang dibuat saat registrasi,Menampilkan 1 alamat tersimpan (Label: Rumah),Pass
+TC30,Menambahkan alamat pengiriman baru berlabel Kantor,"1. Buka halaman Profil
+2. Klik Tambah Alamat Baru
+3. Isi label, kota, kecamatan, kode pos, dan alamat lengkap
+4. Klik Simpan Alamat","Label: Kantor
+Kota: Kota Bandung
+Kecamatan: Coblong
+Alamat: Jl. Ir. H. Juanda No. 88",Alamat baru berhasil ditambahkan ke buku alamat,Alamat Kantor berhasil disimpan (ID: 5),Pass
+TC31,Mengatur alamat Kantor sebagai alamat pengiriman utama (default),"1. Pada daftar alamat di Profil
+2. Klik Jadikan Utama pada alamat Kantor",Alamat ID: 5 (Kantor),Alamat Kantor berhasil dijadikan alamat pengiriman utama,Alamat Kantor berhasil diatur sebagai alamat utama,Pass
+TC32,Menghapus alamat tersimpan dari buku alamat,"1. Pada daftar alamat di Profil
+2. Klik Hapus pada alamat Kantor",Alamat ID: 5 (Kantor),Alamat Kantor berhasil dihapus dari database,Alamat Kantor berhasil dihapus,Pass
+TC33,Membuat pesanan dengan kuantitas kurang dari batas minimum pembelian,"1. Buka detail produk Beras Pandan Wangi (min. beli 5)
+2. Masukkan kuantitas 1
+3. Klik Pesan Sekarang","Produk ID: 1 (min=5)
+Kuantitas: 1
+Metode: QRIS",Pesanan ditolak dengan pesan kuantitas kurang dari batas minimum pembelian,Pesanan ditolak: Jumlah pembelian (1) kurang dari batas minimum pembelian (5).,Pass
+TC34,Membuat pesanan dengan kuantitas melebihi stok tersedia,"1. Buka detail produk Cabai Merah Keriting
+2. Masukkan kuantitas 99999 (melebihi stok)
+3. Klik Pesan Sekarang","Produk ID: 2
+Kuantitas: 99999
+Metode: QRIS",Pesanan ditolak karena stok produk tidak mencukupi,Pesanan ditolak: Stok produk tidak mencukupi. Sisa stok tersedia: 80.,Pass
+TC35,Membuat pesanan dengan alamat tujuan dan metode pembayaran kosong,"1. Buka detail produk
+2. Kosongkan alamat tujuan dan metode pembayaran
+3. Klik Pesan Sekarang","Produk ID: 2
+Kuantitas: 1
+Alamat: (kosong)
+Metode: (kosong)",Pesanan gagal dengan pesan validasi field wajib diisi,Pesanan ditolak: The alamat tujuan field is required. (and 1 more error),Pass
+TC36,Membuat pesanan valid sebagai pembeli,"1. Pilih produk Cabai Merah Keriting
+2. Isi kuantitas 2, alamat tujuan, dan metode pembayaran
+3. Klik Pesan Sekarang","Produk ID: 2
+Kuantitas: 2
+Metode: Transfer Bank VA",Pesanan berhasil dibuat dengan status Menunggu Pembayaran dan stok berkurang,"Pesanan berhasil dibuat (ID: 4, status: Menunggu Pembayaran)",Pass
+TC37,Membatalkan pesanan yang masih berstatus Menunggu Pembayaran,"1. Buka halaman Pesanan Saya
+2. Klik tombol Batalkan pada pesanan berstatus Menunggu Pembayaran",Order ID: 4,Pesanan dibatalkan (status Dibatalkan) dan stok produk dikembalikan otomatis,Pesanan berhasil dibatalkan dan stok produk dikembalikan,Pass
+TC38,Simulasi pembayaran gagal / kedaluwarsa pada Payment Gateway,"1. Buat pesanan baru
+2. Pada modal Payment Gateway, klik Simulasi Pembayaran Gagal / Kedaluwarsa","Order ID: 5
+Aksi: Simulasi Gagal","Pembayaran tercatat gagal, pesanan dibatalkan, dan stok dikembalikan",Simulasi pembayaran gagal berhasil diproses dan pesanan dibatalkan,Pass
+TC39,Penjual berstatus Menunggu verifikasi mencoba menambah produk baru,"1. Login sebagai penjual baru (belum diverifikasi admin)
+2. Coba tambahkan produk baru ke lapak","Akun: siti.penjual@sadaya.id (Status: Menunggu)
+Produk: Bayam Organik Siti",Penambahan produk ditolak karena akun penjual belum diverifikasi oleh Admin,Ditolak (HTTP 403): Akun penjual Anda masih berstatus Menunggu. Silakan verifikasi akun terlebih dahulu sebelum menambahkan produk.,Pass
+TC40,Admin memverifikasi (menyetujui) akun penjual baru,"1. Login sebagai Admin
+2. Buka Admin Panel -> Manajemen Pengguna
+3. Klik Setujui / Verifikasi pada penjual Siti Aminah QA","Seller ID: 14
+Action: verify",Status verifikasi penjual berubah menjadi Terverifikasi,Akun penjual berhasil diverifikasi menjadi Terverifikasi,Pass
+TC41,Penjual terverifikasi menambah produk baru dengan data lengkap,"1. Login sebagai penjual terverifikasi
+2. Buka Kelola Lapak -> klik Tambah / Listing Produk Baru
+3. Isi nama, kategori, harga, stok, min. pembelian, deskripsi
+4. Klik Simpan Produk","Nama: Bayam Organik Lembang QA
+Kategori: Sayuran
+Harga: 12000
+Stok: 50
+Min Beli: 1",Produk baru berhasil ditambahkan dan tampil di katalog lapak,Produk berhasil ditambahkan (ID: 23),Pass
+TC42,Penjual menambah produk baru dengan data kosong,"1. Buka modal Tambah Produk Baru
+2. Kosongkan nama produk, kategori, harga, dan stok
+3. Klik Simpan Produk","Nama: (kosong)
+Kategori: (kosong)
+Harga: (kosong)
+Stok: (kosong)",Penambahan produk gagal dengan pesan validasi field wajib diisi,Gagal tambah produk: The nama produk field is required. (and 4 more errors),Pass
+TC43,Penjual menambah produk dengan harga dan stok bernilai negatif,"1. Buka modal Tambah Produk Baru
+2. Isi harga -5000 dan stok -10
+3. Klik Simpan Produk","Harga: -5000
+Stok: -10
+Min Beli: 0","Penambahan produk ditolak karena harga, stok, dan minimum pembelian tidak boleh negatif/nol",Ditolak validasi: The harga field must be at least 0. (and 2 more errors),Pass
+TC44,"Penjual mengedit nama, harga, dan stok produk miliknya","1. Buka tab Katalog Produk Lapak
+2. Klik Edit pada produk Bayam Organik Lembang QA
+3. Ubah harga menjadi 14000 dan stok 45
+4. Klik Simpan","Produk ID: 23
+Harga baru: 14000
+Stok baru: 45",Data produk berhasil diperbarui,"Produk berhasil diperbarui (Harga: Rp 14.000, Stok: 45)",Pass
+TC45,Pembeli menyelesaikan pembayaran pesanan melalui Payment Gateway (Escrow),"1. Buat pesanan untuk Bayam Organik Lembang QA (qty 2)
+2. Pada Modal Pembayaran, pilih QRIS
+3. Klik Bayar Sekarang","Order ID: 6
+Metode: QRIS
+Total: Rp 28.000","Pembayaran berhasil diverifikasi, status pesanan menjadi Dibayar, dan dana ditahan di Escrow","Pembayaran berhasil, status pesanan Dibayar & dana ditahan Escrow",Pass
+TC46,Pembeli melihat riwayat pesanan pada halaman Pesanan Saya,"1. Klik menu Pesanan Saya di Navbar
+2. Periksa daftar transaksi terbaru","Akun: budi.qa@sadaya.id
+Order ID: 6",Pesanan yang telah dibayar tampil dengan status Dibayar,Pesanan ID 6 tampil dengan status Dibayar,Pass
+TC47,Penjual melihat pesanan masuk pada tab Pesanan Masuk,"1. Login sebagai penjual Siti Aminah QA
+2. Buka tab Pesanan Masuk di Kelola Lapak","Akun: siti.penjual@sadaya.id
+Order ID: 6",Pesanan baru dari pembeli tampil di daftar Pesanan Masuk penjual,Pesanan ID 6 tampil di daftar Pesanan Masuk,Pass
+TC48,Penjual menerima dan memproses pesanan yang sudah dibayar,"1. Buka tab Pesanan Masuk
+2. Klik Terima & Proses Pesanan pada Order ID 6","Order ID: 6
+Status awal: Dibayar",Status pesanan berubah menjadi Diproses,Pesanan berhasil diproses (status: Diproses),Pass
+TC49,Penjual mengirim pesanan dengan menginput nomor resi dan kurir,"1. Pada pesanan berstatus Diproses, klik Kirim Pesanan
+2. Isi nomor resi dan nama kurir
+3. Klik Konfirmasi Pengiriman","Order ID: 6
+Resi: SDY-RESI-2026001
+Kurir: Kurir Lokal Sadaya",Status pesanan berubah menjadi Dikirim beserta informasi resi,"Pesanan berhasil dikirim (status: Dikirim, Resi: SDY-RESI-2026001)",Pass
+TC50,Pembeli mengonfirmasi pesanan telah diterima,"1. Login sebagai pembeli
+2. Buka Pesanan Saya
+3. Klik Pesanan Diterima pada Order ID 6","Order ID: 6
+Status awal: Dikirim",Status pesanan berubah menjadi Selesai dan dana Escrow siap dicairkan ke penjual,"Pesanan dikonfirmasi diterima (status: Selesai, dana siap cair)",Pass
+TC51,Penjual mencairkan dana hasil transaksi ke rekening terdaftar,"1. Login sebagai penjual
+2. Buka tab Pencairan Dana
+3. Klik Cairkan Dana pada Order ID 6","Order ID: 6
+Rekening: BCA 1234567890",Dana berhasil dicairkan ke rekening penjual dan tercatat di riwayat pencairan,Dana berhasil dicairkan ke rekening BCA penjual,Pass
+TC52,Penjual menolak pesanan masuk dengan menyertakan alasan penolakan,"1. Buka tab Pesanan Masuk
+2. Klik Tolak Pesanan pada Order ID 7
+3. Isi alasan penolakan dan konfirmasi","Order ID: 7
+Alasan: Stok hasil panen pagi ini habis karena hujan deras","Pesanan ditolak (status Dibatalkan), alasan tersimpan, dan stok otomatis kembali",Pesanan berhasil ditolak dengan alasan dan stok kembali otomatis,Pass
+TC53,Penjual menghapus produk dari katalog lapaknya,"1. Buka tab Katalog Produk Lapak
+2. Klik Hapus pada produk Bayam Organik Lembang QA Super",Produk ID: 23,Produk berhasil dihapus dari daftar produk lapak,Produk berhasil dihapus dari lapak,Pass
+TC54,Admin melihat daftar seluruh pengguna pada Admin Panel,"1. Login sebagai Admin
+2. Buka halaman Admin Panel -> Daftar Pengguna",Akun: admin@sadaya.id,"Menampilkan seluruh daftar akun pembeli, penjual, dan admin beserta status verifikasinya",Menampilkan 14 akun pengguna,Pass
+TC55,Admin memblokir (block) akun penjual,"1. Buka Admin Panel -> Manajemen Pengguna
+2. Klik Blokir pada akun penjual Siti Aminah QA","Seller ID: 14
+Action: block",Status akun penjual berubah menjadi Diblokir,Akun penjual berhasil diblokir,Pass
+TC56,Admin melihat laporan transaksi dan statistik platform,"1. Login sebagai Admin
+2. Buka tab Laporan & Analitik pada Admin Panel",Akun: admin@sadaya.id,"Menampilkan ringkasan total pengguna, transaksi, dan nilai perputaran dana",Laporan dan statistik platform tampil lengkap (HTTP 200),Pass
+TC57,Admin melihat riwayat pencairan dana (payout) penjual,"1. Login sebagai Admin
+2. Buka tab Riwayat Pencairan Dana pada Admin Panel",Akun: admin@sadaya.id,Menampilkan daftar pencairan dana penjual termasuk transaksi yang baru dicairkan,Daftar pencairan dana tampil (1 record),Pass
+TC58,Pembeli mencoba mengakses halaman/endpoint Admin Panel,"1. Login sebagai pembeli
+2. Coba akses endpoint /api/admin/users",Akun: budi.qa@sadaya.id (Role: pembeli),Akses ditolak oleh sistem (HTTP 403 Forbidden),Akses ditolak (HTTP 403 Forbidden),Pass
+TC59,Penjual mencoba membuat pesanan pembelian produk sebagai pembeli,"1. Login sebagai penjual
+2. Coba kirim permintaan pembuatan pesanan (/api/orders)",Akun: siti.penjual@sadaya.id (Role: penjual),Akses ditolak karena hanya akun pembeli yang dapat membuat pesanan (HTTP 403),Akses ditolak (HTTP 403 Forbidden),Pass
+TC60,Pengguna belum login (Guest) mencoba mengakses halaman Pesanan Saya,"1. Tanpa login (tanpa token)
+2. Coba akses endpoint /api/buyer/orders",Token: (kosong / belum login),Akses ditolak karena pengguna belum terautentikasi (HTTP 401 Unauthorized),Akses ditolak (HTTP 401 Unauthorized),Pass

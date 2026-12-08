@@ -269,6 +269,23 @@ export default function Navbar({
                     >
                       Beranda Belanja
                     </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('buyer_orders')}
+                      style={{
+                        borderRadius: '9999px',
+                        padding: '8px 18px',
+                        fontSize: '14px',
+                        fontWeight: '600',
+                        border: 'none',
+                        background: activeTab === 'buyer_orders' ? 'rgba(62, 59, 7, 0.08)' : 'transparent',
+                        color: 'var(--wise-text-primary)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Pesanan Saya
+                    </button>
                   </>
                 )}
 

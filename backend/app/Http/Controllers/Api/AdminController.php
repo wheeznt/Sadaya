@@ -96,7 +96,8 @@ class AdminController extends Controller
             case 'block':
                 $user->status_akun = 'Diblokir';
                 $user->save();
-                $message = 'Pengguna ' . $user->name . ' berhasil diblokir.';
+                $user->tokens()->delete();
+                $message = 'Pengguna ' . $user->name . ' berhasil diblokir dan seluruh sesi aktifnya telah dicabut.';
                 break;
 
             case 'unblock':
@@ -107,6 +108,7 @@ class AdminController extends Controller
 
             case 'delete':
                 $name = $user->name;
+                $user->tokens()->delete();
                 $user->delete();
                 return response()->json([
                     'status' => 'success',
