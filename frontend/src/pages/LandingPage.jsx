@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import sadayaLogo from '../assets/sadaya-logo.png';
 
 export default function LandingPage({
   onExploreCatalog,
@@ -1115,18 +1116,18 @@ export default function LandingPage({
           }}>
             {/* Left: Wordmark & Deskripsi */}
             <div style={{ flex: '1 1 340px', maxWidth: '480px' }}>
-              <div style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: '32px',
-                fontWeight: 900,
-                letterSpacing: '-0.04em',
-                lineHeight: '0.85',
-                color: 'var(--wise-surface-forest)',
-                textTransform: 'uppercase',
-                marginBottom: '14px',
-              }}>
-                SADAYA
-              </div>
+              <img
+                src={sadayaLogo}
+                alt="Sadaya — Sadayana ayaa..!!"
+                style={{
+                  height: '58px',
+                  width: 'auto',
+                  borderRadius: '14px',
+                  display: 'block',
+                  objectFit: 'contain',
+                  marginBottom: '14px',
+                }}
+              />
               <p style={{ fontSize: '14px', color: 'var(--wise-text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
                 Platform Pasar Pangan Segar Nusantara yang menghubungkan petani lokal langsung dengan rumah tangga dan bisnis kuliner di seluruh Indonesia.
               </p>
