@@ -136,9 +136,20 @@ class AuthController extends Controller
 
     /**
      * Social Login / Register (Google, Apple, Facebook)
+     *
+     * Endpoint ini adalah simulasi: email & nama dikirim dari client tanpa
+     * verifikasi token provider asli, sehingga bisa dipakai untuk masuk sebagai
+     * akun mana pun. Karena itu hanya tersedia saat SOCIAL_AUTH_ENABLED=true.
      */
     public function socialAuth(Request $request)
     {
+        if (! config('features.social_auth')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Login sosial sedang dinonaktifkan.',
+            ], 403);
+        }
+
         $validated = $request->validate([
             'provider' => 'required|in:google,apple,facebook',
             'email' => 'required|email|max:255',
@@ -174,6 +185,20 @@ class AuthController extends Controller
             'message' => 'Berhasil masuk dengan ' . ucfirst($validated['provider']) . '.',
             'token' => $token,
             'user' => $user->fresh('addresses'),
+        ]);
+    }
+
+    /**
+     * Public: capability flags so the frontend can hide features that are off.
+     * Tidak memuat nilai sensitif - aman dipanggil tanpa autentikasi.
+     */
+    public function features()
+    {
+        return response()->json([
+            'status' => 'success',
+            'features' => [
+                'social_auth' => (bool) config('features.social_auth'),
+            ],
         ]);
     }
 

@@ -76,6 +76,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
   const [socialProvider, setSocialProvider] = useState(null); // 'google' | 'apple' | 'facebook' | null
   const [socialEmail, setSocialEmail] = useState('');
   const [socialName, setSocialName] = useState('');
+  const [socialAuthEnabled, setSocialAuthEnabled] = useState(true);
 
   // Form states
   const [name, setName] = useState('');
@@ -128,6 +129,18 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
       setIsLoginTab(defaultTab === 'login');
     }
   }, [isOpen, defaultRole, defaultTab]);
+
+  // Login sosial dimatikan di environment publik (mock tanpa verifikasi token),
+  // jadi tombolnya disembunyikan sesuai flags dari backend.
+  useEffect(() => {
+    let active = true;
+    api.get('/features')
+      .then((res) => {
+        if (active) setSocialAuthEnabled(res.data?.features?.social_auth !== false);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   if (!isOpen) return null;
 
@@ -457,6 +470,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             </form>
 
             {/* Social Login Divider & Buttons */}
+            {socialAuthEnabled && (
+            <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '20px 0 14px' }}>
               <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
               <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--wise-text-tertiary)' }}>
@@ -494,6 +509,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                 <span>Facebook</span>
               </button>
             </div>
+            </>
+            )}
           </>
         ) : (
           /* FORM REGISTER (Utamakan Pembeli/User, Penjual via link bawah) */
@@ -773,6 +790,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
             </form>
 
             {/* Social Register Divider & Buttons */}
+            {socialAuthEnabled && (
+            <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '18px 0 14px' }}>
               <div style={{ flex: 1, height: '1px', background: 'var(--wise-border-hairline)' }} />
               <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--wise-text-tertiary)' }}>
@@ -810,6 +829,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, defaultTab =
                 <span>Facebook</span>
               </button>
             </div>
+            </>
+            )}
 
             {/* Footer Link: Daftar sebagai Penjual / Pembeli */}
             <div style={{
