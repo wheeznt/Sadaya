@@ -99,9 +99,10 @@ export default function LandingPage({
 
           {/* Eyebrow Row */}
           <div style={{ marginBottom: '28px' }}>
-            <span style={{
+            <span className="hero-eyebrow-pill" style={{
               display: 'inline-flex',
               alignItems: 'center',
+              flexWrap: 'wrap',
               gap: '8px',
               background: 'rgba(22, 51, 0, 0.08)',
               color: 'var(--wise-surface-forest)',
@@ -110,15 +111,17 @@ export default function LandingPage({
               fontSize: '13px',
               fontWeight: 700,
               letterSpacing: '0.02em',
+              maxWidth: '100%',
             }}>
               <span>PASAR PANGAN SEGAR NUSANTARA</span>
               <span style={{
                 background: 'var(--wise-surface-forest)',
                 color: 'var(--wise-accent-lime)',
-                padding: '2px 8px',
+                padding: '2px 10px',
                 borderRadius: '9999px',
                 fontSize: '10px',
                 fontWeight: 800,
+                whiteSpace: 'nowrap',
               }}>
                 SELURUH INDONESIA
               </span>
@@ -145,7 +148,7 @@ export default function LandingPage({
             </p>
 
             {/* Primary Hero Actions */}
-            <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="hero-cta-group" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="wise-btn-primary-hero"
@@ -153,9 +156,9 @@ export default function LandingPage({
                 style={{
                   background: 'var(--wise-surface-forest)',
                   color: 'var(--wise-accent-lime)',
-                  height: '56px',
+                  minHeight: '54px',
                   padding: '14px 32px',
-                  fontSize: '17px',
+                  fontSize: '16px',
                   fontWeight: 800,
                 }}
               >
@@ -170,12 +173,13 @@ export default function LandingPage({
                 }}
                 className="wise-btn-glass"
                 style={{
-                  height: '56px',
+                  minHeight: '54px',
                   padding: '14px 24px',
                   fontSize: '15px',
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   background: 'rgba(255, 255, 255, 0.45)',
                   border: '1px solid rgba(22, 51, 0, 0.2)',
                 }}
@@ -186,23 +190,32 @@ export default function LandingPage({
               <button
                 type="button"
                 onClick={onOpenLocation}
-                className="wise-btn-glass"
+                className="wise-btn-glass hero-location-btn"
                 style={{
-                  height: '56px',
-                  padding: '14px 24px',
+                  minHeight: '54px',
+                  padding: '12px 20px',
                   fontSize: '14px',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: '8px',
                   background: 'rgba(255, 255, 255, 0.35)',
                   border: '1px solid rgba(22, 51, 0, 0.2)',
                   cursor: 'pointer',
+                  maxWidth: '100%',
                 }}
-                title="Ganti Titik Koordinat GPS Pembeli"
+                title={currentLocation.alamat || 'Ganti Titik Koordinat GPS Pembeli'}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                <span>{currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta'}</span>
-                <span style={{ fontSize: '11px', textDecoration: 'underline', opacity: 0.8 }}>(Ubah Lokasi)</span>
+                <svg style={{ flexShrink: 0 }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {(() => {
+                    const raw = currentLocation.alamat || 'Jakarta Pusat, DKI Jakarta';
+                    if (raw.includes(' — ')) return raw.split(' — ')[0].trim();
+                    if (raw.includes(',')) return raw.split(',')[0].trim();
+                    return raw;
+                  })()}
+                </span>
+                <span style={{ fontSize: '11.5px', textDecoration: 'underline', opacity: 0.85, flexShrink: 0 }}>(Ubah Lokasi)</span>
               </button>
             </div>
           </div>
@@ -288,13 +301,15 @@ export default function LandingPage({
           </div>
 
           {/* Scrolling Locality / District Rail on Lime */}
-          <div style={{
+          <div className="no-scrollbar" style={{
             borderTop: '1px solid rgba(22, 51, 0, 0.15)',
             paddingTop: '24px',
+            paddingBottom: '4px',
             display: 'flex',
             alignItems: 'center',
-            gap: '12px',
+            gap: '10px',
             overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
           }}>
             <span style={{
               fontSize: '12px',
@@ -700,10 +715,11 @@ export default function LandingPage({
         </div>
 
         {/* Stepper Navigation (Wise Pills) */}
-        <div style={{
+        <div className="no-scrollbar" style={{
           display: 'flex',
           gap: '8px',
           overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch',
           paddingBottom: '12px',
           marginBottom: '28px',
           borderBottom: '1px solid var(--wise-border-hairline)',

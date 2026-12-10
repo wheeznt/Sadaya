@@ -24,6 +24,9 @@ export default function Navbar({
     if (raw.includes(' — ')) {
       return raw.split(' — ')[0].trim();
     }
+    if (raw.includes(',')) {
+      return raw.split(',')[0].trim();
+    }
     return raw;
   })();
 
@@ -45,14 +48,14 @@ export default function Navbar({
           flexWrap: 'wrap',
           gap: '12px',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%', minWidth: 0 }}>
             <span className="top-location-label" style={{ fontSize: '12px', color: 'var(--wise-text-secondary)', fontWeight: '600' }}>
               Lokasi Pengiriman:
             </span>
             <button
               type="button"
               className="wise-btn-glass top-location-btn"
-              style={{ height: '30px', padding: '4px 12px', fontSize: '12px', maxWidth: '100%' }}
+              style={{ height: '32px', padding: '4px 12px', fontSize: '12px', maxWidth: '100%', minWidth: 0 }}
               onClick={onOpenLocation}
               title={currentLocation?.alamat || 'Klik untuk ubah lokasi GPS atau manual'}
             >
@@ -132,7 +135,7 @@ export default function Navbar({
                 fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                 fontSize: '24px',
                 fontWeight: 900,
-                lineHeight: '0.85',
+                lineHeight: '1.05',
                 letterSpacing: '-0.04em',
                 color: 'var(--wise-text-primary)',
                 textTransform: 'uppercase',
@@ -193,23 +196,16 @@ export default function Navbar({
             )}
             <button
               type="button"
-              className="navbar-hamburger"
+              className={`navbar-hamburger ${mobileMenuOpen ? 'open' : ''}`}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Tutup Menu' : 'Buka Menu'}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              ) : (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-              )}
+              <span className="hamburger-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
 
@@ -496,9 +492,10 @@ export default function Navbar({
           </nav>
         </div>
 
-        {/* Mobile Dropdown Drawer */}
-        {mobileMenuOpen && (
-          <div className="navbar-mobile-drawer">
+        {/* Mobile Dropdown Drawer (Animated Open & Close) */}
+        <div className={`navbar-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} aria-hidden={!mobileMenuOpen}>
+          <div className="navbar-mobile-drawer-inner">
+            <div className="navbar-mobile-drawer-content">
             {!user ? (
               <>
                 <button
@@ -630,8 +627,9 @@ export default function Navbar({
                 </button>
               </>
             )}
+            </div>
           </div>
-        )}
+        </div>
       </header>
     </>
   );
