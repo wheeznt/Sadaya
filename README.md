@@ -302,18 +302,6 @@ npm run dev                   # http://localhost:5173
 
 </details>
 
-<details>
-<summary><b>🔑 Akun Demo Seeder Lokal (Password: <code>password</code>)</b></summary>
-
-| Peran | Email | Keterangan |
-|---|---|---|
-| 👑 **Admin** | `admin@sadaya.id` | Kelola pengguna, verifikasi penjual, laporan & payout *(password production telah diganti)* |
-| 🛒 **Pembeli** | `pembeli@sadaya.id` | Akun pembeli dengan alamat tersimpan & riwayat pesanan |
-| 🌾 **Penjual** | `tani_makmur@sadaya.id` | Lapak terverifikasi dengan produk & pesanan masuk |
-| ⏳ **Penjual Baru** | `penjual_baru@sadaya.id` | Akun penjual berstatus `Menunggu` verifikasi |
-
-</details>
-
 ---
 
 ## 🛡️ Keamanan Sistem
