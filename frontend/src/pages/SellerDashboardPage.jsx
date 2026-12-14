@@ -42,6 +42,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [rejectReason, setRejectReason] = useState('');
   const [rejectLoading, setRejectLoading] = useState(false);
 
+  // Modal Detail Pesanan Masuk & Detail Pencairan Dana (Mobile & Desktop)
+  const [detailSellerOrder, setDetailSellerOrder] = useState(null);
+  const [detailPayoutOrder, setDetailPayoutOrder] = useState(null);
+
   const generateShippingDetails = (selectedKurir) => {
     const prefix = selectedKurir === 'Gosend / GrabExpress'
       ? 'GSN-'
@@ -687,146 +691,268 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               </p>
             </div>
           ) : (
-            orders.map((ord) => (
-              <div key={ord.id} className="card" style={{ padding: '20px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '14px' }}>
-                  <div>
-                    <span style={{ fontSize: '12px', color: '#64748b' }}>Nomor Pesanan: </span>
-                    <strong style={{ fontSize: '13.5px', color: '#0f172a' }}>{ord.nomor_pesanan}</strong>
-                    <span style={{ margin: '0 8px' }}>•</span>
-                    <span style={{ fontSize: '12.5px', color: '#475569' }}>
-                      Pembeli: <strong>{ord.buyer?.name}</strong> ({ord.buyer?.phone || '-'})
-                    </span>
-                  </div>
-                  <div>
-                    <span className={`status-badge ${
-                      ord.status_pesanan === 'Dibayar' ? 'status-dibayar' :
-                      ord.status_pesanan === 'Diproses' ? 'status-diproses' :
-                      ord.status_pesanan === 'Dikirim' ? 'status-dikirim' :
-                      ord.status_pesanan === 'Selesai' ? 'status-selesai' :
-                      ord.status_pesanan === 'Menunggu Pembayaran' ? 'status-menunggu' : 'status-batal'
-                    }`}>
-                      {ord.status_pesanan}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="order-item-grid">
-                  <img
-                    src={ord.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
-                    alt={ord.product?.nama_produk}
-                    style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }}
-                  />
-
-                  <div>
-                    <h4 style={{ fontSize: '15px', fontWeight: '700', color: '#0f172a', marginBottom: '2px' }}>
-                      {ord.product?.nama_produk} ({ord.kuantitas} unit)
-                    </h4>
-                    <div style={{ fontSize: '12.5px', color: '#64748b' }}>
-                      Alamat Pengiriman: <strong>{ord.alamat_tujuan}</strong>
-                    </div>
-                    {ord.kurir && (
-                      <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '4px', fontWeight: '600' }}>
-                        Ekspedisi: {ord.kurir} • No. Resi: <strong>{ord.nomor_resi}</strong>
-                      </div>
-                    )}
-                  </div>
-
-                  <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
-                    <div>
-                      <span style={{ fontSize: '11px', color: '#64748b' }}>Total Nilai Pesanan:</span>
-                      <div style={{ fontSize: '18px', fontWeight: '800', color: '#10b981' }}>
-                        Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
-                      </div>
-                    </div>
-
-                    {/* AKSI TOMBOL PESANAN PENJUAL */}
-                    {ord.status_pesanan === 'Menunggu Pembayaran' && (
-                      <span style={{
-                        fontSize: '12px',
-                        color: '#92400e',
-                        fontWeight: '700',
-                        background: '#fef3c7',
-                        padding: '6px 12px',
-                        borderRadius: '9999px',
-                      }}>
-                        Menunggu Pembeli Membayar
-                      </span>
-                    )}
-
-                    {ord.status_pesanan === 'Dibayar' && (
-                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setRejectingOrder(ord);
-                            setRejectReason('');
-                          }}
-                          style={{
-                            padding: '8px 16px',
-                            borderRadius: '9999px',
-                            border: '1px solid #fecaca',
-                            background: '#fef2f2',
-                            color: '#b91c1c',
-                            fontSize: '13px',
-                            fontWeight: 700,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          Tolak Pesanan
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-primary"
-                          style={{ fontWeight: '700' }}
-                          onClick={() => handleProcessOrder(ord.id)}
-                        >
-                          Terima &amp; Proses Pesanan
-                        </button>
-                      </div>
-                    )}
-
-                    {ord.status_pesanan === 'Diproses' && (
-                      <button
-                        type="button"
-                        className="btn btn-warning"
-                        onClick={() => {
-                          setShippingOrder(ord);
-                          generateShippingDetails(kurir);
-                        }}
-                      >
-                        Kirim Pesanan
-                      </button>
-                    )}
-
-                    {ord.status_pesanan === 'Dikirim' && (
-                      <span style={{ fontSize: '12.5px', color: '#0284c7', fontWeight: '700', background: '#e0f2fe', padding: '6px 12px', borderRadius: '6px' }}>
-                        Dalam Perjalanan ke Pembeli
-                      </span>
-                    )}
-
-                    {ord.status_pesanan === 'Selesai' && (
-                      isOrderWithdrawn(ord) ? (
-                        <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: '700', background: '#dcfce7', padding: '6px 12px', borderRadius: '9999px' }}>
-                          Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Dicairkan
+            <>
+              {/* Desktop: Kartu Pesanan Masuk Lengkap */}
+              <div className="tx-desktop-only" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {orders.map((ord) => (
+                  <div key={ord.id} className="card" style={{ padding: '20px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '14px' }}>
+                      <div>
+                        <span style={{ fontSize: '12px', color: '#64748b' }}>Nomor Pesanan: </span>
+                        <strong style={{ fontSize: '13.5px', color: '#0f172a' }}>{ord.nomor_pesanan}</strong>
+                        <span style={{ margin: '0 8px' }}>•</span>
+                        <span style={{ fontSize: '12.5px', color: '#475569' }}>
+                          Pembeli: <strong>{ord.buyer?.name}</strong> ({ord.buyer?.phone || '-'})
                         </span>
-                      ) : (
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span className={`status-badge ${
+                          ord.status_pesanan === 'Dibayar' ? 'status-dibayar' :
+                          ord.status_pesanan === 'Diproses' ? 'status-diproses' :
+                          ord.status_pesanan === 'Dikirim' ? 'status-dikirim' :
+                          ord.status_pesanan === 'Selesai' ? 'status-selesai' :
+                          ord.status_pesanan === 'Menunggu Pembayaran' ? 'status-menunggu' : 'status-batal'
+                        }`}>
+                          {ord.status_pesanan}
+                        </span>
                         <button
                           type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() => handleWithdrawOrder(ord.id)}
-                          disabled={withdrawingId === ord.id}
+                          className="btn btn-secondary btn-sm"
+                          style={{ height: '30px', padding: '0 12px', fontSize: '12px' }}
+                          onClick={() => setDetailSellerOrder(ord)}
                         >
-                          {withdrawingId === ord.id
-                            ? 'Mencairkan...'
-                            : `Cairkan Dana (Rp ${Number(ord.total_bayar).toLocaleString('id-ID')})`}
+                          Detail
                         </button>
-                      )
-                    )}
+                      </div>
+                    </div>
+
+                    <div className="order-item-grid">
+                      <img
+                        src={ord.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                        alt={ord.product?.nama_produk}
+                        style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }}
+                      />
+
+                      <div>
+                        <h4 style={{ fontSize: '15px', fontWeight: '700', color: '#0f172a', marginBottom: '2px' }}>
+                          {ord.product?.nama_produk} ({ord.kuantitas} unit)
+                        </h4>
+                        <div style={{ fontSize: '12.5px', color: '#64748b' }}>
+                          Alamat Pengiriman: <strong>{ord.alamat_tujuan}</strong>
+                        </div>
+                        {ord.kurir && (
+                          <div style={{ fontSize: '12px', color: '#0369a1', marginTop: '4px', fontWeight: '600' }}>
+                            Ekspedisi: {ord.kurir} • No. Resi: <strong>{ord.nomor_resi}</strong>
+                          </div>
+                        )}
+                      </div>
+
+                      <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
+                        <div>
+                          <span style={{ fontSize: '11px', color: '#64748b' }}>Total Nilai Pesanan:</span>
+                          <div style={{ fontSize: '18px', fontWeight: '800', color: '#10b981' }}>
+                            Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
+                          </div>
+                        </div>
+
+                        {/* AKSI TOMBOL PESANAN PENJUAL */}
+                        {ord.status_pesanan === 'Menunggu Pembayaran' && (
+                          <span style={{
+                            fontSize: '12px',
+                            color: '#92400e',
+                            fontWeight: '700',
+                            background: '#fef3c7',
+                            padding: '6px 12px',
+                            borderRadius: '9999px',
+                          }}>
+                            Menunggu Pembeli Membayar
+                          </span>
+                        )}
+
+                        {ord.status_pesanan === 'Dibayar' && (
+                          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setRejectingOrder(ord);
+                                setRejectReason('');
+                              }}
+                              style={{
+                                padding: '8px 16px',
+                                borderRadius: '9999px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                fontSize: '13px',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Tolak Pesanan
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-primary"
+                              style={{ fontWeight: '700' }}
+                              onClick={() => handleProcessOrder(ord.id)}
+                            >
+                              Terima &amp; Proses Pesanan
+                            </button>
+                          </div>
+                        )}
+
+                        {ord.status_pesanan === 'Diproses' && (
+                          <button
+                            type="button"
+                            className="btn btn-warning"
+                            onClick={() => {
+                              setShippingOrder(ord);
+                              generateShippingDetails(kurir);
+                            }}
+                          >
+                            Kirim Pesanan
+                          </button>
+                        )}
+
+                        {ord.status_pesanan === 'Dikirim' && (
+                          <span style={{ fontSize: '12.5px', color: '#0284c7', fontWeight: '700', background: '#e0f2fe', padding: '6px 12px', borderRadius: '6px' }}>
+                            Dalam Perjalanan ke Pembeli
+                          </span>
+                        )}
+
+                        {ord.status_pesanan === 'Selesai' && (
+                          isOrderWithdrawn(ord) ? (
+                            <span style={{ fontSize: '12px', color: '#16a34a', fontWeight: '700', background: '#dcfce7', padding: '6px 12px', borderRadius: '9999px' }}>
+                              Selesai • Dana Rp {Number(ord.total_bayar).toLocaleString('id-ID')} Telah Dicairkan
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => handleWithdrawOrder(ord.id)}
+                              disabled={withdrawingId === ord.id}
+                            >
+                              {withdrawingId === ord.id
+                                ? 'Mencairkan...'
+                                : `Cairkan Dana (Rp ${Number(ord.total_bayar).toLocaleString('id-ID')})`}
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            ))
+
+              {/* Mobile: Daftar Pesanan Masuk Ringkas (Ketuk untuk Detail) */}
+              <div className="tx-mobile-only">
+                {orders.map((ord) => {
+                  const withdrawn = isOrderWithdrawn(ord);
+                  const shortDate = new Date(ord.tanggal_pesanan || ord.created_at).toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                  });
+
+                  return (
+                    <div key={ord.id} className="tx-card" onClick={() => setDetailSellerOrder(ord)}>
+                      <div className="tx-card-header">
+                        <div className="tx-card-meta">
+                          <span className="tx-card-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            </svg>
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <div className="tx-card-type">Pesanan Masuk</div>
+                            <div className="tx-card-date">{shortDate}</div>
+                          </div>
+                        </div>
+                        <span className={`status-badge ${
+                          ord.status_pesanan === 'Dibayar' ? 'status-dibayar' :
+                          ord.status_pesanan === 'Diproses' ? 'status-diproses' :
+                          ord.status_pesanan === 'Dikirim' ? 'status-dikirim' :
+                          ord.status_pesanan === 'Selesai' ? 'status-selesai' :
+                          ord.status_pesanan === 'Menunggu Pembayaran' ? 'status-menunggu' : 'status-batal'
+                        }`}>
+                          {ord.status_pesanan === 'Menunggu Pembayaran' ? 'Belum Bayar' : ord.status_pesanan}
+                        </span>
+                      </div>
+
+                      <div className="tx-card-body">
+                        <img
+                          src={ord.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                          alt={ord.product?.nama_produk}
+                          className="tx-card-thumb"
+                        />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div className="tx-card-title">{ord.product?.nama_produk}</div>
+                          <div className="tx-card-sub">
+                            {ord.kuantitas} unit • {ord.buyer?.name || 'Pembeli'}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="tx-card-footer">
+                        <div>
+                          <div className="tx-card-total-label">Total Pesanan</div>
+                          <div className="tx-card-total-val">
+                            Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
+                          </div>
+                        </div>
+                        <div className="tx-card-actions" onClick={(e) => e.stopPropagation()}>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                            onClick={() => setDetailSellerOrder(ord)}
+                          >
+                            Detail
+                          </button>
+
+                          {ord.status_pesanan === 'Dibayar' && (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                              onClick={() => handleProcessOrder(ord.id)}
+                            >
+                              Proses
+                            </button>
+                          )}
+
+                          {ord.status_pesanan === 'Diproses' && (
+                            <button
+                              type="button"
+                              className="btn btn-warning btn-sm"
+                              style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                              onClick={() => {
+                                setShippingOrder(ord);
+                                generateShippingDetails(kurir);
+                              }}
+                            >
+                              Kirim
+                            </button>
+                          )}
+
+                          {ord.status_pesanan === 'Selesai' && !withdrawn && (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                              onClick={() => handleWithdrawOrder(ord.id)}
+                              disabled={withdrawingId === ord.id}
+                            >
+                              {withdrawingId === ord.id ? '...' : 'Cairkan'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
           )}
         </div>
       )}
@@ -858,7 +984,8 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
             )}
           </div>
 
-          <div className="table-responsive">
+          {/* Desktop: Tabel Pencairan Dana */}
+          <div className="table-responsive tx-desktop-only">
             <table className="data-table">
               <thead>
                 <tr>
@@ -946,8 +1073,402 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               </tbody>
             </table>
           </div>
+
+          {/* Mobile: Daftar Transaksi Pencairan Ringkas (Ketuk untuk Detail) */}
+          <div className="tx-mobile-only">
+            {payoutEligibleList.length === 0 ? (
+              <div className="tx-empty-card">
+                <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </div>
+                <strong style={{ display: 'block', color: 'var(--wise-text-primary)', marginBottom: '4px' }}>
+                  Belum ada riwayat pencairan dana
+                </strong>
+                Transaksi pembayaran dan pencairan saldo penjualan Anda akan tampil rapi di sini.
+              </div>
+            ) : (
+              payoutEligibleList.map((ord) => {
+                const withdrawn = isOrderWithdrawn(ord);
+                const canWithdraw = ord.status_pesanan === 'Selesai' && !withdrawn;
+                const shortDate = new Date(ord.tanggal_pesanan || ord.created_at).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                });
+
+                return (
+                  <div key={ord.id} className="tx-card" onClick={() => setDetailPayoutOrder(ord)}>
+                    <div className="tx-card-header">
+                      <div className="tx-card-meta">
+                        <span className="tx-card-icon">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                          </svg>
+                        </span>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="tx-card-type">Pencairan Dana</div>
+                          <div className="tx-card-date">{shortDate}</div>
+                        </div>
+                      </div>
+                      {withdrawn ? (
+                        <span className="status-badge status-selesai">Terkirim</span>
+                      ) : canWithdraw ? (
+                        <span className="status-badge status-selesai">Siap Cair</span>
+                      ) : (
+                        <span className="status-badge status-menunggu">Ditahan</span>
+                      )}
+                    </div>
+
+                    <div className="tx-card-body">
+                      <img
+                        src={ord.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                        alt={ord.product?.nama_produk}
+                        className="tx-card-thumb"
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="tx-card-title">{ord.product?.nama_produk}</div>
+                        <div className="tx-card-sub">
+                          {ord.kuantitas} unit • {ord.nomor_pesanan}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="tx-card-footer">
+                      <div>
+                        <div className="tx-card-total-label">Nominal Dana</div>
+                        <div className="tx-card-total-val">
+                          Rp {Number(ord.total_bayar).toLocaleString('id-ID')}
+                        </div>
+                      </div>
+                      <div className="tx-card-actions" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                          onClick={() => setDetailPayoutOrder(ord)}
+                        >
+                          Detail
+                        </button>
+                        {canWithdraw && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            style={{ height: '32px', padding: '0 12px', fontSize: '12px' }}
+                            onClick={() => handleWithdrawOrder(ord.id)}
+                            disabled={withdrawingId === ord.id}
+                          >
+                            {withdrawingId === ord.id ? '...' : 'Cairkan'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
         </div>
       )}
+
+      {/* Modal Detail Pesanan Masuk */}
+      {detailSellerOrder && (
+        <div className="modal-overlay" onClick={() => setDetailSellerOrder(null)}>
+          <div className="modal-content" style={{ maxWidth: '540px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3 className="modal-title">Detail Pesanan Masuk</h3>
+              <button className="modal-close" onClick={() => setDetailSellerOrder(null)}>&times;</button>
+            </div>
+
+            <div className="tx-detail-section">
+              <div style={{ marginBottom: '10px' }}>
+                <span className={`status-badge ${
+                  detailSellerOrder.status_pesanan === 'Dibayar' ? 'status-dibayar' :
+                  detailSellerOrder.status_pesanan === 'Diproses' ? 'status-diproses' :
+                  detailSellerOrder.status_pesanan === 'Dikirim' ? 'status-dikirim' :
+                  detailSellerOrder.status_pesanan === 'Selesai' ? 'status-selesai' :
+                  detailSellerOrder.status_pesanan === 'Menunggu Pembayaran' ? 'status-menunggu' : 'status-batal'
+                }`}>
+                  {detailSellerOrder.status_pesanan}
+                </span>
+              </div>
+              <div className="tx-detail-row">
+                <span className="tx-detail-label">No. Pesanan</span>
+                <span className="tx-detail-value" style={{ fontWeight: 800 }}>{detailSellerOrder.nomor_pesanan}</span>
+              </div>
+              <div className="tx-detail-row">
+                <span className="tx-detail-label">Tanggal Pesanan</span>
+                <span className="tx-detail-value">
+                  {new Date(detailSellerOrder.tanggal_pesanan || detailSellerOrder.created_at).toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })} WIB
+                </span>
+              </div>
+            </div>
+
+            <div className="tx-detail-section">
+              <div className="tx-detail-heading">
+                <span>Detail Produk</span>
+              </div>
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                <img
+                  src={detailSellerOrder.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                  alt={detailSellerOrder.product?.nama_produk}
+                  className="tx-card-thumb"
+                  style={{ width: '58px', height: '58px' }}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--wise-text-primary)', marginBottom: '4px' }}>
+                    {detailSellerOrder.product?.nama_produk}
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--wise-text-secondary)' }}>
+                    {detailSellerOrder.kuantitas} unit &times; Rp {Number(detailSellerOrder.harga_satuan || 0).toLocaleString('id-ID')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="tx-detail-section">
+              <div className="tx-detail-heading">
+                <span>Info Pembeli &amp; Pengiriman</span>
+              </div>
+              <div className="tx-detail-row">
+                <span className="tx-detail-label">Pembeli</span>
+                <span className="tx-detail-value">{detailSellerOrder.buyer?.name || '-'}</span>
+              </div>
+              <div className="tx-detail-row">
+                <span className="tx-detail-label">No. HP Pembeli</span>
+                <span className="tx-detail-value">{detailSellerOrder.buyer?.phone || '-'}</span>
+              </div>
+              <div className="tx-detail-row">
+                <span className="tx-detail-label">Alamat Tujuan</span>
+                <span className="tx-detail-value">{detailSellerOrder.alamat_tujuan}</span>
+              </div>
+              {detailSellerOrder.kurir && (
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">Ekspedisi</span>
+                  <span className="tx-detail-value">{detailSellerOrder.kurir}</span>
+                </div>
+              )}
+              {detailSellerOrder.nomor_resi && (
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">No. Resi</span>
+                  <span className="tx-detail-value" style={{ color: '#0369a1', fontWeight: 800 }}>{detailSellerOrder.nomor_resi}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="tx-detail-section">
+              <div className="tx-detail-total-row" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+                <span>Total Nilai Pesanan</span>
+                <span style={{ color: 'var(--wise-accent-positive)' }}>
+                  Rp {Number(detailSellerOrder.total_bayar).toLocaleString('id-ID')}
+                </span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>
+              {detailSellerOrder.status_pesanan === 'Dibayar' && (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    style={{ color: '#b91c1c', borderColor: '#fecaca', background: '#fef2f2' }}
+                    onClick={() => {
+                      const ord = detailSellerOrder;
+                      setDetailSellerOrder(null);
+                      setRejectingOrder(ord);
+                      setRejectReason('');
+                    }}
+                  >
+                    Tolak Pesanan
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={async () => {
+                      const id = detailSellerOrder.id;
+                      setDetailSellerOrder(null);
+                      await handleProcessOrder(id);
+                    }}
+                  >
+                    Terima &amp; Proses
+                  </button>
+                </>
+              )}
+
+              {detailSellerOrder.status_pesanan === 'Diproses' && (
+                <button
+                  type="button"
+                  className="btn btn-warning btn-sm"
+                  onClick={() => {
+                    const ord = detailSellerOrder;
+                    setDetailSellerOrder(null);
+                    setShippingOrder(ord);
+                    generateShippingDetails(kurir);
+                  }}
+                >
+                  Kirim Pesanan
+                </button>
+              )}
+
+              {detailSellerOrder.status_pesanan === 'Selesai' && !isOrderWithdrawn(detailSellerOrder) && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={async () => {
+                    const id = detailSellerOrder.id;
+                    setDetailSellerOrder(null);
+                    await handleWithdrawOrder(id);
+                  }}
+                >
+                  Cairkan Dana
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setDetailSellerOrder(null)}
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Detail Pencairan Dana */}
+      {detailPayoutOrder && (() => {
+        const withdrawn = isOrderWithdrawn(detailPayoutOrder);
+        const canWithdraw = detailPayoutOrder.status_pesanan === 'Selesai' && !withdrawn;
+        const payoutDate = (detailPayoutOrder.payout_record || detailPayoutOrder.payoutRecord)?.tanggal_pencairan || detailPayoutOrder.updated_at;
+
+        return (
+          <div className="modal-overlay" onClick={() => setDetailPayoutOrder(null)}>
+            <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h3 className="modal-title">Detail Pencairan Dana</h3>
+                <button className="modal-close" onClick={() => setDetailPayoutOrder(null)}>&times;</button>
+              </div>
+
+              <div className="tx-detail-section">
+                <div style={{ marginBottom: '10px' }}>
+                  {withdrawn ? (
+                    <span className="status-badge status-selesai">TERKIRIM KE REKENING</span>
+                  ) : canWithdraw ? (
+                    <span className="status-badge status-selesai">SIAP DICAIRKAN</span>
+                  ) : (
+                    <span className="status-badge status-menunggu">DITAHAN ({detailPayoutOrder.status_pesanan})</span>
+                  )}
+                </div>
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">No. Pesanan</span>
+                  <span className="tx-detail-value" style={{ fontWeight: 800 }}>{detailPayoutOrder.nomor_pesanan}</span>
+                </div>
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">Tanggal Transaksi</span>
+                  <span className="tx-detail-value">
+                    {new Date(detailPayoutOrder.tanggal_pesanan || detailPayoutOrder.created_at).toLocaleDateString('id-ID', {
+                      day: '2-digit',
+                      month: 'long',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })} WIB
+                  </span>
+                </div>
+              </div>
+
+              <div className="tx-detail-section">
+                <div className="tx-detail-heading">
+                  <span>Produk &amp; Pembeli</span>
+                </div>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                  <img
+                    src={detailPayoutOrder.product?.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                    alt={detailPayoutOrder.product?.nama_produk}
+                    className="tx-card-thumb"
+                    style={{ width: '54px', height: '54px' }}
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--wise-text-primary)', marginBottom: '2px' }}>
+                      {detailPayoutOrder.product?.nama_produk}
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'var(--wise-text-secondary)' }}>
+                      {detailPayoutOrder.kuantitas} unit • Pembeli: {detailPayoutOrder.buyer?.name || '-'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="tx-detail-section">
+                <div className="tx-detail-heading">
+                  <span>Rekening Tujuan Pencairan</span>
+                </div>
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">Bank</span>
+                  <span className="tx-detail-value">{user?.nama_bank || 'BCA'}</span>
+                </div>
+                <div className="tx-detail-row">
+                  <span className="tx-detail-label">Nomor Rekening</span>
+                  <span className="tx-detail-value">{user?.nomor_rekening || '-'}</span>
+                </div>
+                {withdrawn ? (
+                  <div className="tx-detail-row">
+                    <span className="tx-detail-label">Waktu Dicairkan</span>
+                    <span className="tx-detail-value">{new Date(payoutDate).toLocaleString('id-ID')}</span>
+                  </div>
+                ) : !canWithdraw ? (
+                  <div style={{ marginTop: '8px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', padding: '10px 12px', fontSize: '12px', color: '#92400e', lineHeight: 1.45 }}>
+                    Dana masih ditahan sistem (Escrow) dan akan terbuka otomatis setelah pembeli mengonfirmasi pesanan sampai.
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="tx-detail-section">
+                <div className="tx-detail-total-row" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+                  <span>Nominal Pencairan</span>
+                  <span style={{ color: 'var(--wise-accent-positive)' }}>
+                    Rp {Number(detailPayoutOrder.total_bayar).toLocaleString('id-ID')}
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px' }}>
+                {canWithdraw && (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={async () => {
+                      const id = detailPayoutOrder.id;
+                      setDetailPayoutOrder(null);
+                      await handleWithdrawOrder(id);
+                    }}
+                    disabled={withdrawingId === detailPayoutOrder.id}
+                  >
+                    {withdrawingId === detailPayoutOrder.id ? 'Mencairkan...' : 'Cairkan Dana Sekarang'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setDetailPayoutOrder(null)}
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Modal Form Produk (Tambah/Ubah UC-10) */}
       {isProductModalOpen && (

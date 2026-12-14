@@ -2199,11 +2199,13 @@ html, body, #root, .app-container {
     width: 100%;
   }
 
-  .seller-products-desktop {
+  .seller-products-desktop,
+  .tx-desktop-only {
     display: none;
   }
 
-  .seller-products-mobile {
+  .seller-products-mobile,
+  .tx-mobile-only {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -2367,4 +2369,237 @@ html, body, #root, .app-container {
     transform: translateX(50%);
     width: calc(100vw - 24px);
   }
+}
+
+/* ========================================================
+   MOBILE TRANSACTION LIST & DETAIL MODAL (Tokopedia-Inspired, Sadaya Moodboard)
+======================================================== */
+.tx-mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .tx-desktop-only {
+    display: none !important;
+  }
+
+  .tx-mobile-only {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.tx-card {
+  background: #FFFFFF;
+  border: 1px solid var(--wise-border-hairline);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(22, 51, 0, 0.04);
+  transition: transform 0.14s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.tx-card:active {
+  transform: scale(0.992);
+  border-color: rgba(22, 51, 0, 0.28);
+}
+
+.tx-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(14, 15, 12, 0.08);
+}
+
+.tx-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tx-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #F0FDF4;
+  color: var(--wise-accent-positive);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tx-card-type {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--wise-text-primary);
+  line-height: 1.2;
+}
+
+.tx-card-date {
+  font-size: 11px;
+  color: var(--wise-text-secondary);
+  line-height: 1.25;
+}
+
+.tx-card-info-strip {
+  background: #F6F8F5;
+  border: 1px solid rgba(22, 51, 0, 0.09);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.tx-card-info-link {
+  color: var(--wise-accent-positive);
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+.tx-card-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tx-card-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--wise-border-hairline);
+  background: #F8FAF8;
+}
+
+.tx-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--wise-text-primary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+
+.tx-card-sub {
+  font-size: 11.5px;
+  color: var(--wise-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(14, 15, 12, 0.07);
+}
+
+.tx-card-total-label {
+  font-size: 10.5px;
+  color: var(--wise-text-secondary);
+  font-weight: 600;
+}
+
+.tx-card-total-val {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--wise-text-primary);
+}
+
+.tx-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tx-empty-card {
+  background: #F8FAF8;
+  border: 1px dashed rgba(22, 51, 0, 0.22);
+  border-radius: 16px;
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--wise-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Detail Transaksi Modal Sections */
+.tx-detail-section {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(14, 15, 12, 0.08);
+}
+
+.tx-detail-section:first-of-type {
+  padding-top: 4px;
+}
+
+.tx-detail-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.tx-detail-heading {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--wise-text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tx-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12.5px;
+  margin-bottom: 7px;
+  line-height: 1.45;
+}
+
+.tx-detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.tx-detail-label {
+  color: var(--wise-text-secondary);
+  flex-shrink: 0;
+}
+
+.tx-detail-value {
+  color: var(--wise-text-primary);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.tx-detail-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px dashed rgba(22, 51, 0, 0.16);
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--wise-text-primary);
 }
