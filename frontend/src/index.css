@@ -1775,6 +1775,25 @@ html, body, #root, .app-container {
   width: 215px;
 }
 
+.seller-balance-strip {
+  display: flex;
+  gap: 20px;
+  background: #F8FAF8;
+  padding: 16px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--wise-border-hairline);
+  flex-wrap: wrap;
+}
+
+.seller-balance-item + .seller-balance-item {
+  border-left: 1px solid var(--wise-border-hairline);
+  padding-left: 20px;
+}
+
+.seller-products-mobile {
+  display: none;
+}
+
 /* Hide scrollbars cleanly on horizontal tab strips */
 .tabs-header {
   scrollbar-width: none;
@@ -2153,7 +2172,52 @@ html, body, #root, .app-container {
   }
 
   .table-responsive {
+    overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
+    border-radius: 14px !important;
+  }
+
+  .seller-balance-strip {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+
+  .seller-balance-item + .seller-balance-item {
+    border-left: 1px solid var(--wise-border-hairline);
+    padding-left: 10px;
+  }
+
+  .seller-balance-item > div:last-child {
+    font-size: 15px !important;
+  }
+
+  .seller-add-product-btn {
+    width: 100%;
+  }
+
+  .seller-products-desktop {
+    display: none;
+  }
+
+  .seller-products-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .catalog-hero {
+    padding: 24px 18px !important;
+    border-radius: 22px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .catalog-filter-card {
+    padding: 16px 14px !important;
+    margin-bottom: 20px !important;
   }
 
   .data-table th,

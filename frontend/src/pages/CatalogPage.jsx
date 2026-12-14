@@ -84,7 +84,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
   return (
     <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
       {/* Wise Hero Header */}
-      <div style={{
+      <div className="catalog-hero" style={{
         background: 'var(--wise-surface-muted)',
         borderRadius: '30px',
         padding: '48px 36px',
@@ -123,7 +123,7 @@ export default function CatalogPage({ currentLocation, onSelectProduct }) {
       </div>
 
       {/* Filter & Search Bar Controls (Wise 30px Card, Pill Controls) */}
-      <div className="card" style={{ marginBottom: '32px', padding: '24px 28px' }}>
+      <div className="card catalog-filter-card" style={{ marginBottom: '32px', padding: '24px 28px' }}>
         <form onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <div style={{ flex: '1 1 280px', position: 'relative' }}>
             <span style={{

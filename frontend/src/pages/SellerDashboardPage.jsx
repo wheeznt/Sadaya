@@ -431,20 +431,20 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '20px', background: '#F8FAF8', padding: '16px 24px', borderRadius: '20px', border: '1px solid var(--wise-border-hairline)', flexWrap: 'wrap' }}>
-          <div>
+        <div className="seller-balance-strip">
+          <div className="seller-balance-item">
             <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>SIAP DICAIRKAN</div>
             <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-accent-positive)' }}>
               Rp {totalSiapDicairkan.toLocaleString('id-ID')}
             </div>
           </div>
-          <div style={{ borderLeft: '1px solid var(--wise-border-hairline)', paddingLeft: '20px' }}>
+          <div className="seller-balance-item">
             <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>DANA DITAHAN</div>
             <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--wise-surface-forest)' }}>
               Rp {totalDanaTertahan.toLocaleString('id-ID')}
             </div>
           </div>
-          <div style={{ borderLeft: '1px solid var(--wise-border-hairline)', paddingLeft: '20px' }}>
+          <div className="seller-balance-item">
             <div style={{ fontSize: '11px', color: 'var(--wise-text-tertiary)', fontWeight: '700', textTransform: 'uppercase' }}>SUDAH DICAIRKAN</div>
             <div style={{ fontSize: '20px', fontWeight: '900', color: '#0f172a' }}>
               Rp {totalDanaDiterima.toLocaleString('id-ID')}
@@ -490,7 +490,7 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
             {isVerified && (
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary seller-add-product-btn"
                 onClick={openAddProductModal}
               >
                 Tambah / Listing Produk Baru
@@ -527,71 +527,139 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
               )}
             </div>
           ) : (
-            <div className="table-responsive card" style={{ padding: 0, overflow: 'hidden' }}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Produk</th>
-                    <th>Kategori</th>
-                    <th>Harga Satuan</th>
-                    <th>Stok</th>
-                    <th>Min. Pembelian</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {products.map((p) => (
-                    <tr key={p.id}>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <img
-                            src={p.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
-                            alt={p.nama_produk}
-                            style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '8px' }}
-                          />
-                          <div>
-                            <span style={{ fontWeight: '700', color: '#0f172a', display: 'block' }}>{p.nama_produk}</span>
-                            <span style={{ fontSize: '11px', color: '#64748b' }}>{p.deskripsi ? p.deskripsi.substring(0, 45) + '...' : '-'}</span>
-                          </div>
-                        </div>
-                      </td>
-                      <td>{p.kategori}</td>
-                      <td style={{ fontWeight: '700', color: '#10b981' }}>
-                        Rp {Number(p.harga).toLocaleString('id-ID')}
-                      </td>
-                      <td>
-                        <strong style={{ color: p.stok < 10 ? '#dc2626' : '#0f172a' }}>{p.stok}</strong>
-                      </td>
-                      <td>{p.minimum_pembelian} unit</td>
-                      <td>
-                        <span className={`status-badge ${p.status_aktif ? 'status-selesai' : 'status-batal'}`}>
-                          {p.status_aktif ? 'Aktif Tayang' : 'Nonaktif'}
-                        </span>
-                      </td>
-                      <td>
-                        <div style={{ display: 'flex', gap: '6px' }}>
-                          <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => openEditProductModal(p)}
-                          >
-                            Ubah
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            onClick={() => handleDeleteProduct(p.id)}
-                          >
-                            Hapus
-                          </button>
-                        </div>
-                      </td>
+            <>
+              {/* Desktop Table View */}
+              <div className="table-responsive card seller-products-desktop" style={{ padding: 0 }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Harga Satuan</th>
+                      <th>Stok</th>
+                      <th>Min. Pembelian</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {products.map((p) => (
+                      <tr key={p.id}>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <img
+                              src={p.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&auto=format&fit=crop&q=80'}
+                              alt={p.nama_produk}
+                              style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '8px', flexShrink: 0 }}
+                            />
+                            <div>
+                              <span style={{ fontWeight: '700', color: '#0f172a', display: 'block' }}>{p.nama_produk}</span>
+                              <span style={{ fontSize: '11px', color: '#64748b' }}>{p.deskripsi ? p.deskripsi.substring(0, 45) + '...' : '-'}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>{p.kategori}</td>
+                        <td style={{ fontWeight: '700', color: '#10b981' }}>
+                          Rp {Number(p.harga).toLocaleString('id-ID')}
+                        </td>
+                        <td>
+                          <strong style={{ color: p.stok < 10 ? '#dc2626' : '#0f172a' }}>{p.stok}</strong>
+                        </td>
+                        <td>{p.minimum_pembelian} unit</td>
+                        <td>
+                          <span className={`status-badge ${p.status_aktif ? 'status-selesai' : 'status-batal'}`}>
+                            {p.status_aktif ? 'Aktif Tayang' : 'Nonaktif'}
+                          </span>
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', gap: '6px' }}>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => openEditProductModal(p)}
+                            >
+                              Ubah
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => handleDeleteProduct(p.id)}
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Card View (Zero Horizontal Cutoff) */}
+              <div className="seller-products-mobile">
+                {products.map((p) => (
+                  <div key={p.id} className="card" style={{ padding: '14px', borderRadius: '20px' }}>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                      <img
+                        src={p.foto || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=160&auto=format&fit=crop&q=80'}
+                        alt={p.nama_produk}
+                        style={{ width: '72px', height: '72px', objectFit: 'cover', borderRadius: '14px', flexShrink: 0 }}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '4px' }}>
+                          <span style={{ fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--wise-text-tertiary)' }}>
+                            {p.kategori}
+                          </span>
+                          <span className={`status-badge ${p.status_aktif ? 'status-selesai' : 'status-batal'}`} style={{ fontSize: '10px', padding: '2px 8px' }}>
+                            {p.status_aktif ? 'Aktif' : 'Nonaktif'}
+                          </span>
+                        </div>
+                        <div style={{ fontWeight: 800, fontSize: '15px', color: 'var(--wise-text-primary)', lineHeight: 1.3, marginBottom: '4px' }}>
+                          {p.nama_produk}
+                        </div>
+                        <div style={{ fontWeight: 900, fontSize: '15px', color: 'var(--wise-accent-positive)' }}>
+                          Rp {Number(p.harga).toLocaleString('id-ID')}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{
+                      display: 'flex',
+                      gap: '8px',
+                      flexWrap: 'wrap',
+                      marginTop: '12px',
+                      paddingTop: '10px',
+                      borderTop: '1px dashed var(--wise-border-hairline)',
+                      fontSize: '12px',
+                      color: 'var(--wise-text-secondary)',
+                    }}>
+                      <span>Stok: <strong style={{ color: p.stok < 10 ? '#dc2626' : '#0f172a' }}>{p.stok}</strong></span>
+                      <span>•</span>
+                      <span>Min. Beli: <strong>{p.minimum_pembelian} unit</strong></span>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '12px' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        style={{ width: '100%' }}
+                        onClick={() => openEditProductModal(p)}
+                      >
+                        Ubah Produk
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        style={{ width: '100%' }}
+                        onClick={() => handleDeleteProduct(p.id)}
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}
