@@ -139,6 +139,54 @@ export default function App() {
     setActiveTab('buyer_orders');
   };
 
+  // Global body scroll-lock saat ada modal (.modal-overlay) yang terbuka (fix iOS Safari & Android background scroll)
+  useEffect(() => {
+    let locked = false;
+    let savedScrollY = 0;
+
+    const syncModalScrollLock = () => {
+      const hasModal = Boolean(document.querySelector('.modal-overlay'));
+      if (hasModal && !locked) {
+        locked = true;
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      } else if (!hasModal && locked) {
+        locked = false;
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      }
+    };
+
+    syncModalScrollLock();
+    const observer = new MutationObserver(syncModalScrollLock);
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      if (locked) {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+      }
+    };
+  }, []);
+
   return (
     <div className="app-container">
       {/* Navbar Utama */}

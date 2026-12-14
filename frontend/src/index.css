@@ -1152,18 +1152,47 @@ textarea.form-control {
   box-shadow: 0 3px 6px -2px rgba(22, 51, 0, 0.2);
 }
 
-/* Modals (Wise 30px Card Radius, Hairline Border, Zero Blur Shadow) */
+/* Modals (Wise 30px Card Radius, Smooth Entrance & Scroll Containment) */
+@keyframes modalOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalSheetUp {
+  from {
+    opacity: 0.4;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 15, 12, 0.6);
+  background: rgba(14, 15, 12, 0.58);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   z-index: 100;
-  animation: fadeIn 0.15s ease-out;
+  overscroll-behavior: contain;
+  animation: modalOverlayIn 0.2s ease-out;
 }
 
 .modal-content {
@@ -1172,13 +1201,17 @@ textarea.form-control {
   border: 1px solid var(--wise-border-hairline);
   max-width: 580px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  box-shadow: rgba(14, 15, 12, 0.12) 0px 20px 40px;
+  box-shadow: rgba(14, 15, 12, 0.14) 0px 20px 44px;
   padding: 32px 28px;
   position: relative;
+  animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-content::-webkit-scrollbar {
@@ -1954,15 +1987,37 @@ html, body, #root, .app-container {
     border-radius: 22px;
   }
 
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .form-control {
+    font-size: 16px !important;
+  }
+
   .modal-overlay {
-    padding: 12px;
+    padding: 0;
     align-items: flex-end;
   }
 
   .modal-content {
-    padding: 22px 16px;
-    border-radius: 24px;
-    max-height: 92vh;
+    padding: 0 18px calc(28px + env(safe-area-inset-bottom, 0px));
+    border-radius: 26px 26px 0 0;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 44px);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: modalSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: #FFFFFF;
+    z-index: 10;
+    padding: 18px 0 14px;
+    margin-bottom: 16px;
   }
 
   .modal-title {
@@ -1975,9 +2030,21 @@ html, body, #root, .app-container {
   }
 
   .order-item-grid {
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 72px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
+  }
+
+  .order-item-grid > img {
+    width: 72px !important;
+    height: 72px !important;
+    object-fit: cover;
+    border-radius: 12px !important;
+  }
+
+  .order-item-grid > :nth-child(2) {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .order-item-grid > :nth-child(3) {
@@ -1985,7 +2052,10 @@ html, body, #root, .app-container {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    justify-content: flex-start !important;
+    padding-top: 10px;
+    border-top: 1px dashed var(--wise-border-hairline);
+    align-items: center;
+    justify-content: space-between !important;
     text-align: left !important;
   }
 
@@ -2110,12 +2180,12 @@ html, body, #root, .app-container {
   }
 
   .modal-overlay {
-    padding: 8px;
+    padding: 0;
   }
 
   .modal-content {
-    padding: 20px 14px;
-    border-radius: 20px;
+    padding: 0 16px calc(26px + env(safe-area-inset-bottom, 0px));
+    border-radius: 24px 24px 0 0;
   }
 
   .btn {
