@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import api from '../api';
 import AvatarCropModal from '../components/AvatarCropModal';
 import WiseSelect from '../components/WiseSelect';
+import { sadayaToast, sadayaConfirm } from '../components/SadayaNotify';
 import SearchableSelect from '../components/SearchableSelect';
 import { INDONESIA_REGIONS } from '../data/indonesiaRegions';
 
@@ -178,19 +179,19 @@ export default function ProfilePage({ user, onUserUpdated }) {
         syncUpdatedUser(res.data.user);
       }
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal mengubah alamat utama.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal mengubah alamat utama.');
     }
   };
 
   const handleDeleteAddress = async (addrId) => {
-    if (!window.confirm('Hapus alamat ini dari daftar alamat tersimpan?')) return;
+    if (!(await sadayaConfirm('Hapus alamat ini dari daftar alamat tersimpan?', { danger: true, confirmText: 'Ya, Hapus' }))) return;
     try {
       const res = await api.delete(`/user/addresses/${addrId}`);
       if (res.data.user) {
         syncUpdatedUser(res.data.user);
       }
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal menghapus alamat.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal menghapus alamat.');
     }
   };
 

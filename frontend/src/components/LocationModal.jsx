@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { INDONESIA_REGIONS, findNearestRegion } from '../data/indonesiaRegions';
 import SearchableSelect from './SearchableSelect';
+import { sadayaToast } from './SadayaNotify';
 
 export default function LocationModal({ isOpen, onClose, currentLocation, user, onUpdateLocation }) {
   const [selectedKota, setSelectedKota] = useState('');
@@ -46,7 +47,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, user, 
   // Deteksi GPS + Reverse Geocoding agar menampilkan nama Kota/Kabupaten & Kecamatan asli
   const handleDetectGPS = () => {
     if (!navigator.geolocation) {
-      alert('Browser Anda tidak mendukung fitur deteksi lokasi GPS.');
+      sadayaToast.error('Browser Anda tidak mendukung fitur deteksi lokasi GPS.');
       return;
     }
     setDetecting(true);
@@ -90,7 +91,7 @@ export default function LocationModal({ isOpen, onClose, currentLocation, user, 
         setDetecting(false);
       },
       () => {
-        alert('Gagal mendeteksi GPS perangkat. Silakan pilih Kota/Kabupaten & Kecamatan secara manual.');
+        sadayaToast.error('Gagal mendeteksi GPS perangkat. Silakan pilih Kota/Kabupaten & Kecamatan secara manual.');
         setDetecting(false);
       },
       { timeout: 10000 }

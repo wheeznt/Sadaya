@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import api from '../api';
 import WiseSelect from '../components/WiseSelect';
 import ProductImageCropModal from '../components/ProductImageCropModal';
+import { sadayaToast, sadayaConfirm } from '../components/SadayaNotify';
 
 export default function SellerDashboardPage({ user, onUserUpdated }) {
   const [products, setProducts] = useState([]);
@@ -264,10 +265,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
 
       if (editingProduct) {
         await api.put(`/seller/products/${editingProduct.id}`, payload);
-        alert('Produk berhasil diperbarui.');
+        sadayaToast.success('Produk berhasil diperbarui.');
       } else {
         await api.post('/seller/products', payload);
-        alert('Produk pangan baru berhasil didaftarkan ke lapak Anda.');
+        sadayaToast.success('Produk pangan baru berhasil didaftarkan ke lapak Anda.');
       }
       setIsProductModalOpen(false);
       fetchData();
@@ -279,12 +280,12 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
   };
 
   const handleDeleteProduct = async (id) => {
-    if (!window.confirm('Hapus produk ini dari lapak Anda?')) return;
+    if (!(await sadayaConfirm('Hapus produk ini dari lapak Anda?', { danger: true, confirmText: 'Ya, Hapus' }))) return;
     try {
       await api.delete(`/seller/products/${id}`);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal menghapus produk.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal menghapus produk.');
     }
   };
 
@@ -292,10 +293,10 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
   const handleProcessOrder = async (orderId) => {
     try {
       const res = await api.post(`/seller/orders/${orderId}/process`);
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal memproses pesanan.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal memproses pesanan.');
     }
   };
 
@@ -307,12 +308,12 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
       const res = await api.post(`/seller/orders/${rejectingOrder.id}/reject`, {
         alasan: rejectReason.trim() || 'Pesanan ditolak oleh penjual',
       });
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       setRejectingOrder(null);
       setRejectReason('');
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal menolak pesanan.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal menolak pesanan.');
     } finally {
       setRejectLoading(false);
     }
@@ -330,11 +331,11 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
         nomor_resi: nomorResi || undefined,
         estimasi_hari: parseInt(estimasiHari, 10),
       });
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       setShippingOrder(null);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal mengirim pesanan.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal mengirim pesanan.');
     } finally {
       setShippingLoading(false);
     }
@@ -347,26 +348,26 @@ export default function SellerDashboardPage({ user, onUserUpdated }) {
     setWithdrawingId(orderId);
     try {
       const res = await api.post(`/seller/orders/${orderId}/withdraw`);
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal mencairkan dana.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal mencairkan dana.');
     } finally {
       setWithdrawingId(null);
     }
   };
 
   const handleWithdrawAll = async () => {
-    if (!window.confirm(`Cairkan seluruh saldo siap cair sebesar Rp ${totalSiapDicairkan.toLocaleString('id-ID')} ke rekening ${user?.nama_bank || 'BCA'} (${user?.nomor_rekening || '-'})?`)) {
+    if (!(await sadayaConfirm(`Cairkan seluruh saldo siap cair sebesar Rp ${totalSiapDicairkan.toLocaleString('id-ID')} ke rekening ${user?.nama_bank || 'BCA'} (${user?.nomor_rekening || '-'})?`, { confirmText: 'Ya, Cairkan' }))) {
       return;
     }
     setWithdrawingAll(true);
     try {
       const res = await api.post('/seller/payouts/withdraw-all');
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal mencairkan seluruh dana.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal mencairkan seluruh dana.');
     } finally {
       setWithdrawingAll(false);
     }

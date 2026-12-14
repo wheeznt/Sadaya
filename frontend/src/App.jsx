@@ -5,6 +5,7 @@ import LocationModal from './components/LocationModal';
 import AuthModal from './components/AuthModal';
 import ProductDetailModal from './components/ProductDetailModal';
 import PaymentModal from './components/PaymentModal';
+import SadayaNotifyHost from './components/SadayaNotify';
 
 import CatalogPage from './pages/CatalogPage';
 import BuyerOrdersPage from './pages/BuyerOrdersPage';
@@ -306,6 +307,8 @@ export default function App() {
         onClose={() => setPayingOrder(null)}
         onPaymentSuccess={handlePaymentSuccess}
       />
+
+      <SadayaNotifyHost />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
 import FarmerLoader from '../components/FarmerLoader';
+import { sadayaToast, sadayaConfirm } from '../components/SadayaNotify';
 
 export default function BuyerOrdersPage({ onOpenPayment }) {
   const [orders, setOrders] = useState([]);
@@ -26,13 +27,13 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
   }, []);
 
   const handleCancelOrder = async (orderId) => {
-    if (!window.confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')) return;
+    if (!(await sadayaConfirm('Apakah Anda yakin ingin membatalkan pesanan ini?', { danger: true, confirmText: 'Ya, Batalkan' }))) return;
     try {
       const res = await api.post(`/orders/${orderId}/cancel`);
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       fetchOrders();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal membatalkan pesanan.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal membatalkan pesanan.');
     }
   };
 
@@ -42,11 +43,11 @@ export default function BuyerOrdersPage({ onOpenPayment }) {
     setConfirming(true);
     try {
       const res = await api.post(`/orders/${confirmModalOrder.id}/confirm-received`);
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       setConfirmModalOrder(null);
       fetchOrders();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal konfirmasi pesanan.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal konfirmasi pesanan.');
     } finally {
       setConfirming(false);
     }

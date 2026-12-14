@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api';
 import WiseSelect from '../components/WiseSelect';
+import { sadayaToast, sadayaConfirm } from '../components/SadayaNotify';
 
 export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState('users'); // 'users', 'overdue', 'reports', 'payouts'
@@ -95,14 +96,14 @@ export default function AdminDashboardPage() {
       delete: 'MENGHAPUS PERMANEN akun pengguna ini',
     };
 
-    if (!window.confirm(`Apakah Anda yakin ingin ${actionNames[action]}?`)) return;
+    if (!(await sadayaConfirm(`Apakah Anda yakin ingin ${actionNames[action]}?`, { danger: ['reject', 'block', 'delete'].includes(action) }))) return;
 
     try {
       const res = await api.post(`/admin/users/${userId}/action`, { action });
-      alert(res.data.message);
+      sadayaToast.success(res.data.message);
       fetchUsers();
     } catch (err) {
-      alert(err.response?.data?.message || 'Gagal memproses aksi.');
+      sadayaToast.error(err.response?.data?.message || 'Gagal memproses aksi.');
     }
   };
 

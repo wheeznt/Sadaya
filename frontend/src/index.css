@@ -2193,3 +2193,114 @@ html, body, #root, .app-container {
     font-size: 13.5px;
   }
 }
+
+/* ========================================================
+   SADAYA CUSTOM TOAST NOTIFICATIONS (Meadow-Forest Moodboard)
+======================================================== */
+@keyframes sadayaToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sadayaToastProgress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.sadaya-toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(390px, calc(100vw - 28px));
+  pointer-events: none;
+}
+
+.sadaya-toast-card {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(22, 51, 0, 0.16);
+  border-radius: 20px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 14px 32px -6px rgba(22, 51, 0, 0.16), 0 4px 10px rgba(14, 15, 12, 0.06);
+  animation: sadayaToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sadaya-toast-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sadaya-toast-eyebrow {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--wise-accent-positive);
+  margin-bottom: 2px;
+}
+
+.sadaya-toast-message {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--wise-text-primary);
+  line-height: 1.42;
+  word-break: break-word;
+}
+
+.sadaya-toast-close {
+  background: rgba(62, 59, 7, 0.07);
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--wise-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sadaya-toast-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  transform-origin: left center;
+  opacity: 0.75;
+  animation: sadayaToastProgress 4.2s linear forwards;
+}
+
+@media (max-width: 768px) {
+  .sadaya-toast-stack {
+    top: 12px;
+    right: 50%;
+    transform: translateX(50%);
+    width: calc(100vw - 24px);
+  }
+}

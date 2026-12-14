@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import api from '../api';
 import WiseSelect from './WiseSelect';
+import { sadayaToast } from './SadayaNotify';
 
 export default function ProductDetailModal({ product, isOpen, onClose, user, onOrderSuccess, onOpenAuth }) {
   if (!isOpen || !product) return null;
@@ -43,7 +44,7 @@ export default function ProductDetailModal({ product, isOpen, onClose, user, onO
     setErrorMsg('');
 
     if (!user) {
-      alert('Silakan login terlebih dahulu untuk membuat pesanan.');
+      sadayaToast.info('Silakan login terlebih dahulu untuk membuat pesanan.');
       onOpenAuth();
       return;
     }
