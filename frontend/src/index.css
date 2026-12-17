@@ -2603,3 +2603,91 @@ html, body, #root, .app-container {
   font-weight: 900;
   color: var(--wise-text-primary);
 }
+
+/* ========================================================
+   ADMIN DASHBOARD RESPONSIVE HELPERS (Filter & KPI Grids)
+======================================================== */
+.admin-report-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.admin-report-filter-grid > div {
+  min-width: 0;
+}
+
+.admin-report-filter-grid input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.admin-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-summary-card {
+  padding: 16px 18px !important;
+  border-radius: 18px !important;
+}
+
+.admin-summary-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.admin-summary-value {
+  font-size: 21px;
+  font-weight: 900;
+  margin-top: 6px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+@media (max-width: 960px) {
+  .admin-report-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-report-filter-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-report-filter-grid .btn {
+    width: 100%;
+  }
+
+  .admin-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-summary-card {
+    padding: 12px 13px !important;
+    border-radius: 16px !important;
+  }
+
+  .admin-summary-label {
+    font-size: 10px;
+  }
+
+  .admin-summary-value {
+    font-size: 15.5px;
+  }
+}
